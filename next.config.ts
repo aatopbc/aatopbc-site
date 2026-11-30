@@ -1,7 +1,12 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  async rewrites() {
+    return [
+      // Micrositio estático de preorden navideña (public/navidad/index.html)
+      { source: "/navidad", destination: "/navidad/index.html" },
+    ];
+  },
 };
 
 export default nextConfig;
