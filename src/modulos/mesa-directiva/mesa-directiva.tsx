@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { mesaDirectiva, type MiembroMesa } from "@/lib/mesa-directiva-data";
+import { mesaDirectiva, type MiembroMesa } from "./datos";
 
 function Tarjeta({ m }: { m: MiembroMesa }) {
   return (

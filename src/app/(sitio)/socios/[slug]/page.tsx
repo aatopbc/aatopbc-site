@@ -23,11 +23,9 @@ import {
   Route,
   Compass,
 } from "lucide-react";
-import { Navbar } from "@/components/navbar";
-import { Footer } from "@/components/footer";
-import { perfilesSocios, getPerfilSocio } from "@/lib/socios-data";
-import { socios, productos } from "@/lib/data";
-import { getSlugForCategoria } from "@/lib/categorias-data";
+import { perfilesSocios, getPerfilSocio, socios } from "@/modulos/socios";
+import { productos } from "@/modulos/catalogo";
+import { getSlugForCategoria } from "@/modulos/categorias";
 
 const iconMap: Record<string, React.ElementType> = {
   truck: Truck,
@@ -83,7 +81,6 @@ export default async function SocioPage({
 
   return (
     <>
-      <Navbar />
       <main>
         {/* Hero */}
         <section className="relative overflow-hidden bg-primary pt-16">
@@ -452,7 +449,6 @@ export default async function SocioPage({
           </div>
         </section>
       </main>
-      <Footer />
     </>
   );
 }

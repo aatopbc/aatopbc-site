@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
-import { Navbar } from "@/components/navbar";
-import { Footer } from "@/components/footer";
 
 export const metadata: Metadata = {
   title: "Aviso de Privacidad — AATOPBC",
@@ -42,7 +40,6 @@ function Lista({ items }: { items: React.ReactNode[] }) {
 export default function AvisoDePrivacidadPage() {
   return (
     <>
-      <Navbar />
       <main className="pt-28 pb-section">
         <article className="mx-auto max-w-3xl px-6">
           <Link
@@ -190,7 +187,6 @@ export default function AvisoDePrivacidadPage() {
           </Seccion>
         </article>
       </main>
-      <Footer />
     </>
   );
 }

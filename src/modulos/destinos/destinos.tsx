@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { MapPin } from "lucide-react";
-import { destinos } from "@/lib/destinos-data";
+import { destinos } from "./datos";
 
 export function Destinos() {
   return (

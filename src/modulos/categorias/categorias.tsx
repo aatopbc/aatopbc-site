@@ -6,8 +6,8 @@ import {
   Wine, Briefcase, Mic, Landmark, Gem, Plane, Heart,
   HeartHandshake, Mountain, Bus,
 } from "lucide-react";
-import { categorias } from "@/lib/data";
-import { getSlugForCategoria } from "@/lib/categorias-data";
+import { categorias } from "./datos";
+import { getSlugForCategoria } from "./contenido";
 
 const iconMap: Record<string, React.ElementType> = {
   wine: Wine, briefcase: Briefcase, mic: Mic, landmark: Landmark,
