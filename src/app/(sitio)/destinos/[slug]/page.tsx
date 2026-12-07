@@ -2,11 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Phone, Globe } from "lucide-react";
-import { Navbar } from "@/components/navbar";
-import { Footer } from "@/components/footer";
-import { destinos, getDestino } from "@/lib/destinos-data";
-import { socios, productos, type Socio } from "@/lib/data";
-import { getSlugForSocio } from "@/lib/socios-data";
+import { destinos, getDestino } from "@/modulos/destinos";
+import { socios, getSlugForSocio, type Socio } from "@/modulos/socios";
+import { productos } from "@/modulos/catalogo";
 
 export function generateStaticParams() {
   return destinos.map((d) => ({ slug: d.slug }));
@@ -105,7 +103,6 @@ export default async function DestinoPage({
 
   return (
     <>
-      <Navbar />
       <main>
         {/* Hero */}
         <section className="relative flex min-h-[70vh] items-end overflow-hidden pt-16">
@@ -276,7 +273,6 @@ export default async function DestinoPage({
           </div>
         </section>
       </main>
-      <Footer />
     </>
   );
 }

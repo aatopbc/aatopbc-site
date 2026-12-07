@@ -4,9 +4,10 @@ import { useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "motion/react";
 import { MapPin, Users, Clock, Tag, ArrowRight, ImageIcon } from "lucide-react";
-import { productos, categorias as cats } from "@/lib/data";
-import type { Categoria } from "@/lib/data";
-import { getSlugForSocio } from "@/lib/socios-data";
+import { productos } from "./datos";
+import { categorias as cats } from "@/modulos/categorias/datos";
+import type { Categoria } from "@/modulos/categorias/datos";
+import { getSlugForSocio } from "@/modulos/socios/perfiles";
 import {
   Wine, Briefcase, Mic, Landmark, Gem, Plane, Heart,
   HeartHandshake, Mountain, Bus,

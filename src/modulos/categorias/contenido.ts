@@ -1,4 +1,4 @@
-import type { Categoria } from "./data";
+import type { Categoria } from "./datos";
 
 export interface CategoriaContenido {
   id: Categoria;

@@ -3,8 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { MapPin, Phone, Globe, ImageIcon } from "lucide-react";
-import { socios } from "@/lib/data";
-import { getSlugForSocio } from "@/lib/socios-data";
+import { socios } from "./datos";
+import { getSlugForSocio } from "./perfiles";
 
 const ciudades = ["Todas", "Mexicali", "Tijuana", "Ensenada"] as const;
 

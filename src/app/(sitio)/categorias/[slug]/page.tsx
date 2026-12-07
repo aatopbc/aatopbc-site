@@ -6,14 +6,13 @@ import {
   Wine, Briefcase, Mic, Landmark, Gem, Plane, Heart,
   HeartHandshake, Mountain, Bus,
 } from "lucide-react";
-import { Navbar } from "@/components/navbar";
-import { Footer } from "@/components/footer";
 import {
   categoriasContenido,
   getCategoriaContenido,
-} from "@/lib/categorias-data";
-import { categorias, socios, productos, type Socio, type Producto } from "@/lib/data";
-import { getSlugForSocio } from "@/lib/socios-data";
+} from "@/modulos/categorias";
+import { categorias } from "@/modulos/categorias";
+import { socios, getSlugForSocio, type Socio } from "@/modulos/socios";
+import { productos, type Producto } from "@/modulos/catalogo";
 
 const iconMap: Record<string, React.ElementType> = {
   wine: Wine, briefcase: Briefcase, mic: Mic, landmark: Landmark,
@@ -176,7 +175,6 @@ export default async function CategoriaPage({
 
   return (
     <>
-      <Navbar />
       <main>
         {/* Hero */}
         <section
@@ -297,7 +295,6 @@ export default async function CategoriaPage({
           </div>
         </section>
       </main>
-      <Footer />
     </>
   );
 }
