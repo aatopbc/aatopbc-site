@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preorden · Comida navideña AATOPBC 2026</title>
+<meta name="description" content="Preorden de la comida navideña de la AATOPBC en Máxico Tesoro Nacional — jueves 3 de diciembre.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --verde:#1E4A3D; --verde-2:#2D6353; --verde-claro:#E4ECE6;
+    --crema:#F7F2E8; --papel:#FFFDF8; --tinta:#1D2420; --gris:#5F6B65; --linea:#D9D2C3;
+    --rojo:#9B2B2C; --dorado:#A9864E;
+    --radio:10px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--crema);color:var(--tinta);font:16px/1.5 "IBM Plex Sans",system-ui,sans-serif;padding-bottom:96px}
+  h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.01em;margin:0}
+  a{color:var(--verde)}
+  .wrap{max-width:760px;margin:0 auto;padding:0 18px}
+
+  /* Encabezado */
+  header.hero{background:var(--verde);color:#F4EFE3;padding:34px 0 30px;position:relative;overflow:hidden}
+  header.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:6px;background:repeating-linear-gradient(90deg,var(--rojo) 0 18px,var(--dorado) 18px 22px,var(--verde-2) 22px 40px)}
+  .eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#C9D8CF;margin-bottom:10px}
+  header h1{font-size:clamp(30px,6vw,44px);line-height:1.05}
+  header h1 em{font-style:italic;color:#E9C98F;font-weight:400}
+  .datos-evento{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:18px;font-size:15px}
+  .datos-evento b{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#AFC6B9;font-weight:500}
+  .aviso-limite{margin-top:20px;background:rgba(255,255,255,.08);border-left:3px solid #E9C98F;padding:10px 14px;font-size:14px;border-radius:0 6px 6px 0}
+
+  /* Pasos */
+  section.paso{background:var(--papel);border:1px solid var(--linea);border-radius:var(--radio);margin:22px 0;padding:22px 20px}
+  .paso-titulo{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+  .num{font-family:Fraunces,serif;font-size:15px;color:var(--rojo);font-weight:700;min-width:22px}
+  .paso h2{font-size:23px}
+  .paso .ayuda{color:var(--gris);font-size:14px;margin:0 0 16px 34px}
+  .campo{margin:0 0 14px}
+  .campo label,.etq{display:block;font-weight:500;font-size:14px;margin-bottom:5px}
+  .campo small{display:block;color:var(--gris);font-size:12.5px;margin-top:4px}
+  input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;padding:11px 12px;border:1px solid #C9C1B0;border-radius:8px;background:#fff;font:inherit;color:inherit}
+  textarea{min-height:70px;resize:vertical}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--verde-2);outline-offset:1px;border-color:var(--verde-2)}
+  .fila{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media (max-width:560px){.fila{grid-template-columns:1fr}}
+  .opciones{display:flex;gap:10px;flex-wrap:wrap}
+  .opcion{position:relative}
+  .opcion input{position:absolute;opacity:0}
+  .opcion span{display:inline-block;padding:9px 16px;border:1px solid #C9C1B0;border-radius:999px;background:#fff;cursor:pointer;font-size:14.5px}
+  .opcion input:checked+span{background:var(--verde);border-color:var(--verde);color:#fff}
+  .opcion input:focus-visible+span{outline:2px solid var(--dorado)}
+  .oculto{display:none!important}
+  .req{color:var(--rojo)}
+
+  /* Menú */
+  .pestanas{display:flex;gap:6px;border-bottom:1px solid var(--linea);margin:4px 0 14px}
+  .pestana{border:0;background:none;font:inherit;font-weight:600;padding:10px 14px;cursor:pointer;color:var(--gris);border-bottom:3px solid transparent;margin-bottom:-1px}
+  .pestana[aria-selected=true]{color:var(--verde);border-bottom-color:var(--rojo)}
+  .pestana .cuenta-p{font-weight:500;font-size:13px;color:var(--gris);margin-left:4px}
+  .buscar{margin-bottom:10px}
+  details.seccion{border-top:1px solid var(--linea)}
+  details.seccion:last-of-type{border-bottom:1px solid var(--linea)}
+  details.seccion summary{list-style:none;cursor:pointer;padding:13px 2px;display:flex;justify-content:space-between;align-items:center;font-family:Fraunces,serif;font-size:18px;font-weight:600;color:var(--verde)}
+  details.seccion summary::-webkit-details-marker{display:none}
+  details.seccion summary::after{content:"+";font-family:"IBM Plex Sans";font-weight:400;font-size:22px;color:var(--gris)}
+  details.seccion[open] summary::after{content:"–"}
+  .sel-sec{font-family:"IBM Plex Sans";font-size:12px;font-weight:600;background:var(--rojo);color:#fff;border-radius:999px;padding:1px 8px;margin-left:8px}
+  .platillo{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:10px 0;border-top:1px dashed #E5DFD2}
+  .platillo:first-of-type{border-top:0}
+  .platillo .nombre{font-weight:600;font-size:14.5px;text-transform:uppercase;letter-spacing:.02em;display:flex;align-items:baseline;gap:6px}
+  .platillo .nombre .puntos{flex:1;border-bottom:1px dotted #B9B09D;transform:translateY(-4px);min-width:12px}
+  .platillo .precio{font-family:Fraunces,serif;font-weight:600;color:var(--tinta);white-space:nowrap}
+  .platillo .desc{grid-column:1/2;color:var(--gris);font-size:13px;font-style:italic;line-height:1.35}
+  .platillo .ctrl{grid-column:2/3;grid-row:2/3;justify-self:end;align-self:start;display:flex;align-items:center;border:1px solid #C9C1B0;border-radius:999px;background:#fff;overflow:hidden}
+  .ctrl button{border:0;background:none;width:34px;height:32px;font-size:19px;cursor:pointer;color:var(--verde)}
+  .ctrl button:disabled{color:#C9C1B0;cursor:default}
+  .ctrl output{min-width:22px;text-align:center;font-weight:600}
+  .platillo.activo .ctrl{border-color:var(--verde);background:var(--verde-claro)}
+  .sub-sec{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--dorado);font-weight:600;margin:12px 0 2px}
+
+  /* Resumen */
+  table.resumen{width:100%;border-collapse:collapse;font-size:14.5px}
+  table.resumen td{padding:6px 0;vertical-align:top}
+  table.resumen td.n{text-align:right;white-space:nowrap;padding-left:12px}
+  table.resumen tr.persona td{padding-top:14px;font-weight:600;color:var(--verde);border-bottom:1px solid var(--linea)}
+  table.resumen tr.tot td{border-top:1px solid var(--linea);padding-top:10px}
+  table.resumen tr.gran td{font-family:Fraunces,serif;font-size:22px;font-weight:700;color:var(--verde)}
+  .vacio{color:var(--gris);font-style:italic}
+
+  /* Pago */
+  .banco{background:var(--verde);color:#F4EFE3;border-radius:var(--radio);padding:18px;margin:6px 0 16px}
+  .banco .linea-b{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+  .banco .linea-b:last-child{border-bottom:0}
+  .banco .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#AFC6B9}
+  .banco .v{font-family:"IBM Plex Sans",system-ui,sans-serif;font-weight:600;font-size:17px;letter-spacing:.03em;overflow-wrap:anywhere}
+  .copiar{border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:6px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
+  .copiar.ok{background:#E9C98F;color:var(--verde);border-color:#E9C98F}
+  .monto-pagar{font-family:Fraunces,serif;font-size:28px;font-weight:700;color:#E9C98F}
+
+  .nota{background:#FBF4E4;border:1px solid #EAD9B3;border-radius:8px;padding:10px 12px;font-size:13.5px;color:#5A4A2A}
+
+  /* Barra inferior */
+  .barra{position:fixed;left:0;right:0;bottom:0;background:var(--papel);border-top:1px solid var(--linea);box-shadow:0 -6px 20px rgba(30,74,61,.08);z-index:10}
+  .barra .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;padding-bottom:12px}
+  .barra .t-lbl{font-size:12px;color:var(--gris)}
+  .barra .t-val{font-family:Fraunces,serif;font-weight:700;font-size:22px;color:var(--verde);line-height:1.1}
+  .btn{border:0;background:var(--rojo);color:#fff;font:inherit;font-weight:600;padding:12px 20px;border-radius:8px;cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
+  .btn:hover{background:#82221F}
+  .btn.sec{background:var(--verde)}
+  .btn.linea{background:transparent;color:var(--verde);border:1px solid var(--verde)}
+  .btn[disabled]{opacity:.6;cursor:wait}
+  .errores{background:#FBEAEA;border:1px solid #E6B9B9;color:#7A1F1F;border-radius:8px;padding:12px 14px;font-size:14px;margin-bottom:14px}
+  .errores ul{margin:6px 0 0 18px;padding:0}
+  .campo.error input,.campo.error select{border-color:var(--rojo);background:#FFF7F7}
+
+  /* Confirmación */
+  #confirmacion{padding:40px 0}
+  #confirmacion .sello{width:64px;height:64px;border-radius:50%;background:var(--verde);color:#E9C98F;display:grid;place-items:center;font-size:30px;margin-bottom:14px}
+  .acciones{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  footer{text-align:center;color:var(--gris);font-size:12.5px;padding:10px 0 30px}
+
+  @media print{
+    body{background:#fff;padding:0}
+    .barra,.acciones,header.hero::after,#formulario{display:none!important}
+    section.paso{border:0;padding:0}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">AATOPBC · Asociación de Anfitriones y Tour Operadores de Baja California</div>
+    <h1>Comida navideña <em>2026</em></h1>
+    <div class="datos-evento">
+      <div><b>Fecha</b>Jueves 3 de diciembre</div>
+      <div><b>Recepción</b>14:00 h</div>
+      <div><b>Comida</b>15:00 h</div>
+      <div><b>Lugar</b>Máxico Tesoro Nacional</div>
+    </div>
+    <div class="aviso-limite">Haz tu preorden y tu pago a más tardar el <strong id="txt-limite"></strong>. Cada empresa paga su propia cuenta; la AATOPBC no cubre consumos.</div>
+  </div>
+</header>
+
+<main class="wrap">
+<form id="formulario" name="preorden-navidad" method="POST" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" novalidate>
+  <input type="hidden" name="form-name" value="preorden-navidad">
+  <p class="oculto"><label>No llenar: <input name="bot-field"></label></p>
+
+  <!-- Campos que se llenan con JavaScript -->
+  <input type="hidden" name="pedido_titular">
+  <input type="hidden" name="pedido_suplente">
+  <input type="hidden" name="subtotal">
+  <input type="hidden" name="servicio_15">
+  <input type="hidden" name="total">
+  <input type="hidden" name="concepto_pago">
+  <input type="hidden" name="resumen">
+
+  <!-- 1. Empresa -->
+  <section class="paso">
+    <div class="paso-titulo"><span class="num">01</span><h2>Empresa y asistentes</h2></div>
+    <p class="ayuda">Una sola preorden por empresa, para el titular y, si va, su suplente.</p>
+
+    <div class="campo">
+      <label for="empresa">Empresa asociada <span class="req">*</span></label>
+      <select id="empresa" name="empresa" required>
+        <option value="">Selecciona tu empresa…</option>
+      </select>
+    </div>
+    <div class="fila">
+      <div class="campo">
+        <label for="titular">Nombre del titular <span class="req">*</span></label>
+        <input type="text" id="titular" name="titular" autocomplete="name" required>
+      </div>
+      <div class="campo">
+        <label for="telefono">WhatsApp del titular <span class="req">*</span></label>
+        <input type="tel" id="telefono" name="telefono" autocomplete="tel" inputmode="tel" placeholder="686 123 4567" required>
+      </div>
+    </div>
+    <div class="campo">
+      <span class="etq">¿Te acompaña un suplente? <span class="req">*</span></span>
+      <div class="opciones">
+        <label class="opcion"><input type="radio" name="asiste_suplente" value="No" checked><span>No, voy solo</span></label>
+        <label class="opcion"><input type="radio" name="asiste_suplente" value="Sí"><span>Sí, me acompaña</span></label>
+      </div>
+    </div>
+    <div class="campo oculto" id="campo-suplente">
+      <label for="suplente">Nombre del suplente <span class="req">*</span></label>
+      <input type="text" id="suplente" name="suplente">
+    </div>
+  </section>
+
+  <!-- 2. Menú -->
+  <section class="paso">
+    <div class="paso-titulo"><span class="num">02</span><h2>Preorden del menú</h2></div>
+    <p class="ayuda">Precios con IVA incluido. Elige lo que va a consumir cada persona; el total se calcula solo.</p>
+
+    <div class="pestanas" role="tablist">
+      <button type="button" class="pestana" role="tab" data-persona="titular" aria-selected="true">Titular<span class="cuenta-p" id="cnt-titular"></span></button>
+      <button type="button" class="pestana oculto" role="tab" data-persona="suplente" aria-selected="false">Suplente<span class="cuenta-p" id="cnt-suplente"></span></button>
+    </div>
+    <div class="buscar"><input type="text" id="buscar" placeholder="Buscar en el menú (ej. rib eye, margarita, Monte Xanic)…" autocomplete="off"></div>
+    <div id="menu"></div>
+
+    <div class="campo" style="margin-top:16px">
+      <label for="notas_titular" id="lbl-notas">Notas para el restaurante — titular</label>
+      <textarea id="notas_titular" name="notas_titular" placeholder="Término de la carne, sabor de margarita o limonada, alergias…"></textarea>
+      <textarea id="notas_suplente" name="notas_suplente" class="oculto" placeholder="Término de la carne, sabor de margarita o limonada, alergias…"></textarea>
+    </div>
+  </section>
+
+  <!-- 3. Bebidas propias -->
+  <section class="paso">
+    <div class="paso-titulo"><span class="num">03</span><h2>Bebidas propias</h2></div>
+    <p class="ayuda">Máxico nos permite llevar nuestras bebidas sin costo de descorche.</p>
+    <div class="campo">
+      <span class="etq">¿Llevarás bebidas propias? <span class="req">*</span></span>
+      <div class="opciones">
+        <label class="opcion"><input type="radio" name="bebidas_propias" value="No" checked><span>No</span></label>
+        <label class="opcion"><input type="radio" name="bebidas_propias" value="Sí"><span>Sí</span></label>
+      </div>
+    </div>
+    <div class="campo oculto" id="campo-bebidas">
+      <label for="bebidas_detalle">¿Qué llevarás? <span class="req">*</span></label>
+      <input type="text" id="bebidas_detalle" name="bebidas_detalle" placeholder="Ej. 2 botellas de vino tinto, 1 de tequila">
+      <small>Así el restaurante prepara copas, hielo y servicio.</small>
+    </div>
+  </section>
+
+  <!-- 4. Pago -->
+  <section class="paso" id="paso-pago">
+    <div class="paso-titulo"><span class="num">04</span><h2>Tu cuenta y pago</h2></div>
+    <p class="ayuda">Transfiere el total directamente al restaurante.</p>
+
+    <table class="resumen" id="tabla-resumen"></table>
+
+    <div class="banco" style="margin-top:18px">
+      <div class="linea-b"><div><div class="k">Total a transferir</div><div class="monto-pagar" id="monto-pagar">$0.00</div></div></div>
+      <div class="linea-b"><div><div class="k">Banco</div><div class="v">BBVA</div></div></div>
+      <div class="linea-b"><div><div class="k">Titular de la cuenta</div><div class="v">Maxico Tesoro Nacional</div></div></div>
+      <div class="linea-b"><div><div class="k">No. de cuenta</div><div class="v">0122827212</div></div><button type="button" class="copiar" data-copiar="0122827212">Copiar</button></div>
+      <div class="linea-b"><div><div class="k">CLABE</div><div class="v">012028001228272126</div></div><button type="button" class="copiar" data-copiar="012028001228272126">Copiar</button></div>
+      <div class="linea-b"><div><div class="k">Concepto (obligatorio)</div><div class="v" id="txt-concepto">NAVIDAD-…</div></div><button type="button" class="copiar" id="copiar-concepto">Copiar</button></div>
+    </div>
+
+    <div class="campo">
+      <label for="comprobante">Comprobante de transferencia</label>
+      <input type="file" id="comprobante" name="comprobante" accept="image/*,application/pdf">
+      <small>Imagen o PDF, máx. 4 MB. Si aún no pagas, envía tu preorden y manda el comprobante después por WhatsApp a Luis Carlos (686 201 8837).</small>
+    </div>
+  </section>
+
+  <!-- 5. Facturación -->
+  <section class="paso">
+    <div class="paso-titulo"><span class="num">05</span><h2>Datos de facturación</h2></div>
+    <p class="ayuda">La factura (CFDI 4.0) incluye consumo y servicio. Los datos deben coincidir exactamente con tu Constancia de Situación Fiscal.</p>
+    <div class="campo">
+      <span class="etq">¿Requieres factura? <span class="req">*</span></span>
+      <div class="opciones">
+        <label class="opcion"><input type="radio" name="requiere_factura" value="Sí" checked><span>Sí</span></label>
+        <label class="opcion"><input type="radio" name="requiere_factura" value="No"><span>No</span></label>
+      </div>
+    </div>
+    <div id="bloque-factura">
+      <div class="campo">
+        <label for="razon_social">Nombre o razón social <span class="req">*</span></label>
+        <input type="text" id="razon_social" name="razon_social" placeholder="Tal como aparece en la constancia, sin “S.A. de C.V.”">
+        <small>Para personas morales, el SAT pide la razón social sin el régimen societario.</small>
+      </div>
+      <div class="fila">
+        <div class="campo">
+          <label for="rfc">RFC <span class="req">*</span></label>
+          <input type="text" id="rfc" name="rfc" maxlength="13" style="text-transform:uppercase" placeholder="12 o 13 caracteres">
+        </div>
+        <div class="campo">
+          <label for="cp_fiscal">Código postal fiscal <span class="req">*</span></label>
+          <input type="text" id="cp_fiscal" name="cp_fiscal" maxlength="5" inputmode="numeric">
+        </div>
+      </div>
+      <div class="fila">
+        <div class="campo">
+          <label for="regimen_fiscal">Régimen fiscal <span class="req">*</span></label>
+          <select id="regimen_fiscal" name="regimen_fiscal">
+            <option value="">Selecciona…</option>
+            <option>601 - General de Ley Personas Morales</option>
+            <option>603 - Personas Morales con Fines no Lucrativos</option>
+            <option>605 - Sueldos y Salarios</option>
+            <option>606 - Arrendamiento</option>
+            <option>612 - Personas Físicas con Actividades Empresariales y Profesionales</option>
+            <option>621 - Incorporación Fiscal</option>
+            <option>625 - Actividades con ingresos a través de Plataformas Tecnológicas</option>
+            <option>626 - Régimen Simplificado de Confianza</option>
+            <option>616 - Sin obligaciones fiscales</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="uso_cfdi">Uso de CFDI <span class="req">*</span></label>
+          <select id="uso_cfdi" name="uso_cfdi">
+            <option selected>G03 - Gastos en general</option>
+            <option>S01 - Sin efectos fiscales</option>
+          </select>
+        </div>
+      </div>
+      <div class="campo">
+        <label for="correo_factura">Correo para recibir la factura <span class="req">*</span></label>
+        <input type="email" id="correo_factura" name="correo_factura" autocomplete="email">
+      </div>
+      <div class="campo">
+        <label for="constancia">Constancia de Situación Fiscal (opcional)</label>
+        <input type="file" id="constancia" name="constancia" accept="application/pdf,image/*">
+        <small>Recomendada: evita errores al timbrar. PDF, máx. 4 MB.</small>
+      </div>
+    </div>
+  </section>
+
+  <div id="errores" class="errores oculto" role="alert"></div>
+  <p style="margin:0 0 30px"><button type="submit" class="btn" id="enviar" style="width:100%;padding:15px;font-size:17px">Enviar preorden</button></p>
+</form>
+
+<!-- Confirmación -->
+<section id="confirmacion" class="oculto" aria-live="polite">
+  <div class="sello">✓</div>
+  <h2 style="font-size:30px">¡Preorden recibida!</h2>
+  <p id="conf-texto"></p>
+  <section class="paso"><table class="resumen" id="conf-tabla"></table></section>
+  <div class="acciones">
+    <a class="btn sec" id="btn-wa" target="_blank" rel="noopener">Enviar resumen por WhatsApp</a>
+    <button type="button" class="btn linea" onclick="window.print()">Guardar / imprimir</button>
+  </div>
+</section>
+</main>
+
+<div class="barra" id="barra">
+  <div class="wrap">
+    <div>
+      <div class="t-lbl"><span id="barra-items">0 artículos</span> · incluye 15% de servicio</div>
+      <div class="t-val" id="barra-total">$0.00</div>
+    </div>
+    <a href="#paso-pago" class="btn">Ver cuenta</a>
+  </div>
+</div>
+
+<footer>AATOPBC · Dudas: Luis Carlos Aguirre, secretario · WhatsApp 686 201 8837</footer>
+
+<script>
+/* ===== Configuración ===== */
+const FECHA_LIMITE = "martes 1 de diciembre, 18:00 h";
+const SERVICIO = 0.15;
+const WA_SECRETARIO = "526862018837";
+const ENDPOINT = "/__forms.html"; // archivo estático que Netlify usa para registrar el formulario
+
+const EMPRESAS = ["Adixion Tour, Travel & DMC","Autobuses Real Ejecutivo","Baja Travesies","Baja Wine Tours","Border Tours & Transfers","Calafia Turismo","Coral Express","Destinos Baja Tours","Ensenada Tours","Lomas Travel","MQ Logistics Tours","Premiere Tour","Sibaria Tours","Tebsa Transportes","Viajes Aranfer","Vinamun Tours","Vino Sobre Ruedas","Invitado / otra"];
+
+/* ===== Menú Máxico (precios con IVA) =====
+   [nombre, precio, descripción opcional]; las cadenas sueltas son subtítulos */
+const MENU = [
+ {sec:"Entradas", items:[
+  ["Tostada de atún (1 pz)",165,"Atún marinado, pepino, poro frito, cremoso de aguacate"],
+  ["Tostada Marbella",185,"Atún aleta amarilla, callo de hacha, tobiko, ponzu"],
+  ["Tostada de camarón",185,"Camarón en mayonesa chipotle sobre aguacate"],
+  ["Tostada xeviche maracuyá",195,"Camarón en maracuyá, mango, paté de chorizo"],
+  ["Poke nachos",250,"Atún fresco sobre tostaditas de wonton"],
+  ["Beso azteca",95,"Elote tatemado, queso cotija y chapulines"],
+  ["Xhampiñones",245,"Salteados al vino tinto sobre queso fundido"],
+  ["Papas trufadas",155,"Aceite de trufa y parmesano"],
+  ["Calamares fritos",345,"Sobre papas a la francesa"],
+  ["Tetela La Guelaguetza",195,"Costilla de res y queso Oaxaca sobre mole de ceniza"],
+  ["Caramelo de rib eye",105,"Taco de harina con costra de queso"],
+  ["Taco de lengua",145,""],
+  ["Tacos de pulpo",225,"Dos tacos dorados"],
+  ["Guacamole",185,"Con chicharrón de rib eye"],
+  ["Tabla de quesos",520,"Quesos del Valle de Guadalupe, jamón serrano, fruta"]
+ ]},
+ {sec:"Lo fresco · del mar", items:[
+  ["Rockefeller (6 pz)",345,"Ostiones con espinaca, blue cheese y tocino"],
+  ["Ostiones frescos (6 pz)",230,"Salsas de tamarindo y maracuyá"],
+  ["Ostiones frescos (12 pz)",445,""],
+  ["Carta Blanca c/ostión",110,"Cerveza en lata escarchada"]
+ ]},
+ {sec:"Ensaladas y sopas", items:[
+  ["Ensalada griega",180,""],
+  ["Ensalada de pera al vino tinto",195,""],
+  ["Ensalada Xésar",195,""],
+  ["Crema de almeja",220,"En pan campesino"],
+  ["Sopa de tortilla",150,"Picante"],
+  ["Crema de elote",150,""]
+ ]},
+ {sec:"Platillos", items:[
+  ["Tartar de atún",290,""],
+  ["Tartar de camarón",240,""],
+  ["Aguachile negro 135 g",365,""],
+  ["Camarones tesoro",325,"En tempura sobre papa rallada"],
+  ["Salmón jardinera 200 g",480,"Sobre risotto"],
+  ["Sabor a mar",425,"Fettuccine con pulpo a las brasas"],
+  ["Pasta rigatoni",315,"Salsa de tres quesos y vino blanco"],
+  ["Risotto costilla",549,"Short rib braseado 5 horas"],
+  ["Pollo al pipián",355,"Relleno de mozzarella"],
+  ["Arrachera 350 g",540,"Puré de papa trufado"],
+  ["Rib eye 400 g",740,"Indica el término en notas"],
+  ["Filete mignon 200 g",580,"Indica el término en notas"],
+  ["Aguachile de rib eye 400 g",705,""],
+  ["Mignon a la pimienta",580,"Con papas trufadas"],
+  ["Tabla de carnes (4 personas)",2320,"Rib eye, arrachera, costillas, chistorra y más"],
+  "Extras de proteína (ensaladas y rigatoni)",
+  ["Extra pechuga de pollo",85,""],
+  ["Extra camarones",105,""],
+  "Rincón de los peques",
+  ["Fettuccine pomodoro",220,"Con milanesa de pollo"],
+  ["Pizza peque",220,"Pepperoni con papas"]
+ ]},
+ {sec:"Pizzas", items:[
+  ["Pizza pepperoni",285,""],["Pizza margarita",285,""],["Pizza pollo BBQ",325,""],
+  ["Pizza camarón",345,""],["Pizza pulpo al pastor",365,""]
+ ]},
+ {sec:"Postres", items:[
+  ["Pastel de chocolate",105,""],["Pastel de zanahoria",105,""],
+  ["Extra nieve de queso (para pastel)",30,""],
+  ["Affogato",145,""],["Plátano macho",145,"Flameado, sobre buñuelo"],
+  ["Skillet cookie",140,"Aprox. 15 minutos"],
+  ["Helado artesanal chico",70,"Sabor de temporada"],["Helado artesanal grande",85,""],
+  ["Pastel de crepas",185,"Frutos rojos, Nutella o cajeta y nuez (indícalo en notas)"]
+ ]},
+ {sec:"Coctelería", items:[
+  "Bebidas clásicas",
+  ["Margarita",195,"Mango, pepino, limón o tamarindo"],["Margarita Cadillac",220,""],
+  ["Sangría",195,""],["Paloma",195,""],["Mezcalita",195,"Tamarindo, maracuyá, jamaica o mango"],
+  ["Gin tonic",205,""],["Gin tonic frutos rojos",205,""],["Negroni",195,""],
+  ["Martini",185,""],["Old fashion",185,""],["Whisky sour",205,""],["Mojito",195,""],
+  ["Aperol spritz",205,""],["Carajillo tradicional",205,""],["Espresso martini",195,""],
+  ["Bloody Mary",180,""],["Clamato sin alcohol",120,""],
+  "Drinks Máxicos",
+  ["Carajillo Máxico",195,"Ron artesanal de chocolate y espresso"],["Amarre",195,"Tequila, Campari, limón"],
+  ["La Calaca",205,"Tequila, Controy, guayaba, jamaica"],["Beso de agave",205,"Tequila, Aperol, limón"],
+  ["Mojito Bichicori",195,"Bacanora y guanábana"],["Zebra mule",195,"Vodka, mango, lychee"],
+  ["Llamarada",205,"Mezcal, maracuyá, jamaica"],["Magic gin",195,"Ginebra, pepino, albahaca"],
+  ["Lavandida",195,"Ginebra y lavanda"],["Frida",195,"Ginebra, Aperol, limón"],
+  ["Morral (para compartir)",380,"Aperol, vino espumoso, agua mineral"],
+  ["Torre de gin's",980,"2 gin tonic, 2 frutos rojos, 1 Lavandida, 1 Magic gin"]
+ ]},
+ {sec:"Cervezas", items:[
+  ["Indio",90,""],["Ultra",90,""],["Carta Blanca (caguamita)",65,""],
+  ["Vaso michelado",60,""],["Vaso chelado",15,""],["Vaso cubano",15,""],
+  ["Wendlandt (artesanal)",125,"Foca parlante, Perro del mar o Veraniega"],
+  ["Insurgentes (artesanal)",125,"Juan Cordero, Rompeolas o Tiniebla"]
+ ]},
+ {sec:"Sin alcohol y café", items:[
+  "Refrescantes",
+  ["Limonada Máxico",50,"Frutos rojos, mango o pepino"],["Limonada",45,"Natural o mineral"],
+  ["Naranjada",45,"Natural o mineral"],["Refresco",40,"Coca-Cola, Zero, Light o Sprite"],
+  ["Agua natural",30,""],["Topo Chico",55,""],["Agua mineral Ciel",50,""],["Agua de piedra",110,"Mineral sin gas"],
+  "Barra de café",
+  ["Café regular",65,""],["Espresso",40,""],["Americano",60,""],["Macchiato",85,""],
+  ["Cappuccino",85,""],["Mocha",95,""],["Chocolate",75,""],["Chai",75,""],["Chai sucio",85,""],
+  ["Matcha",85,""],["Cortado",65,""],["Espresso tonic",95,""],
+  ["Latte",95,"Vainilla, caramelo, lavanda, coco, rosa, vietnamita, pistache o avellana"],
+  ["Leche",40,""],["Chocomilk",45,""],["Jugo de naranja",50,""],["Jugo verde",65,""],["Kombucha",85,""]
+ ]},
+ {sec:"Vinos", items:[
+  "Por copa",
+  ["Copa Máxico Xalvaje",185,"Cabernet Sauvignon y Merlot"],
+  ["Copa Máxico Xuave",185,"Sauvignon Blanc, Viognier y Chardonnay"],
+  ["Copa Máxico Xhula",185,"Nebbiolo espumoso"],
+  "Blanco · botella",
+  ["Máxico Xuave",590,""],["Corona del Valle (blanco)",750,"Chardonnay"],["F. Rubio (blanco)",720,"Palomino y Chenin Blanc"],
+  ["Monte Xanic (blanco)",680,"Chenin Colombard y Chenin Blanc"],["Relieve",680,"Chardonnay y Chenin Blanc"],
+  ["Emevé Isabella",780,""],["Barón Balché Double Blanc",690,""],["Magoni Manaz",620,"Viognier y Fiano"],
+  "Rosado · botella",
+  ["Corona del Valle (rosado)",750,"Grenache"],["Casa Emiliana Bla Bla",720,""],
+  ["Las Nubes Jaak",720,""],["Barón Balché Siis Clarete",690,"Semidulce"],
+  "Tinto · botella",
+  ["Máxico Xalvaje",650,"Vino de la casa"],["Monte Xanic Cabernet Sauvignon",1150,""],
+  ["Corona del Valle Merlot",750,""],["Las Nubes Nebbiolo",1100,""],["Magoni Nebbiolo",820,""],
+  ["Kruger",750,"Cabernet y Tempranillo"],["Xecue Etnia",750,"Cabernet y Merlot"],
+  ["Monte Xanic Edición Limitada",1750,""],["Casa Emiliana (tinto)",780,"Syrah y Nebbiolo"],
+  ["Las Nubes Nimbus",850,""],["Tres de Tré",720,""],["Barón Balché Reserva Especial",1850,""],
+  ["F. Rubio Herencia",1100,""],["Emevé Armonía de Tintos",880,""],
+  ["Bodegas Magoni Origen 43",690,""],["Barón Balché MT",690,""],
+  "Espumosos · botella",
+  ["Máxico Xhula",620,"Nebbiolo"],["Symmetria Luminaria",820,"Chenin Blanc y Chenin Colombard"]
+ ]},
+ {sec:"Licores", items:[
+  "Tequila",
+  ["Don Julio Blanco · shot",185,""],["Don Julio Blanco · botella",2000,""],
+  ["Don Julio Reposado · shot",215,""],["Don Julio Reposado · botella",2500,""],
+  ["Don Julio 70 · shot",380,""],["Don Julio 70 · botella",3000,""],
+  ["Don Julio Primavera · shot",500,""],["Don Julio Primavera · botella",8000,""],
+  ["1800 Blanco · shot",220,""],["1800 Añejo · shot",245,""],["1800 Reposado · shot",220,""],
+  ["1800 Cristalino · shot",280,""],["1800 Cristalino · botella",2500,""],
+  ["Maestro Dobel Diamante · shot",245,""],["Maestro Dobel Diamante · botella",3000,""],
+  ["Hornitos Reposado · shot",200,""],
+  ["José Cuervo Tradicional · shot",200,""],["José Cuervo Tradicional · botella",10500,"Precio tal como aparece en la carta"],
+  ["Clase Azul · shot",690,""],
+  "Mezcal",
+  ["400 Conejos Reposado · shot",220,""],["400 Conejos Reposado · botella",2200,""],
+  ["400 Conejos Joven · shot",205,""],["400 Conejos Joven · botella",1800,""],
+  ["Ojo de Tigre Reposado · shot",220,""],["Mezcal Unión · shot",220,""],
+  ["Montelobos Espadín · shot",260,""],["Montelobos Espadín · botella",2300,""],
+  ["Montelobos Pechuga · shot",650,""],
+  "Whiskey",
+  ["Jack Daniel's · shot",220,""],["Jim Beam · shot",185,""],["Maker's Mark · shot",260,""],
+  ["Black Label · shot",360,""],["Black Label · botella",3000,""],["Abasolo · shot",295,""],
+  "Gin",
+  ["Hendrick's · shot",290,""],["Hendrick's · botella",3000,""],
+  ["Tanqueray · shot",220,""],["Tanqueray · botella",1800,""]
+ ]}
+];
+
+/* ===== Estado ===== */
+const fmt = n => "$" + n.toLocaleString("es-MX",{minimumFractionDigits:2,maximumFractionDigits:2});
+const ITEMS = []; // {id, nombre, precio, sec}
+const pedido = {titular:{}, suplente:{}};
+let personaActiva = "titular";
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+
+document.getElementById("txt-limite").textContent = FECHA_LIMITE;
+const selEmp = $("#empresa");
+EMPRESAS.forEach(e => selEmp.add(new Option(e, e)));
+
+/* Construir menú */
+const contMenu = $("#menu");
+MENU.forEach((s, si) => {
+  const det = document.createElement("details");
+  det.className = "seccion"; det.dataset.sec = si;
+  det.innerHTML = `<summary><span>${s.sec}<span class="sel-sec oculto"></span></span></summary>`;
+  const cuerpo = document.createElement("div");
+  s.items.forEach(it => {
+    if (typeof it === "string") { const h = document.createElement("div"); h.className = "sub-sec"; h.textContent = it; cuerpo.appendChild(h); return; }
+    const id = "i" + ITEMS.length;
+    ITEMS.push({id, nombre: it[0], precio: it[1], sec: s.sec});
+    const d = document.createElement("div");
+    d.className = "platillo"; d.dataset.id = id; d.dataset.busca = (it[0] + " " + (it[2]||"") + " " + s.sec).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+    d.innerHTML = `<div class="nombre"><span>${it[0]}</span><span class="puntos"></span><span class="precio">${fmt(it[1]).replace(".00","")}</span></div>
+      <div class="desc">${it[2]||""}</div>
+      <div class="ctrl"><button type="button" class="menos" aria-label="Quitar ${it[0]}" disabled>−</button><output>0</output><button type="button" class="mas" aria-label="Agregar ${it[0]}">+</button></div>`;
+    cuerpo.appendChild(d);
+  });
+  det.appendChild(cuerpo);
+  contMenu.appendChild(det);
+});
+$("#menu details").open = true;
+
+contMenu.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const id = b.closest(".platillo").dataset.id;
+  const p = pedido[personaActiva];
+  p[id] = Math.max(0, (p[id]||0) + (b.classList.contains("mas") ? 1 : -1));
+  if (!p[id]) delete p[id];
+  pintar();
+});
+
+/* Búsqueda */
+$("#buscar").addEventListener("input", e => {
+  const q = e.target.value.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").trim();
+  $$(".platillo").forEach(d => d.classList.toggle("oculto", q && !d.dataset.busca.includes(q)));
+  $$("details.seccion").forEach(det => {
+    const visibles = det.querySelectorAll(".platillo:not(.oculto)").length;
+    det.classList.toggle("oculto", !visibles);
+    if (q) det.open = true;
+    det.querySelectorAll(".sub-sec").forEach(h => h.classList.toggle("oculto", !!q));
+  });
+});
+
+/* Pestañas */
+$$(".pestana").forEach(t => t.addEventListener("click", () => {
+  personaActiva = t.dataset.persona;
+  $$(".pestana").forEach(x => x.setAttribute("aria-selected", x === t));
+  $("#notas_titular").classList.toggle("oculto", personaActiva !== "titular");
+  $("#notas_suplente").classList.toggle("oculto", personaActiva !== "suplente");
+  $("#lbl-notas").textContent = "Notas para el restaurante — " + personaActiva;
+  $("#lbl-notas").htmlFor = "notas_" + personaActiva;
+  pintar();
+}));
+
+/* Suplente / bebidas / factura */
+const conSuplente = () => document.querySelector("input[name=asiste_suplente]:checked").value === "Sí";
+$$("input[name=asiste_suplente]").forEach(r => r.addEventListener("change", () => {
+  const si = conSuplente();
+  $("#campo-suplente").classList.toggle("oculto", !si);
+  $('.pestana[data-persona="suplente"]').classList.toggle("oculto", !si);
+  if (!si && personaActiva === "suplente") $('.pestana[data-persona="titular"]').click();
+  pintar();
+}));
+$$("input[name=bebidas_propias]").forEach(r => r.addEventListener("change", () =>
+  $("#campo-bebidas").classList.toggle("oculto", document.querySelector("input[name=bebidas_propias]:checked").value !== "Sí")));
+const pideFactura = () => document.querySelector("input[name=requiere_factura]:checked").value === "Sí";
+$$("input[name=requiere_factura]").forEach(r => r.addEventListener("change", () =>
+  $("#bloque-factura").classList.toggle("oculto", !pideFactura())));
+["#empresa","#titular","#suplente"].forEach(s => $(s).addEventListener("input", pintar));
+
+/* Cálculos */
+function lineas(persona){
+  return Object.entries(pedido[persona]).map(([id,c]) => { const it = ITEMS.find(x => x.id === id); return {...it, cant:c, importe: c*it.precio}; });
+}
+function totales(){
+  const lt = lineas("titular"), ls = conSuplente() ? lineas("suplente") : [];
+  const subtotal = [...lt, ...ls].reduce((a,l) => a + l.importe, 0);
+  const servicio = Math.round(subtotal * SERVICIO * 100) / 100;
+  return {lt, ls, subtotal, servicio, total: subtotal + servicio, articulos: [...lt,...ls].reduce((a,l)=>a+l.cant,0)};
+}
+function concepto(){
+  const emp = selEmp.value || "EMPRESA";
+  return ("NAVIDAD-" + emp.normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^A-Za-z0-9 ]/g,"").trim().replace(/\s+/g,"-")).toUpperCase().slice(0,40);
+}
+function filasResumen(t){
+  const bloque = (titulo, ls) => `<tr class="persona"><td>${titulo}</td><td class="n"></td></tr>` +
+    (ls.length ? ls.map(l => `<tr><td>${l.cant} × ${l.nombre}</td><td class="n">${fmt(l.importe)}</td></tr>`).join("") : `<tr><td class="vacio">Sin artículos</td><td></td></tr>`);
+  let h = bloque("Titular" + ($("#titular").value ? " — " + esc($("#titular").value) : ""), t.lt);
+  if (conSuplente()) h += bloque("Suplente" + ($("#suplente").value ? " — " + esc($("#suplente").value) : ""), t.ls);
+  h += `<tr class="tot"><td>Subtotal (IVA incluido)</td><td class="n">${fmt(t.subtotal)}</td></tr>
+        <tr><td>Servicio 15%</td><td class="n">${fmt(t.servicio)}</td></tr>
+        <tr class="gran"><td>Total</td><td class="n">${fmt(t.total)}</td></tr>`;
+  return h;
+}
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function pintar(){
+  const p = pedido[personaActiva];
+  $$(".platillo").forEach(d => {
+    const c = p[d.dataset.id] || 0;
+    d.querySelector("output").textContent = c;
+    d.querySelector(".menos").disabled = !c;
+    d.classList.toggle("activo", c > 0);
+  });
+  $$("details.seccion").forEach(det => {
+    const n = [...det.querySelectorAll(".platillo")].reduce((a,d) => a + (p[d.dataset.id]||0), 0);
+    const b = det.querySelector(".sel-sec"); b.textContent = n; b.classList.toggle("oculto", !n);
+  });
+  const t = totales();
+  const cnt = per => { const n = lineas(per).reduce((a,l)=>a+l.cant,0); return n ? `(${n})` : ""; };
+  $("#cnt-titular").textContent = cnt("titular");
+  $("#cnt-suplente").textContent = cnt("suplente");
+  $("#barra-total").textContent = fmt(t.total);
+  $("#barra-items").textContent = t.articulos + (t.articulos === 1 ? " artículo" : " artículos");
+  $("#tabla-resumen").innerHTML = filasResumen(t);
+  $("#monto-pagar").textContent = fmt(t.total);
+  $("#txt-concepto").textContent = concepto();
+}
+
+/* Copiar */
+function copiar(btn, texto){
+  (navigator.clipboard ? navigator.clipboard.writeText(texto) : Promise.reject()).catch(() => {
+    const ta = document.createElement("textarea"); ta.value = texto; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
+  }).finally(() => { btn.textContent = "Copiado"; btn.classList.add("ok"); setTimeout(() => { btn.textContent = "Copiar"; btn.classList.remove("ok"); }, 1600); });
+}
+$$("[data-copiar]").forEach(b => b.addEventListener("click", () => copiar(b, b.dataset.copiar)));
+$("#copiar-concepto").addEventListener("click", e => copiar(e.currentTarget, concepto()));
+
+/* Texto plano del pedido */
+function textoPedido(ls, notas){
+  return (ls.length ? ls.map(l => `${l.cant} x ${l.nombre} (${fmt(l.importe)})`).join("\n") : "Sin artículos") + (notas ? `\nNotas: ${notas}` : "");
+}
+function textoResumen(t){
+  const f = $("#formulario");
+  let s = `PREORDEN COMIDA NAVIDEÑA AATOPBC — 3 dic 2026\nEmpresa: ${selEmp.value}\nTitular: ${f.titular.value} · ${f.telefono.value}\n`;
+  if (conSuplente()) s += `Suplente: ${f.suplente.value}\n`;
+  s += `\nTITULAR\n${textoPedido(t.lt, f.notas_titular.value.trim())}\n`;
+  if (conSuplente()) s += `\nSUPLENTE\n${textoPedido(t.ls, f.notas_suplente.value.trim())}\n`;
+  s += `\nSubtotal: ${fmt(t.subtotal)}\nServicio 15%: ${fmt(t.servicio)}\nTOTAL: ${fmt(t.total)}\nConcepto de pago: ${concepto()}\n`;
+  const beb = document.querySelector("input[name=bebidas_propias]:checked").value;
+  s += `Bebidas propias: ${beb}${beb === "Sí" ? " — " + f.bebidas_detalle.value : ""}\n`;
+  s += pideFactura() ? `Factura: ${f.razon_social.value} · RFC ${f.rfc.value.toUpperCase()} · ${f.regimen_fiscal.value} · CP ${f.cp_fiscal.value} · ${f.uso_cfdi.value} · ${f.correo_factura.value}` : "Factura: No requiere";
+  return s;
+}
+
+/* Validación */
+function validar(){
+  const f = $("#formulario"), err = [];
+  $$(".campo.error").forEach(c => c.classList.remove("error"));
+  const marca = (el, msg) => { err.push(msg); el.closest(".campo")?.classList.add("error"); };
+  if (!f.empresa.value) marca(f.empresa, "Selecciona tu empresa.");
+  if (!f.titular.value.trim()) marca(f.titular, "Escribe el nombre del titular.");
+  if (f.telefono.value.replace(/\D/g,"").length < 10) marca(f.telefono, "Escribe un WhatsApp de 10 dígitos.");
+  if (conSuplente() && !f.suplente.value.trim()) marca(f.suplente, "Escribe el nombre del suplente.");
+  const t = totales();
+  if (!t.lt.length) err.push("Agrega al menos un artículo para el titular.");
+  if (conSuplente() && !t.ls.length) err.push("Agrega al menos un artículo para el suplente (pestaña “Suplente”).");
+  if (document.querySelector("input[name=bebidas_propias]:checked").value === "Sí" && !f.bebidas_detalle.value.trim()) marca(f.bebidas_detalle, "Indica qué bebidas llevarás.");
+  if (pideFactura()){
+    if (!f.razon_social.value.trim()) marca(f.razon_social, "Falta la razón social.");
+    if (!/^[A-ZÑ&]{3,4}\d{6}[A-Z0-9]{3}$/.test(f.rfc.value.trim().toUpperCase())) marca(f.rfc, "El RFC no tiene un formato válido.");
+    if (!/^\d{5}$/.test(f.cp_fiscal.value.trim())) marca(f.cp_fiscal, "El código postal fiscal debe tener 5 dígitos.");
+    if (!f.regimen_fiscal.value) marca(f.regimen_fiscal, "Selecciona el régimen fiscal.");
+    if (!/^\S+@\S+\.\S+$/.test(f.correo_factura.value.trim())) marca(f.correo_factura, "Escribe un correo válido para la factura.");
+  }
+  for (const id of ["comprobante","constancia"]) { const fl = f[id].files[0]; if (fl && fl.size > 4*1024*1024) marca(f[id], "El archivo “" + fl.name + "” pesa más de 4 MB."); }
+  return err;
+}
+
+/* Envío */
+$("#formulario").addEventListener("submit", async e => {
+  e.preventDefault();
+  const f = e.target, cajaErr = $("#errores");
+  const err = validar();
+  if (err.length){
+    cajaErr.innerHTML = "<strong>Revisa lo siguiente:</strong><ul>" + err.map(x => `<li>${x}</li>`).join("") + "</ul>";
+    cajaErr.classList.remove("oculto"); cajaErr.scrollIntoView({behavior:"smooth", block:"center"}); return;
+  }
+  cajaErr.classList.add("oculto");
+  const t = totales();
+  f.pedido_titular.value = textoPedido(t.lt, "");
+  f.pedido_suplente.value = conSuplente() ? textoPedido(t.ls, "") : "";
+  f.subtotal.value = t.subtotal.toFixed(2);
+  f.servicio_15.value = t.servicio.toFixed(2);
+  f.total.value = t.total.toFixed(2);
+  f.concepto_pago.value = concepto();
+  f.rfc.value = f.rfc.value.trim().toUpperCase();
+  const resumen = textoResumen(t);
+  f.resumen.value = resumen;
+
+  const btn = $("#enviar"); btn.disabled = true; btn.textContent = "Enviando…";
+  try {
+    const r = await fetch(ENDPOINT, {method:"POST", body:new FormData(f)});
+    if (!r.ok) throw new Error(r.status);
+    mostrarConfirmacion(t, resumen, true);
+  } catch (x) {
+    btn.disabled = false; btn.textContent = "Enviar preorden";
+    cajaErr.innerHTML = `<strong>No pudimos registrar tu preorden en línea.</strong> Intenta de nuevo en un momento o
+      <a href="https://wa.me/${WA_SECRETARIO}?text=${encodeURIComponent(resumen)}" target="_blank" rel="noopener">envíala por WhatsApp a Luis Carlos</a>.`;
+    cajaErr.classList.remove("oculto");
+  }
+});
+
+function mostrarConfirmacion(t, resumen){
+  $("#formulario").classList.add("oculto");
+  $("#barra").classList.add("oculto");
+  $("#conf-texto").innerHTML = `Gracias, <strong>${esc($("#titular").value)}</strong>. Recuerda transferir <strong>${fmt(t.total)}</strong> a la CLABE <strong>012028001228272126</strong> (BBVA, Maxico Tesoro Nacional) con el concepto <strong>${concepto()}</strong>` +
+    ($("#comprobante").files.length ? "." : " y enviar tu comprobante por WhatsApp.") + " ¡Nos vemos el jueves 3 de diciembre a las 14:00 h!";
+  $("#conf-tabla").innerHTML = filasResumen(t);
+  $("#btn-wa").href = `https://wa.me/${WA_SECRETARIO}?text=${encodeURIComponent(resumen)}`;
+  $("#confirmacion").classList.remove("oculto");
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+pintar();
+</script>
+</body>
+</html>

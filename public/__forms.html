@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="utf-8"><title>Formularios Netlify</title><meta name="robots" content="noindex"></head>
+<body>
+<!-- Archivo para que Netlify detecte el formulario al hacer deploy. No se muestra a los usuarios.
+     Debe tener exactamente los mismos nombres de campo que /navidad/index.html -->
+<form name="preorden-navidad" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" hidden>
+  <input type="hidden" name="form-name" value="preorden-navidad">
+  <input name="bot-field">
+  <input name="empresa">
+  <input name="titular">
+  <input name="telefono">
+  <input name="asiste_suplente">
+  <input name="suplente">
+  <textarea name="pedido_titular"></textarea>
+  <textarea name="notas_titular"></textarea>
+  <textarea name="pedido_suplente"></textarea>
+  <textarea name="notas_suplente"></textarea>
+  <input name="bebidas_propias">
+  <input name="bebidas_detalle">
+  <input name="subtotal">
+  <input name="servicio_15">
+  <input name="total">
+  <input name="concepto_pago">
+  <input type="file" name="comprobante">
+  <input name="requiere_factura">
+  <input name="razon_social">
+  <input name="rfc">
+  <input name="cp_fiscal">
+  <input name="regimen_fiscal">
+  <input name="uso_cfdi">
+  <input name="correo_factura">
+  <input type="file" name="constancia">
+  <textarea name="resumen"></textarea>
+</form>
+</body>
+</html>
