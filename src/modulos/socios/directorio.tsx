@@ -3,12 +3,17 @@
 import { useState } from "react";
 import Link from "next/link";
 import { MapPin, Phone, Globe, ImageIcon } from "lucide-react";
-import { socios } from "./datos";
-import { getSlugForSocio } from "./perfiles";
+import type { Socio } from "./datos";
 
 const ciudades = ["Todas", "Mexicali", "Tijuana", "Ensenada"] as const;
 
-export function Directorio() {
+interface Props {
+  socios: Socio[];
+  /** nombre de empresa → slug de su ficha */
+  slugs: Record<string, string>;
+}
+
+export function Directorio({ socios, slugs }: Props) {
   const [ciudad, setCiudad] = useState<string>("Todas");
   const filtered =
     ciudad === "Todas"
@@ -24,7 +29,7 @@ export function Directorio() {
               Nuestros socios
             </h2>
             <p className="mt-2 text-fluid-base text-muted-foreground">
-              17 empresas profesionales en 4 ciudades de Baja California.
+              {socios.length} empresas profesionales en 4 ciudades de Baja California.
             </p>
           </div>
 
@@ -47,7 +52,7 @@ export function Directorio() {
 
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {filtered.map((socio) => {
-            const perfilSlug = getSlugForSocio(socio.nombre);
+            const perfilSlug = slugs[socio.nombre];
             return (
             <div
               key={socio.nombre}

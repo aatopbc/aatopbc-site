@@ -47,6 +47,9 @@ public/
 | Correo o teléfono de la asociación | `src/compartido/footer.tsx`, `src/modulos/inicio/contacto.tsx` y `src/app/(sitio)/aviso-de-privacidad/page.tsx` |
 | Orden de las secciones del inicio | `src/app/(sitio)/page.tsx` |
 | Menú de navegación | `src/compartido/navbar.tsx` |
+| De dónde leen las páginas los socios y productos (archivos o Supabase) | `src/compartido/datos-sitio.ts` y `supabase/LEEME.md` |
+
+**Si Supabase ya está activo** (ver `supabase/LEEME.md`), los socios, fichas y productos se editan en Supabase, no en los `.ts`.
 
 **Importante:** el `nombre` de un socio debe ser idéntico en `socios/datos.ts`, en `perfiles.ts` y en el campo `empresa` de cada producto de `catalogo/datos.ts`. Así es como se enlazan.
 

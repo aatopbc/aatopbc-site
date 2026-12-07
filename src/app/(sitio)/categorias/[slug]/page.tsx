@@ -11,8 +11,9 @@ import {
   getCategoriaContenido,
 } from "@/modulos/categorias";
 import { categorias } from "@/modulos/categorias";
-import { socios, getSlugForSocio, type Socio } from "@/modulos/socios";
-import { productos, type Producto } from "@/modulos/catalogo";
+import type { Socio } from "@/modulos/socios";
+import { obtenerDatos, slugsPorNombre } from "@/compartido/datos-sitio";
+import type { Producto } from "@/modulos/catalogo";
 
 const iconMap: Record<string, React.ElementType> = {
   wine: Wine, briefcase: Briefcase, mic: Mic, landmark: Landmark,
@@ -39,11 +40,11 @@ export async function generateMetadata({
   };
 }
 
-function SocioCard({ socio }: { socio: Socio }) {
+function SocioCard({ socio, slug }: { socio: Socio; slug?: string }) {
   return (
     <div className="flex flex-col rounded-xl border border-border bg-background p-5">
       <h3 className="text-base font-semibold text-foreground leading-snug">
-        <Link href={`/socios/${getSlugForSocio(socio.nombre)}`} className="hover:text-primary transition-colors">
+        <Link href={`/socios/${slug}`} className="hover:text-primary transition-colors">
           {socio.nombre}
         </Link>
       </h3>
@@ -76,7 +77,7 @@ function SocioCard({ socio }: { socio: Socio }) {
   );
 }
 
-function ProductoCard({ producto }: { producto: Producto }) {
+function ProductoCard({ producto, slug }: { producto: Producto; slug?: string }) {
   return (
     <article className="flex flex-col rounded-2xl border border-border bg-background overflow-hidden">
       <div className="relative h-40 w-full flex items-center justify-center bg-muted/40">
@@ -129,9 +130,9 @@ function ProductoCard({ producto }: { producto: Producto }) {
           </p>
         )}
         <div className="mt-4 flex items-center justify-between border-t border-border pt-4">
-          {getSlugForSocio(producto.empresa) ? (
+          {slug ? (
             <Link
-              href={`/socios/${getSlugForSocio(producto.empresa)}`}
+              href={`/socios/${slug}`}
               className="text-sm font-medium text-primary underline-offset-2 hover:underline"
             >
               {producto.empresa}
@@ -165,6 +166,10 @@ export default async function CategoriaPage({
   const meta = categorias.find((c) => c.id === contenido.id);
   const Icon = meta ? iconMap[meta.icono] : null;
   const color = meta?.color ?? "#1B3A5C";
+
+  const datos = await obtenerDatos();
+  const { socios, productos } = datos;
+  const slugs = slugsPorNombre(datos);
 
   const sociosCategoria = socios.filter((s) =>
     s.categorias.includes(contenido.id)
@@ -245,7 +250,7 @@ export default async function CategoriaPage({
               </h2>
               <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                 {productosCategoria.map((p) => (
-                  <ProductoCard key={p.nombre} producto={p} />
+                  <ProductoCard key={p.nombre} producto={p} slug={slugs[p.empresa]} />
                 ))}
               </div>
             </div>
@@ -265,7 +270,7 @@ export default async function CategoriaPage({
             {sociosCategoria.length > 0 ? (
               <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {sociosCategoria.map((s) => (
-                  <SocioCard key={s.nombre} socio={s} />
+                  <SocioCard key={s.nombre} socio={s} slug={slugs[s.nombre]} />
                 ))}
               </div>
             ) : (

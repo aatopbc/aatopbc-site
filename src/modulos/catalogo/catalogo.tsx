@@ -1,13 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "motion/react";
 import { MapPin, Users, Clock, Tag, ArrowRight, ImageIcon } from "lucide-react";
-import { productos } from "./datos";
+import type { Producto } from "./datos";
 import { categorias as cats } from "@/modulos/categorias/datos";
 import type { Categoria } from "@/modulos/categorias/datos";
-import { getSlugForSocio } from "@/modulos/socios/perfiles";
 import {
   Wine, Briefcase, Mic, Landmark, Gem, Plane, Heart,
   HeartHandshake, Mountain, Bus,
@@ -25,11 +24,20 @@ function getCatMeta(id: Categoria) {
 
 const PAGE_SIZE = 9;
 
-const productosOrdenados = [...productos].sort((a, b) =>
-  a.nombre.localeCompare(b.nombre, "es", { sensitivity: "base" })
-);
+function ordenarPorNombre(productos: Producto[]) {
+  return [...productos].sort((a, b) =>
+    a.nombre.localeCompare(b.nombre, "es", { sensitivity: "base" })
+  );
+}
 
-export function Catalogo() {
+interface Props {
+  productos: Producto[];
+  /** nombre de empresa → slug de su ficha */
+  slugs: Record<string, string>;
+}
+
+export function Catalogo({ productos, slugs }: Props) {
+  const productosOrdenados = useMemo(() => ordenarPorNombre(productos), [productos]);
   const [active, setActive] = useState<Categoria | null>(null);
   const [visible, setVisible] = useState(PAGE_SIZE);
   const filtered = active
@@ -169,9 +177,9 @@ export function Catalogo() {
 
                     {/* Operator + CTA */}
                     <div className="mt-4 flex items-center justify-between border-t border-border pt-4">
-                      {getSlugForSocio(prod.empresa) ? (
+                      {slugs[prod.empresa] ? (
                         <Link
-                          href={`/socios/${getSlugForSocio(prod.empresa)}`}
+                          href={`/socios/${slugs[prod.empresa]}`}
                           className="text-sm font-medium text-primary underline-offset-2 hover:underline"
                         >
                           {prod.empresa}
