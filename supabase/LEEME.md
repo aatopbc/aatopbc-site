@@ -46,6 +46,46 @@ Para trabajar en tu computadora, pon las mismas dos variables en `.env.local`
 **Nunca** pongas la *secret key* (o `service_role`) en Netlify como
 `NEXT_PUBLIC_…` ni en el código: daría permiso de escritura a cualquiera.
 
+## Fase 2: acceso al panel (aatopbc.com/panel)
+
+Cada empresa entra con un enlace que le llega por correo, sin contraseña.
+Solo pueden entrar los correos de la tabla `accesos`: el de cada empresa en
+el directorio 2026 y los administradores. Cualquier otro correo es rechazado
+por la base de datos.
+
+### Activarlo (una sola vez)
+
+1. **SQL Editor**: pega y corre `migrations/20261208000000_accesos.sql`.
+2. **Authentication → URL Configuration**:
+   - *Site URL*: `https://aatopbc.com`
+   - *Redirect URLs* (agrega cada una):
+     - `https://aatopbc.com/panel/auth/confirmar`
+     - `https://deploy-preview-*--aatopbc.netlify.app/panel/auth/confirmar`
+     - `http://localhost:3000/panel/auth/confirmar`
+     - `http://localhost:3100/panel/auth/confirmar`
+3. **Authentication → Emails → Templates** (Supabase solo deja editarlas con SMTP propio, paso 5): en **Magic link** y en
+   **Confirm signup** cambia el asunto a `Tu enlace para entrar al panel de
+   socios AATOPBC` y el cuerpo por el contenido de
+   `plantillas/enlace-acceso.html`. Mientras tanto funciona la plantilla estándar
+   (en inglés), pero el enlace solo sirve en el mismo navegador donde se pidió.
+4. **Authentication → Sign In / Providers → Email**: deja activado *Email*
+   y activado *Allow new users to sign up* (la lista de `accesos` es la que
+   decide quién entra).
+5. **Correo de salida (SMTP)**: el correo de prueba de Supabase solo envía a
+   los miembros de tu equipo en Supabase y muy pocos por hora. Antes de avisar
+   a las empresas, configura en *Authentication → Emails → SMTP Settings* un
+   servicio con remitente `@aatopbc.com`.
+
+### Cambiar quién entra
+
+En **Table Editor → accesos** (hasta que exista `/panel/admin`):
+
+- Cambiar el correo de una empresa: edita `email` en su fila.
+- Agregar un administrador: nueva fila con `email` y `es_admin = true`.
+- Quitar el acceso: borra la fila y, en *Authentication → Users*, borra al usuario.
+
+Los correos van en minúsculas.
+
 ## Mientras no exista el panel (fase 1)
 
 Después de activar Supabase, los cambios de datos se hacen en el **Table Editor**

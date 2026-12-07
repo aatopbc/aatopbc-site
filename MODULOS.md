@@ -26,6 +26,7 @@ src/
     categorias/               datos.ts (lista), contenido.ts (texto de cada página), categorias.tsx
     destinos/                 datos.ts, destinos.tsx
     mesa-directiva/           datos.ts, mesa-directiva.tsx
+    panel/                    sesion.ts, acciones.ts, formulario-entrar.tsx (acceso de socios)
 public/
   images/<módulo>/            ← imágenes de cada módulo (socios, productos, categorias…)
   fonts/                      ← tipografías
@@ -47,6 +48,7 @@ public/
 | Correo o teléfono de la asociación | `src/compartido/footer.tsx`, `src/modulos/inicio/contacto.tsx` y `src/app/(sitio)/aviso-de-privacidad/page.tsx` |
 | Orden de las secciones del inicio | `src/app/(sitio)/page.tsx` |
 | Menú de navegación | `src/compartido/navbar.tsx` |
+| Quién puede entrar al panel de socios | Supabase → Table Editor → `accesos` (ver `supabase/LEEME.md`) |
 | De dónde leen las páginas los socios y productos (archivos o Supabase) | `src/compartido/datos-sitio.ts` y `supabase/LEEME.md` |
 
 **Si Supabase ya está activo** (ver `supabase/LEEME.md`), los socios, fichas y productos se editan en Supabase, no en los `.ts`.
