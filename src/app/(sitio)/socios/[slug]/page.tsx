@@ -23,8 +23,7 @@ import {
   Route,
   Compass,
 } from "lucide-react";
-import { perfilesSocios, getPerfilSocio, socios } from "@/modulos/socios";
-import { productos } from "@/modulos/catalogo";
+import { obtenerDatos } from "@/compartido/datos-sitio";
 import { getSlugForCategoria } from "@/modulos/categorias";
 
 const iconMap: Record<string, React.ElementType> = {
@@ -42,8 +41,9 @@ const iconMap: Record<string, React.ElementType> = {
   compass: Compass,
 };
 
-export function generateStaticParams() {
-  return perfilesSocios.map((p) => ({ slug: p.slug }));
+export async function generateStaticParams() {
+  const { perfiles } = await obtenerDatos();
+  return perfiles.map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({
@@ -52,7 +52,8 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const perfil = getPerfilSocio(slug);
+  const { perfiles, socios, productos } = await obtenerDatos();
+  const perfil = perfiles.find((p) => p.slug === slug);
   if (!perfil) return {};
 
   return {
@@ -67,7 +68,8 @@ export default async function SocioPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const perfil = getPerfilSocio(slug);
+  const { perfiles, socios, productos } = await obtenerDatos();
+  const perfil = perfiles.find((p) => p.slug === slug);
   if (!perfil) notFound();
 
   const socio = socios.find((s) => s.nombre === perfil.nombre);

@@ -3,8 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Phone, Globe } from "lucide-react";
 import { destinos, getDestino } from "@/modulos/destinos";
-import { socios, getSlugForSocio, type Socio } from "@/modulos/socios";
-import { productos } from "@/modulos/catalogo";
+import type { Socio } from "@/modulos/socios";
+import { obtenerDatos, slugsPorNombre } from "@/compartido/datos-sitio";
 
 export function generateStaticParams() {
   return destinos.map((d) => ({ slug: d.slug }));
@@ -30,11 +30,11 @@ export async function generateMetadata({
   };
 }
 
-function SocioCard({ socio }: { socio: Socio }) {
+function SocioCard({ socio, slug }: { socio: Socio; slug?: string }) {
   return (
     <div className="flex flex-col rounded-xl border border-border bg-background p-5">
       <h3 className="text-base font-semibold text-foreground leading-snug">
-        <Link href={`/socios/${getSlugForSocio(socio.nombre)}`} className="hover:text-primary transition-colors">
+        <Link href={`/socios/${slug}`} className="hover:text-primary transition-colors">
           {socio.nombre}
         </Link>
       </h3>
@@ -81,6 +81,10 @@ export default async function DestinoPage({
   const { slug } = await params;
   const destino = getDestino(slug);
   if (!destino) notFound();
+
+  const datos = await obtenerDatos();
+  const { socios, productos } = datos;
+  const slugs = slugsPorNombre(datos);
 
   const sociosBase = socios.filter((s) => s.ciudad === destino.nombre);
   const empresasBase = new Set(sociosBase.map((s) => s.nombre));
@@ -217,7 +221,7 @@ export default async function DestinoPage({
             {sociosBase.length > 0 ? (
               <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {sociosBase.map((s) => (
-                  <SocioCard key={s.nombre} socio={s} />
+                  <SocioCard key={s.nombre} socio={s} slug={slugs[s.nombre]} />
                 ))}
               </div>
             ) : (
@@ -234,7 +238,7 @@ export default async function DestinoPage({
                 </h3>
                 <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                   {sociosServicio.map((s) => (
-                    <SocioCard key={s.nombre} socio={s} />
+                    <SocioCard key={s.nombre} socio={s} slug={slugs[s.nombre]} />
                   ))}
                 </div>
               </div>
