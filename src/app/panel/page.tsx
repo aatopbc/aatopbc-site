@@ -1,12 +1,12 @@
 import Link from "next/link";
-import { ExternalLink, LogOut, Package, Phone, FileText, ShieldCheck } from "lucide-react";
+import { ChevronRight, ExternalLink, FileText, LogOut, Package, Phone, ShieldCheck } from "lucide-react";
 
 import { requerirSesion, salir } from "@/modulos/panel";
 
-const proximamente = [
-  { icono: Phone, titulo: "Contacto y logo", texto: "Teléfono, WhatsApp, redes, equipo y logo." },
-  { icono: FileText, titulo: "Ficha", texto: "Descripción, diferenciadores, cobertura y categorías." },
-  { icono: Package, titulo: "Productos", texto: "Agregar, cambiar o quitar experiencias y sus fotos." },
+const secciones = [
+  { href: "/panel/contacto", icono: Phone, titulo: "Contacto y logo", texto: "Teléfono, WhatsApp, redes, equipo y logo." },
+  { href: "/panel/ficha", icono: FileText, titulo: "Ficha", texto: "Descripción, diferenciadores, cobertura y categorías." },
+  { href: null, icono: Package, titulo: "Productos", texto: "Muy pronto: agregar, cambiar o quitar experiencias y sus fotos." },
 ];
 
 export default async function PanelPage() {
@@ -23,6 +23,7 @@ export default async function PanelPage() {
         {sesion.empresa && (
           <Link
             href={`/socios/${sesion.empresa.slug}`}
+            target="_blank"
             className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground hover:border-primary/40"
           >
             Ver mi página en el sitio <ExternalLink size={14} />
@@ -35,24 +36,44 @@ export default async function PanelPage() {
         )}
       </div>
 
-      {!sesion.empresa && !sesion.esAdmin && (
+      {sesion.empresa ? (
+        <section className="mt-10">
+          <h2 className="text-base font-semibold text-foreground">¿Qué quieres actualizar?</h2>
+          <ul className="mt-4 grid gap-3 sm:grid-cols-3">
+            {secciones.map(({ href, icono: Icono, titulo, texto }) => {
+              const contenido = (
+                <>
+                  <Icono size={18} className="text-primary" />
+                  <p className="mt-2 flex items-center justify-between text-sm font-semibold text-foreground">
+                    {titulo} {href && <ChevronRight size={16} className="text-muted-foreground" />}
+                  </p>
+                  <p className="mt-1 text-xs text-muted-foreground">{texto}</p>
+                </>
+              );
+              return (
+                <li key={titulo}>
+                  {href ? (
+                    <Link
+                      href={href}
+                      className="block h-full rounded-xl border border-border bg-background p-4 transition-colors hover:border-primary/50"
+                    >
+                      {contenido}
+                    </Link>
+                  ) : (
+                    <div className="h-full rounded-xl border border-dashed border-border p-4 opacity-70">{contenido}</div>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ) : (
         <p className="mt-6 rounded-lg bg-amber-50 px-4 py-3 text-sm text-amber-900">
-          Tu correo no está ligado a ninguna empresa. Escribe a info@aatopbc.com.
+          {sesion.esAdmin
+            ? "La administración de todas las empresas llega en la última fase del panel. Por ahora, entra con el correo de una empresa para editarla."
+            : "Tu correo no está ligado a ninguna empresa. Escribe a info@aatopbc.com."}
         </p>
       )}
-
-      <section className="mt-10">
-        <h2 className="text-base font-semibold text-foreground">Muy pronto podrás editar</h2>
-        <ul className="mt-4 grid gap-3 sm:grid-cols-3">
-          {proximamente.map(({ icono: Icono, titulo, texto }) => (
-            <li key={titulo} className="rounded-xl border border-border bg-background p-4">
-              <Icono size={18} className="text-primary" />
-              <p className="mt-2 text-sm font-semibold text-foreground">{titulo}</p>
-              <p className="mt-1 text-xs text-muted-foreground">{texto}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
 
       <form action={salir} className="mt-10">
         <button
