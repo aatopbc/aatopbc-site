@@ -123,6 +123,28 @@ export const datosFicha = z.object({
 
 export type DatosFicha = z.infer<typeof datosFicha>;
 
+// ─── Productos (/panel/productos) ───────────────────────────────────────────
+
+/** Texto de varios renglones (descripción, incluye): se respetan los saltos de línea. */
+const parrafos = (max: number) =>
+  z.string().transform((v) => v.replace(/\r\n/g, "\n").trim()).pipe(z.string().max(max, `Máximo ${max} caracteres.`));
+
+export const datosProducto = z.object({
+  nombre: requerido(120),
+  descripcion: parrafos(3000).pipe(z.string().min(1, "Escribe una descripción.")),
+  categorias: z
+    .array(z.enum(CATEGORIAS as [string, ...string[]]))
+    .min(1, "Elige al menos una categoría.")
+    .max(CATEGORIAS.length),
+  capacidad: opcional(linea(40)),
+  cobertura: opcional(linea(150)),
+  duracion: opcional(linea(60)),
+  precio: opcional(linea(80)),
+  incluye: opcional(parrafos(2000)),
+});
+
+export type DatosProducto = z.infer<typeof datosProducto>;
+
 // ─── Imágenes ───────────────────────────────────────────────────────────────
 
 export const TIPOS_IMAGEN: Record<string, string> = {

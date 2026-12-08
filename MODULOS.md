@@ -50,6 +50,7 @@ public/
 | Menú de navegación | `src/compartido/navbar.tsx` |
 | Quién puede entrar al panel de socios | Supabase → Table Editor → `accesos` (ver `supabase/LEEME.md`) |
 | Qué puede editar una empresa en el panel y sus límites | `src/modulos/panel/validacion.ts` |
+| Recuperar un producto que una empresa quitó en el panel | Supabase → Table Editor → `productos`, `activo = true` (ver `supabase/LEEME.md`) |
 | De dónde leen las páginas los socios y productos (archivos o Supabase) | `src/compartido/datos-sitio.ts` y `supabase/LEEME.md` |
 
 **Si Supabase ya está activo** (ver `supabase/LEEME.md`), los socios, fichas y productos se editan en Supabase, no en los `.ts`.

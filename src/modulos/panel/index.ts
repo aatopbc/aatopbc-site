@@ -8,3 +8,6 @@ export { FormularioEntrar } from "./formulario-entrar";
 export { EncabezadoSeccion } from "./encabezado";
 export { EditorContacto } from "./editor-contacto";
 export { EditorFicha } from "./editor-ficha";
+export { cargarProducto, cargarProductos } from "./datos-panel";
+export { EditorProducto } from "./editor-producto";
+export { ListaProductos } from "./lista-productos";
