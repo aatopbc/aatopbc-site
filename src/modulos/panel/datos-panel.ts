@@ -1,7 +1,38 @@
 import "server-only";
 
 import { clienteConSesion } from "@/compartido/supabase/servidor";
-import type { FilaContacto, FilaEmpresa } from "@/compartido/supabase/mapeo";
+import type { FilaContacto, FilaEmpresa, FilaProducto } from "@/compartido/supabase/mapeo";
+
+/** Productos activos de la empresa, en el orden en que se muestran. */
+export async function cargarProductos(empresaId: string): Promise<FilaProducto[]> {
+  const db = await clienteConSesion();
+  const { data, error } = await db
+    .from("productos")
+    .select("*")
+    .eq("empresa_id", empresaId)
+    .eq("activo", true)
+    .order("orden");
+  if (error) throw new Error(error.message);
+  return (data ?? []) as FilaProducto[];
+}
+
+/**
+ * Un producto de la empresa. Se filtra por empresa a propósito: los productos
+ * activos de todas las empresas son públicos, pero aquí solo se edita lo propio.
+ */
+export async function cargarProducto(empresaId: string, id: string): Promise<FilaProducto | null> {
+  if (!/^[0-9a-f-]{36}$/i.test(id)) return null;
+  const db = await clienteConSesion();
+  const { data, error } = await db
+    .from("productos")
+    .select("*")
+    .eq("id", id)
+    .eq("empresa_id", empresaId)
+    .eq("activo", true)
+    .maybeSingle();
+  if (error) throw new Error(error.message);
+  return (data as FilaProducto | null) ?? null;
+}
 
 export interface EmpresaEditable {
   empresa: FilaEmpresa;

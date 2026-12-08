@@ -6,7 +6,7 @@ import { requerirSesion, salir } from "@/modulos/panel";
 const secciones = [
   { href: "/panel/contacto", icono: Phone, titulo: "Contacto y logo", texto: "Teléfono, WhatsApp, redes, equipo y logo." },
   { href: "/panel/ficha", icono: FileText, titulo: "Ficha", texto: "Descripción, diferenciadores, cobertura y categorías." },
-  { href: null, icono: Package, titulo: "Productos", texto: "Muy pronto: agregar, cambiar o quitar experiencias y sus fotos." },
+  { href: "/panel/productos", icono: Package, titulo: "Productos", texto: "Agregar, cambiar o quitar experiencias y sus fotos." },
 ];
 
 export default async function PanelPage() {

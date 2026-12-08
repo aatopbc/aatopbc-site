@@ -115,6 +115,17 @@ Hasta que exista `/panel/admin`: en **Table Editor → historial** busca el
 cambio, copia el valor de `antes` y ponlo de vuelta en la fila (o vuelve a
 poner `activo = true` en un contacto quitado).
 
+## Fase 4: cada empresa maneja sus productos
+
+- `/panel/productos`: lista con subir, bajar, editar y quitar.
+- `/panel/productos/nuevo` y `/panel/productos/<id>`: nombre, descripción,
+  categorías, capacidad, cobertura, duración, precio, qué incluye y foto.
+- Un producto nuevo va al final de la lista de la empresa.
+- Quitar un producto lo desactiva (`activo = false`), no lo borra. Para
+  recuperarlo: **Table Editor → productos**, vuelve a poner `activo = true`.
+- Las fotos van al bucket `empresas`, carpeta `<slug>/producto-<fecha>.<ext>`.
+- No necesita SQL nuevo: usa los permisos y el historial de la fase 3.
+
 ## Cambios directos en la base
 
 Los datos de las empresas se editan en el panel o en el **Table Editor** de

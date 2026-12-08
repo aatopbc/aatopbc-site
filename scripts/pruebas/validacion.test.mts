@@ -6,7 +6,8 @@ import { test } from "node:test";
 
 import { socios } from "../../src/modulos/socios/datos.ts";
 import { perfilesSocios } from "../../src/modulos/socios/perfiles.ts";
-import { datosContacto, datosFicha, erroresPorCampo } from "../../src/modulos/panel/validacion.ts";
+import { productos } from "../../src/modulos/catalogo/datos.ts";
+import { datosContacto, datosFicha, datosProducto, erroresPorCampo } from "../../src/modulos/panel/validacion.ts";
 
 const vacio = (v: string | undefined | null) => v ?? "";
 
@@ -47,6 +48,25 @@ for (const socio of socios) {
       cobertura: perfil.cobertura ?? [],
     });
     assert.ok(r.success, JSON.stringify(r.success ? null : erroresPorCampo(r.error)));
+  });
+}
+
+for (const p of productos) {
+  test(`Producto «${p.nombre}»: es válido y no cambia al guardarlo`, () => {
+    // Igual que lo arma editor-producto.tsx
+    const r = datosProducto.safeParse({
+      nombre: p.nombre,
+      descripcion: p.descripcion,
+      categorias: p.categorias,
+      capacidad: vacio(p.capacidad),
+      cobertura: vacio(p.cobertura),
+      duracion: vacio(p.duracion),
+      precio: vacio(p.precio),
+      incluye: vacio(p.incluye),
+    });
+    assert.ok(r.success, JSON.stringify(r.success ? null : erroresPorCampo(r.error)));
+    assert.equal(r.data.descripcion, p.descripcion);
+    assert.equal(r.data.incluye, p.incluye ?? null);
   });
 }
 
