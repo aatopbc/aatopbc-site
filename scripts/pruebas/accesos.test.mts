@@ -1,55 +1,12 @@
 // Pruebas de la fase 2 (acceso por correo): npm run test:datos
 
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
-import { PGlite } from "@electric-sql/pglite";
-
 import { socios } from "../../src/modulos/socios/datos.ts";
-import { generarSemilla } from "../generar-semilla.mts";
+import { comoUsuario, crearBase, crearUsuario } from "./base.mts";
 
-const leer = (archivo: string) =>
-  readFileSync(new URL(`../../supabase/migrations/${archivo}`, import.meta.url), "utf8");
-
-// Lo mínimo de Supabase que el esquema necesita (en Supabase ya existe).
-const simulacionSupabase = `
-  create role anon nologin;
-  create role authenticated nologin;
-  create schema auth;
-  create table auth.users (id uuid primary key default gen_random_uuid(), email text);
-  create function auth.uid() returns uuid language sql stable as
-    $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
-  grant usage on schema public, auth to anon, authenticated;
-  grant execute on function auth.uid() to anon, authenticated;
-`;
-
-async function base() {
-  const db = new PGlite();
-  await db.exec(simulacionSupabase);
-  await db.exec(leer("20261207000000_esquema_inicial.sql"));
-  await db.exec(generarSemilla());
-  await db.exec(leer("20261208000000_accesos.sql"));
-  return db;
-}
-
-async function crearUsuario(db: PGlite, email: string): Promise<string> {
-  const { rows } = await db.query<{ id: string }>(
-    "insert into auth.users (email) values ($1) returning id",
-    [email],
-  );
-  return rows[0].id;
-}
-
-/** Corre una consulta como un usuario con sesión (rol authenticated). */
-async function comoUsuario<T>(db: PGlite, uid: string, sql: string): Promise<T[]> {
-  await db.exec(`set role authenticated; select set_config('request.jwt.claim.sub', '${uid}', false);`);
-  try {
-    return (await db.query<T>(sql)).rows;
-  } finally {
-    await db.exec("reset role; select set_config('request.jwt.claim.sub', '', false);");
-  }
-}
+const base = () => crearBase(3);
 
 const conCorreo = socios.filter((s) => s.email);
 

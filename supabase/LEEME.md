@@ -86,8 +86,38 @@ En **Table Editor → accesos** (hasta que exista `/panel/admin`):
 
 Los correos van en minúsculas.
 
-## Mientras no exista el panel (fase 1)
+## Fase 3: cada empresa edita su contacto, ficha y logo
 
-Después de activar Supabase, los cambios de datos se hacen en el **Table Editor**
-de Supabase (no en los `.ts`, que ya no se leen en producción). Tras editar, el
-sitio lo refleja en menos de una hora, o al instante con *Trigger deploy*.
+- `/panel/contacto`: datos generales, logo, equipo y contactos extra.
+- `/panel/ficha`: eslogan, descripción, segmentos, diferenciadores, cobertura,
+  dirección y categorías.
+- Al guardar, el sitio se actualiza al momento (`updateTag` + `revalidatePath`).
+- La base impide que una empresa cambie filas de otra, su nombre, su slug o
+  su orden. Quitar un contacto lo desactiva (`activo = false`), no lo borra.
+- Cada cambio queda en **historial** (quién, cuándo, antes y después). Solo
+  los administradores lo leen.
+- Los logos se guardan en Storage, bucket `empresas`, carpeta `<slug>/`.
+
+### Activarlo (una sola vez)
+
+1. **SQL Editor**: corre `migrations/20261209000000_edicion.sql` y
+   `migrations/20261209000100_imagenes.sql`.
+2. **Aviso por correo** a info@aatopbc.com en cada cambio. En Netlify →
+   *Environment variables* agrega:
+   - `SMTP_USUARIO` = `admin@aatopbc.com`
+   - `SMTP_CONTRASENA` = la contraseña de aplicación de Google (la misma del
+     SMTP de Supabase). Marca la variable como **secreta**.
+   Sin estas variables los cambios se guardan igual, solo no llega el aviso.
+
+### Deshacer un cambio
+
+Hasta que exista `/panel/admin`: en **Table Editor → historial** busca el
+cambio, copia el valor de `antes` y ponlo de vuelta en la fila (o vuelve a
+poner `activo = true` en un contacto quitado).
+
+## Cambios directos en la base
+
+Los datos de las empresas se editan en el panel o en el **Table Editor** de
+Supabase (no en los `.ts`, que ya no se leen en producción). Un cambio hecho en
+el Table Editor aparece en el sitio en menos de una hora, o al instante con
+*Trigger deploy*.
