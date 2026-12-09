@@ -21,12 +21,12 @@ src/
     footer.tsx
   modulos/                    ← una carpeta por sección o tema
     inicio/                   hero, "¿Por qué AATOPBC?", contacto
-    socios/                   datos.ts (contacto), perfiles.ts (fichas), directorio.tsx
-    catalogo/                 datos.ts (productos/experiencias), catalogo.tsx
+    socios/                   tipos de los datos (datos.ts, perfiles.ts), directorio.tsx
+    catalogo/                 tipo Producto (datos.ts), catalogo.tsx
     categorias/               datos.ts (lista), contenido.ts (texto de cada página), categorias.tsx
     destinos/                 datos.ts, destinos.tsx
     mesa-directiva/           datos.ts, mesa-directiva.tsx
-    panel/                    acceso (sesion.ts, acciones.ts) y edición (guardar.ts, validacion.ts, editor-*.tsx)
+    panel/                    acceso (sesion.ts, acciones.ts), edición (guardar.ts, validacion.ts, editor-*.tsx) y administración (admin.ts, historial.ts)
     bolsa-tramos/             Bolsa de Tramos Vacíos (/panel/tramos): datos.ts, formato.ts, acciones.ts, tablero.tsx
 public/
   images/<módulo>/            ← imágenes de cada módulo (socios, productos, categorias…)
@@ -39,9 +39,10 @@ public/
 
 | Quiero cambiar… | Archivo |
 |---|---|
-| Datos de contacto de un socio (contacto, teléfono, correo, WhatsApp, redes) | `src/modulos/socios/datos.ts` |
-| La ficha de un socio (descripción, equipo, cobertura) | `src/modulos/socios/perfiles.ts` |
-| Un producto o experiencia del catálogo | `src/modulos/catalogo/datos.ts` |
+| Contacto, ficha, logo o productos de un socio | aatopbc.com/panel (la empresa, o un admin en «Empresas y accesos» → Editar) |
+| Agregar, renombrar, ocultar o mostrar una empresa | `/panel/admin` como admin |
+| Correo con el que una empresa entra al panel | `/panel/admin` → la empresa → «Correo de acceso» |
+| Deshacer un cambio o recuperar un producto quitado | `/panel/admin/historial` |
 | La lista de categorías o su color/imagen | `src/modulos/categorias/datos.ts` |
 | El texto de una página de categoría | `src/modulos/categorias/contenido.ts` |
 | Un destino | `src/modulos/destinos/datos.ts` |
@@ -49,17 +50,14 @@ public/
 | Correo o teléfono de la asociación | `src/compartido/footer.tsx`, `src/modulos/inicio/contacto.tsx` y `src/app/(sitio)/aviso-de-privacidad/page.tsx` |
 | Orden de las secciones del inicio | `src/app/(sitio)/page.tsx` |
 | Menú de navegación | `src/compartido/navbar.tsx` |
-| Quién puede entrar al panel de socios | Supabase → Table Editor → `accesos` (ver `supabase/LEEME.md`) |
+| Quién es administrador del panel | Supabase → Table Editor → `accesos`, `es_admin` (ver `supabase/LEEME.md`) |
 | Qué puede editar una empresa en el panel y sus límites | `src/modulos/panel/validacion.ts` |
-| Recuperar un producto que una empresa quitó en el panel | Supabase → Table Editor → `productos`, `activo = true` (ver `supabase/LEEME.md`) |
 | Qué empresas entran a la Bolsa de Tramos Vacíos | `/panel/tramos` como admin → "Empresas del piloto", o Supabase → `bolsa_participantes` |
 | Zonas de origen y destino de la Bolsa | `/panel/tramos` como admin → "Administrar zonas" |
 | Reglas del piloto, unidades y tipos de tramo de la Bolsa | `src/modulos/bolsa-tramos/datos.ts` |
-| De dónde leen las páginas los socios y productos (archivos o Supabase) | `src/compartido/datos-sitio.ts` y `supabase/LEEME.md` |
+| Cómo leen las páginas los socios y productos (Supabase) | `src/compartido/datos-sitio.ts` y `supabase/LEEME.md` |
 
-**Si Supabase ya está activo** (ver `supabase/LEEME.md`), los socios, fichas y productos se editan en Supabase, no en los `.ts`.
-
-**Importante:** el `nombre` de un socio debe ser idéntico en `socios/datos.ts`, en `perfiles.ts` y en el campo `empresa` de cada producto de `catalogo/datos.ts`. Así es como se enlazan.
+Los socios, fichas y productos viven en Supabase y se editan en el panel: ya no hay copias en archivos `.ts`. Para trabajar en tu computadora necesitas `.env.local` (copia `.env.example`, ver `supabase/LEEME.md`).
 
 ## Cómo se ve un módulo
 

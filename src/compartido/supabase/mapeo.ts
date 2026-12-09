@@ -1,9 +1,9 @@
 // Conversión entre las filas de Supabase y los tipos que ya usa el sitio
 // (Socio, PerfilSocio, Producto). Así los componentes no cambian: reciben
-// exactamente la misma forma de datos venga de la base o de los archivos.
+// exactamente la misma forma de datos que tenían cuando vivían en archivos .ts.
 //
 // Solo usa `import type`, para que también pueda correr directo en Node
-// (scripts/generar-semilla.mts) sin pasar por Next.
+// (las pruebas de scripts/pruebas) sin pasar por Next.
 
 import type { Categoria } from "@/modulos/categorias/datos";
 import type { Producto } from "@/modulos/catalogo/datos";
@@ -167,88 +167,3 @@ export function filasADatos(
   return { socios, perfiles, productos: productosSitio };
 }
 
-/**
- * Los tipos del sitio → filas de Supabase. Lo usa el script de la carga
- * inicial. `crearId` genera los identificadores (uuid).
- */
-export function datosAFilas(datos: DatosSitio, crearId: () => string) {
-  const perfilPorNombre = new Map(datos.perfiles.map((p) => [p.nombre, p]));
-  const empresas: FilaEmpresa[] = [];
-  const contactos: FilaContacto[] = [];
-  const productos: FilaProducto[] = [];
-  const idPorNombre = new Map<string, string>();
-
-  datos.socios.forEach((s, i) => {
-    const perfil = perfilPorNombre.get(s.nombre);
-    if (!perfil) throw new Error(`El socio "${s.nombre}" no tiene ficha en perfiles.ts`);
-    const id = crearId();
-    idPorNombre.set(s.nombre, id);
-
-    empresas.push({
-      id,
-      slug: perfil.slug,
-      nombre: s.nombre,
-      orden: i + 1,
-      contacto_principal: s.contacto,
-      ciudad: s.ciudad,
-      telefono: s.telefono,
-      email: s.email ?? null,
-      whatsapp: s.whatsapp,
-      web: s.web ?? null,
-      facebook: s.facebook ?? null,
-      instagram: s.instagram ?? null,
-      logo: s.logo ?? null,
-      categorias: s.categorias,
-      eslogan: perfil.eslogan ?? null,
-      bio: perfil.bio ?? null,
-      anios_experiencia: perfil.aniosExperiencia ?? null,
-      segmentos: perfil.segmentos ?? null,
-      diferenciadores: perfil.diferenciadores ?? null,
-      cobertura: perfil.cobertura ?? null,
-      direccion: perfil.direccion ?? null,
-    });
-
-    let orden = 0;
-    for (const m of perfil.equipo ?? []) {
-      contactos.push({
-        id: crearId(), empresa_id: id, tipo: "persona", orden: ++orden,
-        nombre: m.nombre, puesto: m.puesto, telefono: m.telefono ?? null, email: m.email ?? null,
-        etiqueta: null, valor: null, href: null,
-      });
-    }
-    for (const c of perfil.contactos ?? []) {
-      contactos.push({
-        id: crearId(), empresa_id: id, tipo: "canal", orden: ++orden,
-        nombre: null, puesto: null, telefono: null, email: null,
-        etiqueta: c.etiqueta, valor: c.valor, href: c.href ?? null,
-      });
-    }
-  });
-
-  for (const p of datos.perfiles) {
-    if (!idPorNombre.has(p.nombre)) {
-      throw new Error(`La ficha "${p.nombre}" no coincide con ningún socio de datos.ts`);
-    }
-  }
-
-  datos.productos.forEach((p, i) => {
-    const empresaId = idPorNombre.get(p.empresa);
-    if (!empresaId) throw new Error(`El producto "${p.nombre}" tiene una empresa desconocida: "${p.empresa}"`);
-    productos.push({
-      id: crearId(),
-      empresa_id: empresaId,
-      orden: i + 1,
-      nombre: p.nombre,
-      descripcion: p.descripcion,
-      categorias: p.categorias,
-      capacidad: p.capacidad ?? null,
-      cobertura: p.cobertura ?? null,
-      duracion: p.duracion ?? null,
-      precio: p.precio ?? null,
-      incluye: p.incluye ?? null,
-      imagen: p.imagen ?? null,
-    });
-  });
-
-  return { empresas, contactos, productos };
-}

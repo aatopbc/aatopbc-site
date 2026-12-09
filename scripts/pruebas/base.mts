@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 
 import { PGlite } from "@electric-sql/pglite";
 
-import { generarSemilla } from "../generar-semilla.mts";
+import { SEMILLA } from "./semilla.mts";
 
 export const leerMigracion = (archivo: string) =>
   readFileSync(new URL(`../../supabase/migrations/${archivo}`, import.meta.url), "utf8");
@@ -15,7 +15,7 @@ const simulacionSupabase = `
   create role anon nologin;
   create role authenticated nologin;
   create schema auth;
-  create table auth.users (id uuid primary key default gen_random_uuid(), email text);
+  create table auth.users (id uuid primary key default gen_random_uuid(), email text, last_sign_in_at timestamptz);
   create function auth.uid() returns uuid language sql stable as
     $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
   grant usage on schema public, auth to anon, authenticated;
@@ -39,6 +39,7 @@ export const MIGRACIONES = [
   "privilegios-supabase",
   "20261210000000_bolsa_tramos.sql",
   "20261210000100_bolsa_permisos.sql",
+  "20261211000000_administracion.sql",
 ];
 
 export async function crearBase(hasta = MIGRACIONES.length) {
@@ -46,7 +47,7 @@ export async function crearBase(hasta = MIGRACIONES.length) {
   await db.exec(simulacionSupabase);
   for (const m of MIGRACIONES.slice(0, hasta)) {
     await db.exec(
-      m === "semilla" ? generarSemilla() : m === "privilegios-supabase" ? privilegiosSupabase : leerMigracion(m),
+      m === "semilla" ? SEMILLA : m === "privilegios-supabase" ? privilegiosSupabase : leerMigracion(m),
     );
   }
   return db;

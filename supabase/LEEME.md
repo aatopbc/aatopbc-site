@@ -1,21 +1,15 @@
 # Supabase · base de datos de socios
 
-Fase 1 del panel de socios (ver `PLAN-PANEL-SOCIOS.md`). Desde esta fase, los
-socios, sus fichas y sus productos pueden vivir en Supabase en lugar de los
-archivos `.ts`. El sitio se ve exactamente igual.
+Los socios, sus fichas y sus productos viven en Supabase y se editan en el
+Panel de Socios (aatopbc.com/panel). Desde la fase 5 ya no existen copias en
+archivos `.ts`: el sitio necesita `NEXT_PUBLIC_SUPABASE_URL` y
+`NEXT_PUBLIC_SUPABASE_KEY` (en Netlify y en `.env.local`).
 
-## Cómo decide el sitio de dónde leer
+Si Supabase falla (o está vacío), el build se detiene y Netlify deja publicada
+la versión anterior. Nunca se publica un sitio sin socios.
 
-| Variables en Netlify | El sitio lee de… |
-|---|---|
-| Sin `NEXT_PUBLIC_SUPABASE_URL` / `NEXT_PUBLIC_SUPABASE_KEY` | Los archivos `src/modulos/socios/*.ts` y `src/modulos/catalogo/datos.ts` |
-| Con las dos variables | Supabase |
-
-Si Supabase está configurado pero falla (o está vacío), el build se detiene y
-Netlify deja publicada la versión anterior. Nunca se publica un sitio sin socios.
-
-Las páginas siguen siendo estáticas. Se actualizan solas cada hora y, desde la
-fase 2, al momento en que una empresa guarda cambios en el panel.
+Las páginas son estáticas. Se actualizan solas cada hora y al momento en que
+alguien guarda cambios en el panel.
 
 ## Archivos
 
@@ -126,6 +120,32 @@ poner `activo = true` en un contacto quitado).
 - Las fotos van al bucket `empresas`, carpeta `<slug>/producto-<fecha>.<ext>`.
 - No necesita SQL nuevo: usa los permisos y el historial de la fase 3.
 
+## Fase 5: administración (aatopbc.com/panel/admin)
+
+1. En Supabase → **SQL Editor** → *New query*: pega todo
+   `migrations/20261211000000_administracion.sql` y presiona **Run**.
+   Se puede correr de nuevo sin problema.
+
+Con eso, quien entra con un correo de administrador (`accesos.es_admin`) ve en
+el panel:
+
+- **Empresas y accesos**: todas las empresas, su correo de acceso, cuándo
+  entraron por última vez y cuántos productos tienen.
+  - **Editar**: abre el panel de esa empresa (contacto, logo, ficha,
+    productos) con un aviso arriba. Cada cambio queda en el historial con el
+    correo del administrador. «Volver a administración» lo cierra.
+  - **Correo de acceso**: al cambiarlo, el correo anterior deja de entrar al
+    momento.
+  - **Nombre y visibilidad**: una empresa oculta desaparece del sitio, pero
+    puede seguir entrando al panel. Su dirección (/socios/…) no cambia.
+  - **Agregar empresa**: nace oculta, con su correo de acceso listo.
+- **Historial de cambios**: quién cambió qué y cuándo. **Deshacer** regresa
+  solo los campos de ese guardado; en un producto quitado lo recupera, y en uno
+  agregado lo quita.
+
+Agregar o quitar administradores sigue siendo en **Table Editor → accesos**
+(`es_admin = true`, sin `empresa_id`).
+
 ## Bolsa de Tramos Vacíos (aatopbc.com/panel/tramos)
 
 Piloto donde las empresas publican los tramos en que sus unidades viajarán
@@ -166,6 +186,6 @@ directorio) y el SMTP de la fase 2 para recibir su enlace de entrada.
 ## Cambios directos en la base
 
 Los datos de las empresas se editan en el panel o en el **Table Editor** de
-Supabase (no en los `.ts`, que ya no se leen en producción). Un cambio hecho en
+Supabase. Un cambio hecho en
 el Table Editor aparece en el sitio en menos de una hora, o al instante con
 *Trigger deploy*.
