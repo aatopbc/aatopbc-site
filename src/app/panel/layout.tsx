@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ShieldCheck } from "lucide-react";
+
+import { dejarDeAdministrar, obtenerSesion } from "@/modulos/panel";
 
 export const metadata: Metadata = {
   title: "Panel de socios — AATOPBC",
@@ -7,7 +10,9 @@ export const metadata: Metadata = {
 };
 
 // El panel no lleva el menú ni el pie del sitio público.
-export default function PanelLayout({ children }: { children: React.ReactNode }) {
+export default async function PanelLayout({ children }: { children: React.ReactNode }) {
+  const sesion = await obtenerSesion();
+
   return (
     <div className="min-h-dvh bg-muted/30">
       <header className="border-b border-border bg-background">
@@ -22,6 +27,21 @@ export default function PanelLayout({ children }: { children: React.ReactNode })
           </Link>
         </div>
       </header>
+      {sesion?.comoAdmin && sesion.empresa && (
+        <div className="border-b border-amber-200 bg-amber-50">
+          <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-2 px-6 py-2.5 text-sm text-amber-900">
+            <p className="flex items-center gap-1.5">
+              <ShieldCheck size={15} className="shrink-0" />
+              Estás editando <strong>{sesion.empresa.nombre}</strong> como administrador.
+            </p>
+            <form action={dejarDeAdministrar}>
+              <button type="submit" className="cursor-pointer font-semibold underline-offset-2 hover:underline">
+                Volver a administración
+              </button>
+            </form>
+          </div>
+        </div>
+      )}
       {/* La Bolsa de Tramos (.bolsa-ancha) ocupa todo el ancho. */}
       <main className="mx-auto max-w-3xl px-6 py-10 has-[.bolsa-ancha]:max-w-none">{children}</main>
     </div>

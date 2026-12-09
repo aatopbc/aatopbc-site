@@ -4,16 +4,23 @@ import { useState } from "react";
 import { useFormStatus } from "react-dom";
 
 /**
- * Botón de quitar con confirmación dentro de la página (sin la ventana
- * `confirm()` del navegador, que algunos navegadores bloquean en silencio).
- * El primer clic pregunta; «Sí, quitar» envía el formulario.
+ * Botón con confirmación dentro de la página (sin la ventana `confirm()` del
+ * navegador, que algunos navegadores bloquean en silencio). El primer clic
+ * pregunta; «Sí, …» envía el formulario.
  */
-export function BotonQuitar({
-  nombre,
+export function BotonConfirmar({
+  etiqueta,
+  pregunta,
+  confirmar,
+  enviando,
   className,
   children,
 }: {
-  nombre: string;
+  /** Nombre accesible del botón inicial, por ejemplo «Quitar Ruta del Vino». */
+  etiqueta: string;
+  pregunta: string;
+  confirmar: string;
+  enviando: string;
   className: string;
   children: React.ReactNode;
 }) {
@@ -22,22 +29,22 @@ export function BotonQuitar({
 
   if (!preguntando) {
     return (
-      <button type="button" className={className} aria-label={`Quitar ${nombre}`} onClick={() => setPreguntando(true)}>
+      <button type="button" className={className} aria-label={etiqueta} onClick={() => setPreguntando(true)}>
         {children}
       </button>
     );
   }
 
   return (
-    <span data-preguntando className="ml-1 inline-flex items-center gap-1 text-xs" role="group" aria-label={`¿Quitar ${nombre}?`}>
-      <span className="text-muted-foreground">¿Quitar?</span>
+    <span data-preguntando className="ml-1 inline-flex items-center gap-1 text-xs" role="group" aria-label={`${etiqueta}?`}>
+      <span className="text-muted-foreground">{pregunta}</span>
       <button
         type="submit"
         autoFocus
         disabled={pending}
         className="cursor-pointer rounded-md bg-red-700 px-2 py-1 font-semibold text-white hover:bg-red-800 disabled:opacity-60"
       >
-        {pending ? "Quitando…" : "Sí, quitar"}
+        {pending ? enviando : confirmar}
       </button>
       <button
         type="button"
@@ -48,5 +55,28 @@ export function BotonQuitar({
         No
       </button>
     </span>
+  );
+}
+
+/** Quitar un producto de la lista. */
+export function BotonQuitar({
+  nombre,
+  className,
+  children,
+}: {
+  nombre: string;
+  className: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <BotonConfirmar
+      etiqueta={`Quitar ${nombre}`}
+      pregunta="¿Quitar?"
+      confirmar="Sí, quitar"
+      enviando="Quitando…"
+      className={className}
+    >
+      {children}
+    </BotonConfirmar>
   );
 }

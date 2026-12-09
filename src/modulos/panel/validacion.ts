@@ -169,3 +169,30 @@ export function erroresPorCampo(error: z.ZodError): Record<string, string> {
   }
   return fuera;
 }
+
+// ─── Administración (/panel/admin) ─────────────────────────────────────────
+
+/** Correo con el que una empresa entra al panel. */
+export const correoAcceso = z.string().trim().toLowerCase().pipe(correo);
+
+export const datosEmpresaAdmin = z.object({
+  nombre: requerido(80).min(2, "Escribe el nombre completo."),
+  activo: z.boolean(),
+});
+
+export const empresaNueva = z.object({
+  nombre: requerido(80).min(2, "Escribe el nombre completo."),
+  ciudad: z.enum(CIUDADES as [string, ...string[]], { error: "Elige una ciudad de la lista." }),
+  contacto: requerido(80),
+  email: correoAcceso,
+});
+
+/** «Border Tours & Transfers» → «border-tours-transfers»: la dirección de su página. */
+export function slugDe(nombre: string): string {
+  return nombre
+    .normalize("NFD")
+    .replace(/\p{Diacritic}/gu, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}

@@ -1,9 +1,8 @@
-// Pruebas de la fase 1 del panel de socios:
+// Pruebas de la base del sitio:
 //   npm run test:datos
 //
-// 1. Ida y vuelta: archivos .ts → filas → tipos del sitio = idéntico.
-// 2. Esquema + carga inicial en un Postgres en memoria (PGlite), leyendo
-//    como visitante anónimo, tal como lo hará el sitio.
+// Esquema + carga inicial (supabase/seed.sql) en un Postgres en memoria
+// (PGlite), leyendo como visitante anónimo, tal como lo hace el sitio.
 
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -11,18 +10,14 @@ import { test } from "node:test";
 
 import { PGlite } from "@electric-sql/pglite";
 
-import { productos } from "../../src/modulos/catalogo/datos.ts";
-import { socios } from "../../src/modulos/socios/datos.ts";
-import { perfilesSocios } from "../../src/modulos/socios/perfiles.ts";
 import {
-  datosAFilas,
   filasADatos,
   type DatosSitio,
   type FilaContacto,
   type FilaEmpresa,
   type FilaProducto,
 } from "../../src/compartido/supabase/mapeo.ts";
-import { generarSemilla } from "../generar-semilla.mts";
+import { perfilesSocios, productos, SEMILLA, socios } from "./semilla.mts";
 
 const estaticos: DatosSitio = { socios, perfiles: perfilesSocios, productos };
 
@@ -52,7 +47,7 @@ async function baseConCarga() {
   const db = new PGlite();
   await db.exec(simulacionSupabase);
   await db.exec(migracion);
-  await db.exec(generarSemilla());
+  await db.exec(SEMILLA);
   return db;
 }
 
@@ -68,15 +63,13 @@ async function leerComoAnonimo(db: PGlite): Promise<DatosSitio> {
   }
 }
 
-test("ida y vuelta: archivos → filas → sitio sin cambios", () => {
-  let n = 0;
-  const filas = datosAFilas(estaticos, () => `id-${++n}`);
-  const vuelta = filasADatos(filas.empresas, filas.contactos, filas.productos);
-  assert.deepEqual(normalizar(vuelta), normalizar(estaticos));
-});
-
-test("la carga inicial es estable (mismo archivo cada vez)", () => {
-  assert.equal(generarSemilla(), generarSemilla());
+test("la carga inicial trae los 17 socios, cada uno con su ficha", () => {
+  assert.equal(socios.length, 17);
+  assert.ok(productos.length > 0);
+  const nombres = new Set(socios.map((s) => s.nombre));
+  assert.deepEqual(new Set(perfilesSocios.map((p) => p.nombre)), nombres);
+  for (const p of productos) assert.ok(nombres.has(p.empresa), `producto sin empresa: ${p.nombre}`);
+  assert.equal(new Set(perfilesSocios.map((p) => p.slug)).size, perfilesSocios.length, "slugs repetidos");
 });
 
 test("esquema + carga en Postgres: el visitante ve exactamente los datos actuales", async () => {
@@ -125,6 +118,6 @@ test("la base rechaza categorías inventadas", async () => {
 
 test("la carga inicial no se puede correr dos veces", async () => {
   const db = await baseConCarga();
-  await assert.rejects(db.exec(generarSemilla()), /ya tiene datos/);
+  await assert.rejects(db.exec(SEMILLA), /ya tiene datos/);
   await db.close();
 });

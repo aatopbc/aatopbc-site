@@ -7,7 +7,6 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "semilla": "node scripts/generar-semilla.mts",
     "test:datos": "node --test scripts/pruebas/"
   },
   "dependencies": {

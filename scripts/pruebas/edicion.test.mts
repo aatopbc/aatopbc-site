@@ -5,7 +5,7 @@ import { test } from "node:test";
 
 import type { PGlite } from "@electric-sql/pglite";
 
-import { socios } from "../../src/modulos/socios/datos.ts";
+import { socios } from "./semilla.mts";
 import { comoUsuario, crearBase, crearUsuario } from "./base.mts";
 
 const [a, b] = socios.filter((s) => s.email);
