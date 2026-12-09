@@ -15,6 +15,8 @@ export interface Sesion {
   userId: string;
   email: string;
   esAdmin: boolean;
+  /** Su empresa está habilitada en la Bolsa de Tramos Vacíos. */
+  enBolsa: boolean;
   /** La empresa ligada al correo; null para un administrador sin empresa. */
   empresa: EmpresaDelPanel | null;
 }
@@ -30,13 +32,15 @@ export const obtenerSesion = cache(async (): Promise<Sesion | null> => {
   } = await db.auth.getUser();
   if (!user) return null;
 
-  const [vinculo, admin] = await Promise.all([
+  const [vinculo, admin, bolsa] = await Promise.all([
     db
       .from("usuarios_empresa")
       .select("empresas ( id, nombre, slug )")
       .eq("user_id", user.id)
       .maybeSingle(),
     db.rpc("soy_admin"),
+    // Si la migración de la Bolsa aún no corre en Supabase, da error y queda en false.
+    db.rpc("en_la_bolsa"),
   ]);
 
   const empresa = (vinculo.data?.empresas ?? null) as EmpresaDelPanel | null;
@@ -44,6 +48,7 @@ export const obtenerSesion = cache(async (): Promise<Sesion | null> => {
     userId: user.id,
     email: user.email ?? "",
     esAdmin: admin.data === true,
+    enBolsa: bolsa.data === true,
     empresa,
   };
 });

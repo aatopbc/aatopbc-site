@@ -126,6 +126,43 @@ poner `activo = true` en un contacto quitado).
 - Las fotos van al bucket `empresas`, carpeta `<slug>/producto-<fecha>.<ext>`.
 - No necesita SQL nuevo: usa los permisos y el historial de la fase 3.
 
+## Bolsa de Tramos Vacíos (aatopbc.com/panel/tramos)
+
+Piloto donde las empresas publican los tramos en que sus unidades viajarán
+vacías (de ida a recoger, de regreso o en traslado) para que otro socio les
+asigne un servicio y oferte por WhatsApp. La asociación no cobra ni factura.
+
+- Entran con el mismo acceso por correo del panel. Solo ven la Bolsa las
+  empresas habilitadas en `bolsa_participantes` y la AATOPBC.
+- Cada empresa publica los suyos y **solo ella** cambia el estatus de sus
+  tramos. La empresa sale de la sesión: no se puede publicar a nombre de otra.
+- La AATOPBC (`admin@aatopbc.com`) administra zonas y empresas del piloto y
+  puede borrar cualquier tramo; no publica ni cambia estatus.
+- El WhatsApp se precarga con el de la empresa en el directorio y se puede
+  cambiar al publicar.
+- "Hoy" y "vencido" se calculan con la hora de Tijuana. Los tramos vencidos se
+  ocultan solos (siguen en la base; "Ver vencidos" los muestra).
+- No necesita variables de entorno nuevas.
+
+### Activarlo (una sola vez)
+
+1. **SQL Editor**: corre `migrations/20261210000000_bolsa_tramos.sql` (crea
+   las 19 zonas iniciales y habilita a Border Tours & Transfers) y después
+   `migrations/20261210000100_bolsa_permisos.sql` (quita los permisos que
+   Supabase da por defecto a las tablas nuevas).
+2. Listo: la tarjeta "Bolsa de tramos vacíos" aparece en el panel de las
+   empresas habilitadas.
+
+### Habilitar o quitar a una empresa
+
+- En `/panel/tramos`, entrando como `admin@aatopbc.com`: botón **Empresas del
+  piloto** y marca o desmarca la empresa. El cambio es inmediato.
+- O en **Table Editor → bolsa_participantes**: agrega o borra la fila con el
+  `empresa_id` de la empresa.
+
+La empresa necesita además su correo en `accesos` (ya lo tienen las 17 del
+directorio) y el SMTP de la fase 2 para recibir su enlace de entrada.
+
 ## Cambios directos en la base
 
 Los datos de las empresas se editan en el panel o en el **Table Editor** de

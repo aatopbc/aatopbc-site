@@ -22,19 +22,32 @@ const simulacionSupabase = `
   grant execute on function auth.uid() to anon, authenticated;
 `;
 
+// Supabase da TODOS los permisos a anon y authenticated en cada tabla o
+// función nueva del esquema public. Las migraciones deben quitarlos.
+// (Desde la Bolsa se simula; las fases anteriores ya revocaban por su cuenta.)
+const privilegiosSupabase = `
+  alter default privileges in schema public grant all on tables to anon, authenticated;
+  alter default privileges in schema public grant all on functions to anon, authenticated;
+`;
+
 /** Migraciones que se prueban con PGlite (la de Storage necesita Supabase real). */
 export const MIGRACIONES = [
   "20261207000000_esquema_inicial.sql",
   "semilla",
   "20261208000000_accesos.sql",
   "20261209000000_edicion.sql",
+  "privilegios-supabase",
+  "20261210000000_bolsa_tramos.sql",
+  "20261210000100_bolsa_permisos.sql",
 ];
 
 export async function crearBase(hasta = MIGRACIONES.length) {
   const db = new PGlite();
   await db.exec(simulacionSupabase);
   for (const m of MIGRACIONES.slice(0, hasta)) {
-    await db.exec(m === "semilla" ? generarSemilla() : leerMigracion(m));
+    await db.exec(
+      m === "semilla" ? generarSemilla() : m === "privilegios-supabase" ? privilegiosSupabase : leerMigracion(m),
+    );
   }
   return db;
 }
