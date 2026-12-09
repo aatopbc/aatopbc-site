@@ -1,5 +1,17 @@
 import Link from "next/link";
-import { Building2, ChevronRight, ExternalLink, FileText, History, LogOut, Package, Phone, ShieldCheck, Truck } from "lucide-react";
+import {
+  BarChart3,
+  Building2,
+  ChevronRight,
+  ExternalLink,
+  FileText,
+  History,
+  LogOut,
+  Package,
+  Phone,
+  ShieldCheck,
+  Truck,
+} from "lucide-react";
 
 import { requerirSesion, salir } from "@/modulos/panel";
 
@@ -14,6 +26,13 @@ const bolsa = {
   icono: Truck,
   titulo: "Bolsa de tramos vacíos",
   texto: "Publica tus viajes en vacío o hazle una oferta a otro socio.",
+};
+
+const observatorio = {
+  href: "/panel/observatorio",
+  icono: BarChart3,
+  titulo: "Observatorio Turístico",
+  texto: "Cada lunes, tus servicios y personas atendidas de la semana anterior.",
 };
 
 const administracion = [
@@ -34,6 +53,12 @@ const administracion = [
     icono: Truck,
     titulo: "Bolsa de tramos vacíos",
     texto: "Zonas, empresas del piloto y moderación.",
+  },
+  {
+    href: observatorio.href,
+    icono: BarChart3,
+    titulo: "Observatorio Turístico",
+    texto: "Participación semanal, cierres del mes, empresas del piloto y descarga de la base.",
   },
 ];
 
@@ -68,7 +93,11 @@ export default async function PanelPage() {
         <section className="mt-10">
           <h2 className="text-base font-semibold text-foreground">¿Qué quieres actualizar?</h2>
           <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {(sesion.enBolsa ? [...secciones, bolsa] : secciones).map(({ href, icono: Icono, titulo, texto }) => {
+            {[
+              ...(sesion.enObservatorio ? [observatorio] : []),
+              ...secciones,
+              ...(sesion.enBolsa ? [bolsa] : []),
+            ].map(({ href, icono: Icono, titulo, texto }) => {
               const contenido = (
                 <>
                   <Icono size={18} className="text-primary" />
