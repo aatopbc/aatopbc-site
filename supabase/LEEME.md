@@ -146,8 +146,10 @@ asigne un servicio y oferte por WhatsApp. La asociación no cobra ni factura.
 
 ### Activarlo (una sola vez)
 
-1. **SQL Editor**: corre `migrations/20261210000000_bolsa_tramos.sql`. Crea
-   las 19 zonas iniciales y habilita a Border Tours & Transfers.
+1. **SQL Editor**: corre `migrations/20261210000000_bolsa_tramos.sql` (crea
+   las 19 zonas iniciales y habilita a Border Tours & Transfers) y después
+   `migrations/20261210000100_bolsa_permisos.sql` (quita los permisos que
+   Supabase da por defecto a las tablas nuevas).
 2. Listo: la tarjeta "Bolsa de tramos vacíos" aparece en el panel de las
    empresas habilitadas.
 

@@ -112,6 +112,35 @@ test("la dueña cambia el estatus; no puede cambiar otros campos", async () => {
   await db.close();
 });
 
+test("sin sesión no se puede leer ni escribir nada de la Bolsa", async () => {
+  const { db } = await preparar();
+  await db.exec("set role anon");
+  for (const t of ["tramos", "zonas", "bolsa_participantes"]) {
+    await assert.rejects(db.query(`select * from public.${t}`), /permission denied/, t);
+  }
+  await assert.rejects(db.query("update public.zonas set orden = 0"), /permission denied/);
+  await assert.rejects(db.query(`select public.guardar_zonas('[]'::jsonb)`), /permission denied/);
+  await db.exec("reset role");
+  await db.close();
+});
+
+test("la dueña no puede cambiar la fecha, la empresa ni el WhatsApp después de publicar", async () => {
+  const { db, uidA } = await preparar();
+  const t = await publicar(db, uidA);
+  for (const cambio of ["fecha = '2020-01-01'", "whatsapp = '520000000000'", "creado_en = now()"]) {
+    await assert.rejects(
+      comoUsuario(db, uidA, `update public.tramos set ${cambio} where id = $1`, [t.id]),
+      /permission denied/,
+      cambio,
+    );
+  }
+  await assert.rejects(
+    comoUsuario(db, uidA, "insert into public.zonas (region, nombre) values ('X', 'Y')"),
+    /permission denied/,
+  );
+  await db.close();
+});
+
 test("la AATOPBC ve y borra cualquier tramo, pero no cambia su estatus", async () => {
   const { db, uidA, uidAdmin } = await preparar();
   const t = await publicar(db, uidA);
