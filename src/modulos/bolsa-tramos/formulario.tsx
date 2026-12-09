@@ -126,9 +126,9 @@ export function FormularioTramo({
         <input {...props("fecha")} type="date" min={hoy} value={campos.fecha} onChange={poner("fecha")} className={entrada} required />
         {error("fecha")}
       </label>
-      <fieldset className={etiqueta}>
+      <fieldset className={`${etiqueta} min-w-0`}>
         <legend className="mb-1.5">Ventana de tiempo disponible (opcional)</legend>
-        <div className="flex items-center gap-2">
+        <div className="flex min-w-0 items-center gap-2">
           <input
             {...props("hora")}
             aria-label="Disponible desde"
