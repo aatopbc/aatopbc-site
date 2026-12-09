@@ -87,3 +87,10 @@ test("porcentaje de registro, semáforo y frase de difusión", () => {
     "En octubre, 14 empresas de la AATOPBC reportaron 310 servicios y 4,800 atenciones en Baja California. El 85% de la cifra proviene de registros.",
   );
 });
+
+test("la frase de difusión concuerda con una sola empresa", () => {
+  assert.equal(
+    fraseDifusion("2026-11", 1, 4, 40, null),
+    "En noviembre, 1 empresa de la AATOPBC reportó 4 servicios y 40 atenciones en Baja California.",
+  );
+});

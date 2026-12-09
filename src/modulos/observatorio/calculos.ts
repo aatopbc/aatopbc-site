@@ -79,6 +79,6 @@ export const numero = (n: number) => n.toLocaleString("es-MX");
 /** Frase para difusión con los totales agregados del mes. */
 export function fraseDifusion(mes: string, empresas: number, servicios: number, personas: number, registro: number | null) {
   const nombre = mesTexto(mes).split(" ")[0];
-  const base = `En ${nombre}, ${empresas} ${empresas === 1 ? "empresa" : "empresas"} de la AATOPBC reportaron ${numero(servicios)} servicios y ${numero(personas)} atenciones en Baja California.`;
+  const base = `En ${nombre}, ${empresas === 1 ? "1 empresa de la AATOPBC reportó" : `${empresas} empresas de la AATOPBC reportaron`} ${numero(servicios)} servicios y ${numero(personas)} atenciones en Baja California.`;
   return registro === null ? base : `${base} El ${registro}% de la cifra proviene de registros.`;
 }
