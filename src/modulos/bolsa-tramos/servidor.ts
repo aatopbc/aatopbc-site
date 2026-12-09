@@ -14,6 +14,7 @@ export interface FilaTramo {
   destino: string;
   fecha: string;
   hora: string | null;
+  hora_hasta: string | null;
   unidad: Tramo["unidad"];
   capacidad: number;
   precio: number | null;
@@ -37,6 +38,7 @@ export function filaATramo(f: FilaTramo): Tramo {
     destino: f.destino,
     fecha: f.fecha,
     hora: f.hora ? f.hora.slice(0, 5) : null,
+    horaHasta: f.hora_hasta ? f.hora_hasta.slice(0, 5) : null,
     unidad: f.unidad,
     capacidad: f.capacidad,
     precio: f.precio,

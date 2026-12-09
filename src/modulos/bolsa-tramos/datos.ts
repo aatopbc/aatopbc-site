@@ -30,8 +30,10 @@ export interface Tramo {
   destino: string;
   /** YYYY-MM-DD */
   fecha: string;
-  /** HH:MM o null */
+  /** Ventana disponible: desde (HH:MM o null)… */
   hora: string | null;
+  /** …hasta (HH:MM o null; solo si hay "desde"). */
+  horaHasta: string | null;
   unidad: Unidad;
   capacidad: number;
   /** MXN; null = "A convenir" */

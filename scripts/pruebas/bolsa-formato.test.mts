@@ -5,6 +5,7 @@ import { test } from "node:test";
 
 import { socios } from "./semilla.mts";
 import {
+  enlaceGrupo,
   enlaceOferta,
   formatoFecha,
   hoyEnTijuana,
@@ -42,6 +43,7 @@ const tramo = {
   destino: "Mexicali",
   fecha: "2026-12-10",
   hora: "14:00",
+  horaHasta: "18:00",
   unidad: "Sprinter" as const,
   capacidad: 14,
   precio: null,
@@ -54,15 +56,22 @@ const tramo = {
 test("precio vacío = A convenir; la oferta va al número y con el texto correctos", () => {
   assert.equal(precioTexto(null), "A convenir");
   assert.match(precioTexto(3500), /3,500/);
+  // api.whatsapp.com directo: wa.me cambia los emojis por "�" al redirigir.
   const url = new URL(enlaceOferta(tramo));
-  assert.equal(url.origin + url.pathname, "https://wa.me/16199473856");
+  assert.equal(url.origin + url.pathname, "https://api.whatsapp.com/send");
+  assert.equal(url.searchParams.get("phone"), "16199473856");
   assert.equal(
     url.searchParams.get("text"),
-    `Hola, vi tu tramo vacío Aeropuerto Tijuana → Mexicali del ${formatoFecha("2026-12-10")} en la Bolsa de Tramos Vacíos AATOPBC. Me interesa para ___ pasajeros. Te ofrezco $___ MXN. ¿Te acomoda?`,
+    `Hola, vi tu tramo vacío Aeropuerto Tijuana → Mexicali del ${formatoFecha("2026-12-10")} en la Bolsa de Tramos Vacíos AATOPBC. Me interesa para ___ pasajeros. Te ofrezco $___ MXN. ¿Tenemos un acuerdo? 🤝`,
   );
   const aviso = textoGrupo(tramo);
   assert.match(aviso, /Precio a convenir \(negociable\)/);
-  assert.match(aviso, /14:00 aprox\./);
+  assert.match(aviso, /🕑 Disponible 14:00 a 18:00/);
+  assert.match(textoGrupo({ ...tramo, horaHasta: null }), /🕑 Disponible desde 14:00/);
+  assert.doesNotMatch(textoGrupo({ ...tramo, hora: null, horaHasta: null }), /🕑/);
+  const grupo = new URL(enlaceGrupo(aviso));
+  assert.equal(grupo.origin + grupo.pathname, "https://api.whatsapp.com/send");
+  assert.equal(grupo.searchParams.get("text"), aviso);
 });
 
 const ZONAS = ["Aeropuerto Tijuana", "Mexicali", "Tijuana"];
@@ -72,6 +81,7 @@ const formulario = {
   destino: "Mexicali",
   fecha: "2026-12-10",
   hora: "14:00:00",
+  hora_hasta: "18:00",
   unidad: "Sprinter",
   capacidad: "14",
   precio: "",
@@ -86,7 +96,16 @@ test("validación: acepta el formulario y limpia hora, precio y WhatsApp", () =>
   assert.equal(r.precio, null);
   assert.equal(r.capacidad, 14);
   assert.equal(r.whatsapp, "526862018837");
-  assert.equal(esquemaTramo("2026-12-08", ZONAS).parse({ ...formulario, hora: "" }).hora, null);
+  assert.equal(r.hora_hasta, "18:00");
+  assert.equal(esquemaTramo("2026-12-08", ZONAS).parse({ ...formulario, hora: "", hora_hasta: "" }).hora, null);
+});
+
+test("validación: la ventana de tiempo va de una hora a otra posterior", () => {
+  const e = esquemaTramo("2026-12-08", ZONAS);
+  assert.equal(e.parse({ ...formulario, hora_hasta: "" }).hora_hasta, null);
+  assert.equal(e.safeParse({ ...formulario, hora_hasta: "13:00" }).success, false);
+  assert.equal(e.safeParse({ ...formulario, hora_hasta: "14:00" }).success, false);
+  assert.equal(e.safeParse({ ...formulario, hora: "", hora_hasta: "18:00" }).success, false);
 });
 
 test("validación: rechaza fecha pasada, zonas iguales o fuera del catálogo, capacidad y notas", () => {

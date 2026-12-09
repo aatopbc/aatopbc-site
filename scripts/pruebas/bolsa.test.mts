@@ -181,6 +181,11 @@ test("se rechazan fechas pasadas, mismo origen y destino y zonas fuera del catá
   await assert.rejects(publicar(db, uidA, { origen: "Cancún" }), /catálogo/);
   await assert.rejects(publicar(db, uidA, { capacidad: 61 }));
   await assert.rejects(publicar(db, uidA, { hora: "14:00:00" }));
+  // Ventana de tiempo: "hasta" solo con "desde" y después de ella.
+  await publicar(db, uidA, { hora_hasta: "18:00" });
+  await assert.rejects(publicar(db, uidA, { hora_hasta: "13:00" }));
+  await assert.rejects(publicar(db, uidA, { hora: null, hora_hasta: "18:00" }));
+  await assert.rejects(publicar(db, uidA, { hora_hasta: "25:00" }));
   await assert.rejects(publicar(db, uidA, { notas: "x".repeat(301) }));
   const hoy = (await db.query<{ f: string }>("select public.hoy_tijuana()::text as f")).rows[0].f;
   await publicar(db, uidA, { fecha: hoy });

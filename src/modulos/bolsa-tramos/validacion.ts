@@ -8,6 +8,16 @@ import { normalizarWhatsapp } from "./formato.ts";
 
 const texto = (max: number) => z.string().trim().max(max, `Máximo ${max} caracteres.`);
 
+/** HH:MM opcional ("" → null); acepta segundos y los quita. */
+const hora = () =>
+  z
+    .string()
+    .trim()
+    .default("")
+    .transform((h) => h.slice(0, 5))
+    .refine((h) => h === "" || /^([01]\d|2[0-3]):[0-5]\d$/.test(h), "Hora no válida.")
+    .transform((h) => (h === "" ? null : h));
+
 export function esquemaTramo(hoy: string, zonas: string[]) {
   const enCatalogo = (v: string) => zonas.some((z) => z.toLowerCase() === v.toLowerCase());
   return z
@@ -19,12 +29,8 @@ export function esquemaTramo(hoy: string, zonas: string[]) {
         .string()
         .regex(/^\d{4}-\d{2}-\d{2}$/, "Elige la fecha.")
         .refine((f) => f >= hoy, "La fecha ya pasó."),
-      hora: z
-        .string()
-        .trim()
-        .transform((h) => h.slice(0, 5))
-        .refine((h) => h === "" || /^([01]\d|2[0-3]):[0-5]\d$/.test(h), "Hora no válida.")
-        .transform((h) => (h === "" ? null : h)),
+      hora: hora(),
+      hora_hasta: hora(),
       unidad: z.enum(UNIDADES, { error: "Elige el tipo de unidad." }),
       capacidad: z.coerce
         .number({ error: "Escribe la capacidad." })
@@ -54,6 +60,14 @@ export function esquemaTramo(hoy: string, zonas: string[]) {
     .refine((t) => t.origen.toLowerCase() !== t.destino.toLowerCase(), {
       path: ["destino"],
       message: "El origen y el destino no pueden ser iguales.",
+    })
+    .refine((t) => !t.hora_hasta || t.hora, {
+      path: ["hora"],
+      message: "Indica desde qué hora está disponible.",
+    })
+    .refine((t) => !t.hora_hasta || !t.hora || t.hora_hasta > t.hora, {
+      path: ["hora_hasta"],
+      message: "La hora final debe ser después de la inicial.",
     });
 }
 
