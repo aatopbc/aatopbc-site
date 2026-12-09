@@ -183,6 +183,40 @@ asigne un servicio y oferte por WhatsApp. La asociación no cobra ni factura.
 La empresa necesita además su correo en `accesos` (ya lo tienen las 17 del
 directorio) y el SMTP de la fase 2 para recibir su enlace de entrada.
 
+## Observatorio Turístico (aatopbc.com/panel/observatorio)
+
+Cada lunes las empresas reportan, por tipo de servicio (transportación, tours,
+agencia, grupos/DMC), los **servicios realizados** y las **personas
+atendidas** de la semana anterior. Una vez al mes confirman el total, el
+estado de la cifra (registro, estimado o sin dato) y su fuente. No se piden
+tarifas, ingresos ni datos de clientes.
+
+- `obs_empresas`: empresas habilitadas y los tipos de servicio de cada una.
+  Solo la AATOPBC habilita; cada empresa marca sus tipos la primera vez.
+- `obs_semanas`: corte semanal, una fila por empresa, semana (su lunes) y tipo.
+- `obs_meses`: cierre mensual, una fila por empresa, mes y tipo. Es la base
+  oficial del Observatorio.
+- Servicios y personas vacíos = **sin dato** (hubo operación, falta la
+  cifra). El 0 es "no hubo actividad".
+- Cada empresa ve solo sus cifras; la AATOPBC ve todas, la participación, los
+  totales y descarga la base en CSV. La AATOPBC también puede capturar por una
+  empresa (Empresas y accesos → Editar → Observatorio).
+- Nadie escribe directo en las tablas: todo pasa por funciones `obs_*()` que
+  revisan quién escribe, que la semana o el mes ya terminaron y que las
+  personas no sean menos que los servicios.
+- Se pueden cerrar meses desde enero de 2026 (para recuperar el cierre 2026).
+- No necesita variables de entorno nuevas.
+
+### Activarlo (una sola vez)
+
+1. **SQL Editor**: corre `migrations/20261213000000_observatorio.sql`. Se
+   puede correr más de una vez.
+2. En `/panel/observatorio`, entrando como `admin@aatopbc.com`, marca las
+   empresas del piloto en **Empresas del piloto**. La tarjeta "Observatorio
+   Turístico" aparece en su panel al momento.
+
+Quitar a una empresa le quita el acceso, pero conserva sus tipos y sus cifras.
+
 ## Cambios directos en la base
 
 Los datos de las empresas se editan en el panel o en el **Table Editor** de

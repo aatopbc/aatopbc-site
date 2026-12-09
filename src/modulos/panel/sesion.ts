@@ -22,6 +22,11 @@ export interface Sesion {
   /** Su empresa está habilitada en la Bolsa de Tramos Vacíos. */
   enBolsa: boolean;
   /**
+   * La empresa del panel captura en el Observatorio Turístico. Para un
+   * administrador que edita una empresa: si esa empresa está habilitada.
+   */
+  enObservatorio: boolean;
+  /**
    * La empresa ligada al correo. Para un administrador: la que eligió editar
    * en /panel/admin, o null si no eligió ninguna.
    */
@@ -41,7 +46,7 @@ export const obtenerSesion = cache(async (): Promise<Sesion | null> => {
   } = await db.auth.getUser();
   if (!user) return null;
 
-  const [vinculo, admin, bolsa] = await Promise.all([
+  const [vinculo, admin, bolsa, observatorio] = await Promise.all([
     db
       .from("usuarios_empresa")
       .select("empresas ( id, nombre, slug )")
@@ -50,11 +55,14 @@ export const obtenerSesion = cache(async (): Promise<Sesion | null> => {
     db.rpc("soy_admin"),
     // Si la migración de la Bolsa aún no corre en Supabase, da error y queda en false.
     db.rpc("en_la_bolsa"),
+    // Igual con el Observatorio.
+    db.rpc("en_observatorio"),
   ]);
 
   const esAdmin = admin.data === true;
   let empresa = (vinculo.data?.empresas ?? null) as EmpresaDelPanel | null;
   let comoAdmin = false;
+  let enObservatorio = observatorio.data === true;
 
   // La cookie solo vale para administradores; la base además rechaza
   // cualquier cambio de quien no lo sea.
@@ -65,6 +73,13 @@ export const obtenerSesion = cache(async (): Promise<Sesion | null> => {
       if (data) {
         empresa = data as EmpresaDelPanel;
         comoAdmin = true;
+        // El administrador captura en el Observatorio por la empresa elegida.
+        const { data: obs } = await db
+          .from("obs_empresas")
+          .select("habilitada")
+          .eq("empresa_id", elegida)
+          .maybeSingle();
+        enObservatorio = obs?.habilitada === true;
       }
     }
   }
@@ -75,6 +90,7 @@ export const obtenerSesion = cache(async (): Promise<Sesion | null> => {
     esAdmin,
     // La Bolsa es de la empresa del correo, no de la que se está administrando.
     enBolsa: bolsa.data === true && !comoAdmin,
+    enObservatorio,
     empresa,
     comoAdmin,
   };

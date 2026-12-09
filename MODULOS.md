@@ -28,6 +28,7 @@ src/
     mesa-directiva/           datos.ts, mesa-directiva.tsx
     panel/                    acceso (sesion.ts, acciones.ts), edición (guardar.ts, validacion.ts, editor-*.tsx) y administración (admin.ts, historial.ts)
     bolsa-tramos/             Bolsa de Tramos Vacíos (/panel/tramos): datos.ts, formato.ts, acciones.ts, tablero.tsx
+    observatorio/             Observatorio Turístico (/panel/observatorio): datos.ts, fechas.ts, calculos.ts, acciones.ts, vista-socio.tsx, vista-secretaria.tsx
 public/
   images/<módulo>/            ← imágenes de cada módulo (socios, productos, categorias…)
   fonts/                      ← tipografías
@@ -53,6 +54,8 @@ public/
 | Quién es administrador del panel | Supabase → Table Editor → `accesos`, `es_admin` (ver `supabase/LEEME.md`) |
 | Qué puede editar una empresa en el panel y sus límites | `src/modulos/panel/validacion.ts` |
 | Qué empresas entran a la Bolsa de Tramos Vacíos | `/panel/tramos` como admin → "Empresas del piloto", o Supabase → `bolsa_participantes` |
+| Qué empresas capturan en el Observatorio Turístico | `/panel/observatorio` como admin → "Empresas del piloto" |
+| Tipos de servicio, estados, fuentes y reglas de conteo del Observatorio | `src/modulos/observatorio/datos.ts` (los tipos también en `supabase/migrations/20261213000000_observatorio.sql`) |
 | Zonas de origen y destino de la Bolsa | `/panel/tramos` como admin → "Administrar zonas" |
 | Reglas del piloto, unidades y tipos de tramo de la Bolsa | `src/modulos/bolsa-tramos/datos.ts` |
 | Cómo leen las páginas los socios y productos (Supabase) | `src/compartido/datos-sitio.ts` y `supabase/LEEME.md` |

@@ -41,6 +41,7 @@ export const MIGRACIONES = [
   "20261210000100_bolsa_permisos.sql",
   "20261211000000_administracion.sql",
   "20261212000000_bolsa_ventana.sql",
+  "20261213000000_observatorio.sql",
 ];
 
 export async function crearBase(hasta = MIGRACIONES.length) {
