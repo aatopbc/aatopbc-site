@@ -13,6 +13,7 @@ function inicial(hoy: string, whatsapp: string) {
     destino: "",
     fecha: hoy,
     hora: "",
+    hora_hasta: "",
     unidad: "",
     capacidad: "",
     precio: "",
@@ -125,11 +126,32 @@ export function FormularioTramo({
         <input {...props("fecha")} type="date" min={hoy} value={campos.fecha} onChange={poner("fecha")} className={entrada} required />
         {error("fecha")}
       </label>
-      <label className={etiqueta}>
-        Hora aprox. de salida (opcional)
-        <input {...props("hora")} type="time" step={60} value={campos.hora} onChange={poner("hora")} className={entrada} />
+      <fieldset className={etiqueta}>
+        <legend className="mb-1.5">Ventana de tiempo disponible (opcional)</legend>
+        <div className="flex items-center gap-2">
+          <input
+            {...props("hora")}
+            aria-label="Disponible desde"
+            type="time"
+            step={60}
+            value={campos.hora}
+            onChange={poner("hora")}
+            className={`${entrada} min-w-0 flex-1`}
+          />
+          <span className="font-normal">a</span>
+          <input
+            {...props("hora_hasta")}
+            aria-label="Disponible hasta"
+            type="time"
+            step={60}
+            value={campos.hora_hasta}
+            onChange={poner("hora_hasta")}
+            className={`${entrada} min-w-0 flex-1`}
+          />
+        </div>
         {error("hora")}
-      </label>
+        {error("hora_hasta")}
+      </fieldset>
 
       <label className={etiqueta}>
         Tipo de unidad

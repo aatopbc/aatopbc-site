@@ -52,23 +52,53 @@ export function normalizarWhatsapp(texto: string | null | undefined): string | n
   return null;
 }
 
+/**
+ * Ventana de tiempo en que la unidad está disponible:
+ * "14:00 a 18:00", "desde 14:00" o "" si no se indicó.
+ */
+export function ventanaTexto(desde: string | null | undefined, hasta: string | null | undefined): string {
+  const d = hhmm(desde);
+  const h = hhmm(hasta);
+  if (d && h) return `${d} a ${h}`;
+  if (d) return `desde ${d}`;
+  return "";
+}
+
 type Datos = Pick<
   Tramo,
-  "tipo" | "origen" | "destino" | "fecha" | "hora" | "unidad" | "capacidad" | "precio" | "negociable" | "notas" | "empresa" | "whatsapp"
+  | "tipo"
+  | "origen"
+  | "destino"
+  | "fecha"
+  | "hora"
+  | "horaHasta"
+  | "unidad"
+  | "capacidad"
+  | "precio"
+  | "negociable"
+  | "notas"
+  | "empresa"
+  | "whatsapp"
 >;
 
+// Se abre api.whatsapp.com/send directo y no wa.me: al redirigir, wa.me cambia
+// los emojis de 4 bytes (🚐 📅 🤝…) por "�".
+const WHATSAPP = "https://api.whatsapp.com/send";
+
 export function enlaceOferta(t: Datos): string {
-  const texto = `Hola, vi tu tramo vacío ${t.origen} → ${t.destino} del ${formatoFecha(t.fecha)} en la Bolsa de Tramos Vacíos AATOPBC. Me interesa para ___ pasajeros. Te ofrezco $___ MXN. ¿Te acomoda?`;
-  return `https://wa.me/${t.whatsapp}?text=${encodeURIComponent(texto)}`;
+  const texto = `Hola, vi tu tramo vacío ${t.origen} → ${t.destino} del ${formatoFecha(t.fecha)} en la Bolsa de Tramos Vacíos AATOPBC. Me interesa para ___ pasajeros. Te ofrezco $___ MXN. ¿Tenemos un acuerdo? 🤝`;
+  return `${WHATSAPP}?phone=${t.whatsapp}&text=${encodeURIComponent(texto)}`;
 }
 
 /** El aviso para el grupo de socios de WhatsApp. */
 export function textoGrupo(t: Datos): string {
+  const ventana = ventanaTexto(t.hora, t.horaHasta);
   return [
     "🚐 TRAMO VACÍO DISPONIBLE · Bolsa AATOPBC",
     TIPOS_TRAMO[t.tipo]?.corto ?? "Tramo vacío",
     `${t.origen} → ${t.destino}`,
-    `📅 ${formatoFecha(t.fecha)}${t.hora ? ` · ${hhmm(t.hora)} aprox.` : ""}`,
+    `📅 ${formatoFecha(t.fecha)}`,
+    ventana ? `🕑 Disponible ${ventana}` : "",
     `${t.unidad} · ${t.capacidad} pax`,
     `💲 ${t.precio != null ? `${dinero(t.precio)} MXN` : "Precio a convenir"}${t.negociable ? " (negociable)" : ""}`,
     t.notas ? `📝 ${t.notas}` : "",
@@ -79,4 +109,4 @@ export function textoGrupo(t: Datos): string {
     .join("\n");
 }
 
-export const enlaceGrupo = (texto: string) => `https://wa.me/?text=${encodeURIComponent(texto)}`;
+export const enlaceGrupo = (texto: string) => `${WHATSAPP}?text=${encodeURIComponent(texto)}`;

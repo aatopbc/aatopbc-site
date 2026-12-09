@@ -67,7 +67,7 @@ export function Tarjeta({
         <div className="mt-2.5 flex flex-wrap justify-between gap-2.5 text-[17px] font-bold">
           <span>
             {formatoFecha(tramo.fecha)}
-            {tramo.hora && ` · ${hhmm(tramo.hora)}`}
+            {tramo.hora && ` · ${hhmm(tramo.hora)}${tramo.horaHasta ? `–${hhmm(tramo.horaHasta)}` : ""}`}
           </span>
           <span
             className={`rounded-full px-2.5 py-0.5 text-[13px] font-extrabold whitespace-nowrap ${tono === "neg" ? "bg-black/10" : "bg-white/20"}`}
