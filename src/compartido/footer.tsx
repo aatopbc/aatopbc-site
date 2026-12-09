@@ -107,6 +107,10 @@ export function Footer() {
             >
               Aviso de Privacidad
             </Link>
+            {" · "}
+            <Link href="/panel" rel="nofollow" className="underline hover:text-primary">
+              Acceso socios
+            </Link>
           </p>
         </div>
       </div>

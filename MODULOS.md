@@ -27,6 +27,7 @@ src/
     destinos/                 datos.ts, destinos.tsx
     mesa-directiva/           datos.ts, mesa-directiva.tsx
     panel/                    acceso (sesion.ts, acciones.ts) y edición (guardar.ts, validacion.ts, editor-*.tsx)
+    bolsa-tramos/             Bolsa de Tramos Vacíos (/panel/tramos): datos.ts, formato.ts, acciones.ts, tablero.tsx
 public/
   images/<módulo>/            ← imágenes de cada módulo (socios, productos, categorias…)
   fonts/                      ← tipografías
@@ -51,6 +52,9 @@ public/
 | Quién puede entrar al panel de socios | Supabase → Table Editor → `accesos` (ver `supabase/LEEME.md`) |
 | Qué puede editar una empresa en el panel y sus límites | `src/modulos/panel/validacion.ts` |
 | Recuperar un producto que una empresa quitó en el panel | Supabase → Table Editor → `productos`, `activo = true` (ver `supabase/LEEME.md`) |
+| Qué empresas entran a la Bolsa de Tramos Vacíos | `/panel/tramos` como admin → "Empresas del piloto", o Supabase → `bolsa_participantes` |
+| Zonas de origen y destino de la Bolsa | `/panel/tramos` como admin → "Administrar zonas" |
+| Reglas del piloto, unidades y tipos de tramo de la Bolsa | `src/modulos/bolsa-tramos/datos.ts` |
 | De dónde leen las páginas los socios y productos (archivos o Supabase) | `src/compartido/datos-sitio.ts` y `supabase/LEEME.md` |
 
 **Si Supabase ya está activo** (ver `supabase/LEEME.md`), los socios, fichas y productos se editan en Supabase, no en los `.ts`.

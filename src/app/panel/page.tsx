@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ChevronRight, ExternalLink, FileText, LogOut, Package, Phone, ShieldCheck } from "lucide-react";
+import { ChevronRight, ExternalLink, FileText, LogOut, Package, Phone, ShieldCheck, Truck } from "lucide-react";
 
 import { requerirSesion, salir } from "@/modulos/panel";
 
@@ -8,6 +8,13 @@ const secciones = [
   { href: "/panel/ficha", icono: FileText, titulo: "Ficha", texto: "Descripción, diferenciadores, cobertura y categorías." },
   { href: "/panel/productos", icono: Package, titulo: "Productos", texto: "Agregar, cambiar o quitar experiencias y sus fotos." },
 ];
+
+const bolsa = {
+  href: "/panel/tramos",
+  icono: Truck,
+  titulo: "Bolsa de tramos vacíos",
+  texto: "Publica tus viajes en vacío o hazle una oferta a otro socio.",
+};
 
 export default async function PanelPage() {
   const sesion = await requerirSesion();
@@ -39,8 +46,8 @@ export default async function PanelPage() {
       {sesion.empresa ? (
         <section className="mt-10">
           <h2 className="text-base font-semibold text-foreground">¿Qué quieres actualizar?</h2>
-          <ul className="mt-4 grid gap-3 sm:grid-cols-3">
-            {secciones.map(({ href, icono: Icono, titulo, texto }) => {
+          <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {(sesion.enBolsa ? [...secciones, bolsa] : secciones).map(({ href, icono: Icono, titulo, texto }) => {
               const contenido = (
                 <>
                   <Icono size={18} className="text-primary" />
@@ -68,11 +75,25 @@ export default async function PanelPage() {
           </ul>
         </section>
       ) : (
-        <p className="mt-6 rounded-lg bg-amber-50 px-4 py-3 text-sm text-amber-900">
+        <>
+          {sesion.esAdmin && (
+            <Link
+              href={bolsa.href}
+              className="mt-8 flex items-center justify-between gap-3 rounded-xl border border-border bg-background p-4 text-sm font-semibold text-foreground hover:border-primary/50"
+            >
+              <span className="flex items-center gap-2">
+                <Truck size={18} className="shrink-0 text-primary" /> Bolsa de tramos vacíos: zonas, empresas del piloto y
+                moderación
+              </span>
+              <ChevronRight size={16} className="shrink-0 text-muted-foreground" />
+            </Link>
+          )}
+          <p className="mt-6 rounded-lg bg-amber-50 px-4 py-3 text-sm text-amber-900">
           {sesion.esAdmin
             ? "La administración de todas las empresas llega en la última fase del panel. Por ahora, entra con el correo de una empresa para editarla."
             : "Tu correo no está ligado a ninguna empresa. Escribe a info@aatopbc.com."}
-        </p>
+          </p>
+        </>
       )}
 
       <form action={salir} className="mt-10">

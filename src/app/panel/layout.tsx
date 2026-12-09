@@ -22,7 +22,8 @@ export default function PanelLayout({ children }: { children: React.ReactNode })
           </Link>
         </div>
       </header>
-      <main className="mx-auto max-w-3xl px-6 py-10">{children}</main>
+      {/* La Bolsa de Tramos (.bolsa-ancha) ocupa todo el ancho. */}
+      <main className="mx-auto max-w-3xl px-6 py-10 has-[.bolsa-ancha]:max-w-none">{children}</main>
     </div>
   );
 }
