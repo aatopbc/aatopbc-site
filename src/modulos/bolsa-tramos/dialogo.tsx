@@ -16,8 +16,12 @@ export function Dialogo({
   children: React.ReactNode;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
+  // Si la página lo cierra (p. ej. al pasar de "Publicar" a "Compartir"), el
+  // evento close no debe avisar como si lo hubiera cerrado el usuario.
+  const sigueAbierto = useRef(abierto);
 
   useEffect(() => {
+    sigueAbierto.current = abierto;
     const d = ref.current;
     if (!d) return;
     if (abierto && !d.open) d.showModal();
@@ -27,7 +31,9 @@ export function Dialogo({
   return (
     <dialog
       ref={ref}
-      onClose={alCerrar}
+      onClose={() => {
+        if (sigueAbierto.current) alCerrar();
+      }}
       onClick={(e) => {
         if (e.target === e.currentTarget) alCerrar();
       }}
