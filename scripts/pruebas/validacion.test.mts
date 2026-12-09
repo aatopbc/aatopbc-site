@@ -4,9 +4,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { socios } from "../../src/modulos/socios/datos.ts";
-import { perfilesSocios } from "../../src/modulos/socios/perfiles.ts";
-import { productos } from "../../src/modulos/catalogo/datos.ts";
+import { perfilesSocios, productos, socios } from "./semilla.mts";
 import { datosContacto, datosFicha, datosProducto, erroresPorCampo } from "../../src/modulos/panel/validacion.ts";
 
 const vacio = (v: string | undefined | null) => v ?? "";

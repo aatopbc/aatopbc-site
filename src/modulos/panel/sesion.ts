@@ -1,9 +1,13 @@
 import "server-only";
 
 import { cache } from "react";
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
 import { clienteConSesion } from "@/compartido/supabase/servidor";
+
+/** Cookie con la empresa que la AATOPBC está editando (solo cuenta para administradores). */
+export const COOKIE_EMPRESA = "panel_empresa";
 
 export interface EmpresaDelPanel {
   id: string;
@@ -17,8 +21,13 @@ export interface Sesion {
   esAdmin: boolean;
   /** Su empresa está habilitada en la Bolsa de Tramos Vacíos. */
   enBolsa: boolean;
-  /** La empresa ligada al correo; null para un administrador sin empresa. */
+  /**
+   * La empresa ligada al correo. Para un administrador: la que eligió editar
+   * en /panel/admin, o null si no eligió ninguna.
+   */
   empresa: EmpresaDelPanel | null;
+  /** Un administrador está editando una empresa desde /panel/admin. */
+  comoAdmin: boolean;
 }
 
 /**
@@ -43,13 +52,31 @@ export const obtenerSesion = cache(async (): Promise<Sesion | null> => {
     db.rpc("en_la_bolsa"),
   ]);
 
-  const empresa = (vinculo.data?.empresas ?? null) as EmpresaDelPanel | null;
+  const esAdmin = admin.data === true;
+  let empresa = (vinculo.data?.empresas ?? null) as EmpresaDelPanel | null;
+  let comoAdmin = false;
+
+  // La cookie solo vale para administradores; la base además rechaza
+  // cualquier cambio de quien no lo sea.
+  if (esAdmin) {
+    const elegida = (await cookies()).get(COOKIE_EMPRESA)?.value;
+    if (elegida && /^[0-9a-f-]{36}$/i.test(elegida)) {
+      const { data } = await db.from("empresas").select("id, nombre, slug").eq("id", elegida).maybeSingle();
+      if (data) {
+        empresa = data as EmpresaDelPanel;
+        comoAdmin = true;
+      }
+    }
+  }
+
   return {
     userId: user.id,
     email: user.email ?? "",
-    esAdmin: admin.data === true,
-    enBolsa: bolsa.data === true,
+    esAdmin,
+    // La Bolsa es de la empresa del correo, no de la que se está administrando.
+    enBolsa: bolsa.data === true && !comoAdmin,
     empresa,
+    comoAdmin,
   };
 });
 
@@ -57,5 +84,12 @@ export const obtenerSesion = cache(async (): Promise<Sesion | null> => {
 export async function requerirSesion(): Promise<Sesion> {
   const sesion = await obtenerSesion();
   if (!sesion) redirect("/panel/entrar");
+  return sesion;
+}
+
+/** Solo administradores: a cualquier otro lo manda al inicio del panel. */
+export async function requerirAdmin(): Promise<Sesion> {
+  const sesion = await requerirSesion();
+  if (!sesion.esAdmin) redirect("/panel");
   return sesion;
 }

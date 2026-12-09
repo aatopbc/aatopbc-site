@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { socios } from "../../src/modulos/socios/datos.ts";
+import { socios } from "./semilla.mts";
 import {
   enlaceGrupo,
   enlaceOferta,

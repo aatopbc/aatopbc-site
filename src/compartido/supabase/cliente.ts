@@ -2,8 +2,8 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
 /**
  * Cliente de Supabase con la llave pública (solo lectura por las reglas RLS).
- * Devuelve `null` si faltan las variables de entorno: en ese caso el sitio
- * usa los archivos .ts de siempre.
+ * Devuelve `null` si faltan las variables de entorno (datos-sitio.ts avisa
+ * con un error claro).
  */
 export function clienteSupabase(): SupabaseClient | null {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;

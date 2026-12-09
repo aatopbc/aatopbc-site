@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ChevronRight, ExternalLink, FileText, LogOut, Package, Phone, ShieldCheck, Truck } from "lucide-react";
+import { Building2, ChevronRight, ExternalLink, FileText, History, LogOut, Package, Phone, ShieldCheck, Truck } from "lucide-react";
 
 import { requerirSesion, salir } from "@/modulos/panel";
 
@@ -15,6 +15,27 @@ const bolsa = {
   titulo: "Bolsa de tramos vacíos",
   texto: "Publica tus viajes en vacío o hazle una oferta a otro socio.",
 };
+
+const administracion = [
+  {
+    href: "/panel/admin",
+    icono: Building2,
+    titulo: "Empresas y accesos",
+    texto: "Edita cualquier socio, cambia su correo de acceso, agrégalo, ocúltalo o muéstralo.",
+  },
+  {
+    href: "/panel/admin/historial",
+    icono: History,
+    titulo: "Historial de cambios",
+    texto: "Quién cambió qué y cuándo. Deshaz un cambio o recupera algo que se quitó.",
+  },
+  {
+    href: bolsa.href,
+    icono: Truck,
+    titulo: "Bolsa de tramos vacíos",
+    texto: "Zonas, empresas del piloto y moderación.",
+  },
+];
 
 export default async function PanelPage() {
   const sesion = await requerirSesion();
@@ -76,23 +97,31 @@ export default async function PanelPage() {
         </section>
       ) : (
         <>
-          {sesion.esAdmin && (
-            <Link
-              href={bolsa.href}
-              className="mt-8 flex items-center justify-between gap-3 rounded-xl border border-border bg-background p-4 text-sm font-semibold text-foreground hover:border-primary/50"
-            >
-              <span className="flex items-center gap-2">
-                <Truck size={18} className="shrink-0 text-primary" /> Bolsa de tramos vacíos: zonas, empresas del piloto y
-                moderación
-              </span>
-              <ChevronRight size={16} className="shrink-0 text-muted-foreground" />
-            </Link>
+          {sesion.esAdmin ? (
+            <ul className="mt-8 space-y-3">
+              {administracion.map(({ href, icono: Icono, titulo, texto }) => (
+                <li key={href}>
+                  <Link
+                    href={href}
+                    className="flex items-center justify-between gap-3 rounded-xl border border-border bg-background p-4 hover:border-primary/50"
+                  >
+                    <span className="flex items-start gap-3">
+                      <Icono size={18} className="mt-0.5 shrink-0 text-primary" />
+                      <span>
+                        <span className="block text-sm font-semibold text-foreground">{titulo}</span>
+                        <span className="mt-0.5 block text-xs text-muted-foreground">{texto}</span>
+                      </span>
+                    </span>
+                    <ChevronRight size={16} className="shrink-0 text-muted-foreground" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="mt-6 rounded-lg bg-amber-50 px-4 py-3 text-sm text-amber-900">
+              Tu correo no está ligado a ninguna empresa. Escribe a info@aatopbc.com.
+            </p>
           )}
-          <p className="mt-6 rounded-lg bg-amber-50 px-4 py-3 text-sm text-amber-900">
-          {sesion.esAdmin
-            ? "La administración de todas las empresas llega en la última fase del panel. Por ahora, entra con el correo de una empresa para editarla."
-            : "Tu correo no está ligado a ninguna empresa. Escribe a info@aatopbc.com."}
-          </p>
         </>
       )}
 
