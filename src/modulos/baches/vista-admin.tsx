@@ -5,9 +5,11 @@ import { BotonConfirmar } from "@/modulos/panel/boton-quitar";
 
 import { cambiarReparados, darDeBajaOperador, eliminarBache, marcarReparado, rechazarOperador } from "./admin-acciones";
 import type { DatosAdminBaches } from "./admin-datos";
+import { BotonCompletarLugar } from "./admin-lugar";
 import { BotonPin } from "./admin-pin";
 import { colorBache, DIAS_SIN_REPORTES, VOTOS_REPARADO } from "./datos";
 import { enlaceGoogleMaps, haceCuanto, sinReportesRecientes } from "./formato";
+import { textoCarretera } from "./lugar";
 
 export const PESTANAS = ["solicitudes", "operadores", "baches"] as const;
 export type PestanaBaches = (typeof PESTANAS)[number];
@@ -200,6 +202,7 @@ function Baches({ datos }: { datos: DatosAdminBaches }) {
   return (
     <>
       <OpcionReparados activo={datos.reparadosActivo} />
+      {datos.sinLugar ? <BotonCompletarLugar faltan={datos.sinLugar} /> : null}
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm text-muted-foreground">
           {datos.baches.length} activos en el mapa
@@ -265,6 +268,13 @@ function Baches({ datos }: { datos: DatosAdminBaches }) {
                     >
                       <MapPin size={13} /> {b.lat.toFixed(5)}, {b.lng.toFixed(5)}
                     </a>
+                    {(b.via || b.clave || b.municipio) && (
+                      <span className="mt-0.5 block text-xs text-muted-foreground">
+                        {[textoCarretera({ via: b.via ?? null, clave: b.clave ?? null }), b.municipio]
+                          .filter(Boolean)
+                          .join(", ")}
+                      </span>
+                    )}
                   </td>
                   <td className="px-3 py-2 text-right">
                     <div className="flex justify-end gap-1">

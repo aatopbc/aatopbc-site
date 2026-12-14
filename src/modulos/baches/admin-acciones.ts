@@ -10,6 +10,8 @@ import { clienteConSesion } from "@/compartido/supabase/servidor";
 import { obtenerSesion } from "@/modulos/panel/sesion";
 
 import { codigoDeError } from "./datos";
+import { completarLugar } from "./lugar";
+import { clienteServidor } from "./servidor";
 import { generarPin, hashPin } from "./pin";
 
 const esId = (v: unknown): v is string => typeof v === "string" && /^[0-9a-f-]{36}$/i.test(v);
@@ -118,4 +120,33 @@ export async function cambiarReparados(datos: FormData) {
   const { error } = await db.rpc("baches_admin_activar_reparados", { p_activo: activo });
   if (error) mensajeDe(error);
   revalidatePath(RUTA);
+}
+
+export type ResultadoLugar = { ok: true; faltan: number } | { ok: false; error: string };
+
+/**
+ * Completa la carretera y el municipio de UN bache que no los tenga (el más
+ * antiguo). El botón del panel la llama una y otra vez, con una pausa de
+ * ESPERA_ENTRE_CONSULTAS_MS, hasta que `faltan` llega a 0.
+ */
+export async function completarLugarSiguiente(): Promise<ResultadoLugar> {
+  if (!(await soloAdmin())) return { ok: false, error: "Solo la AATOPBC puede hacer esto." };
+  const db = clienteServidor();
+  if (!db) return { ok: false, error: "Falta SUPABASE_SECRET_KEY en el servidor." };
+
+  const pendientes = () =>
+    db.from("baches").select("id, lat, lng", { count: "exact" }).is("lugar_en", null).neq("estado", "eliminado");
+  const { data, count, error } = await pendientes().order("primer_reporte_en", { ascending: true }).limit(1);
+  if (error) {
+    if (/lugar_en/.test(error.message)) {
+      return { ok: false, error: "Falta correr supabase/migrations/20261216000000_baches_lugar.sql en Supabase." };
+    }
+    return { ok: false, error: mensajeDe(error) };
+  }
+  const b = data?.[0];
+  if (!b) return { ok: true, faltan: 0 };
+  if (!(await completarLugar(db, b.id, b.lat, b.lng))) {
+    return { ok: false, error: "OpenStreetMap no respondió. Intenta de nuevo en un momento." };
+  }
+  return { ok: true, faltan: Math.max(0, (count ?? 1) - 1) };
 }

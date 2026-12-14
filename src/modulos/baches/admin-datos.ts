@@ -25,6 +25,12 @@ export interface BacheAdmin {
   primer_reporte_en: string;
   ultimo_reporte_en: string;
   eliminado_en: string | null;
+  /** Solo con la migración 20261216000000_baches_lugar (oficio). */
+  via?: string | null;
+  clave?: string | null;
+  localidad?: string | null;
+  municipio?: string | null;
+  lugar_en?: string | null;
   /** Solo con la migración de reparados (20261215000000). */
   reparado_en?: string | null;
   votos_reparado?: number;
@@ -39,6 +45,11 @@ export interface DatosAdminBaches {
   eliminados: number;
   reparados: number;
   /**
+   * Baches (activos o reparados) sin carretera ni municipio todavía; null si
+   * la migración del lugar aún no corre en Supabase.
+   */
+  sinLugar: number | null;
+  /**
    * Opción de baches reparados: null si su migración aún no corre en
    * Supabase; si no, si está encendida.
    */
@@ -50,12 +61,9 @@ export interface DatosAdminBaches {
 /** null si la migración del Mapa de Baches aún no corre en Supabase. */
 export async function cargarAdminBaches(): Promise<DatosAdminBaches | null> {
   const db = await clienteConSesion();
-  // Sin la migración de reparados la función no existe: se leen las columnas de antes.
+  // Sin la migración de reparados la función no existe.
   const ajuste = await db.rpc("baches_reparados_activo");
   const reparadosActivo = ajuste.error ? null : ajuste.data === true;
-  const columnas =
-    "id, lat, lng, confirmaciones, estado, primer_reporte_en, ultimo_reporte_en, eliminado_en" +
-    (reparadosActivo === null ? "" : ", reparado_en, votos_reparado");
 
   const [ops, baches, reportes] = await Promise.all([
     db
@@ -64,7 +72,8 @@ export async function cargarAdminBaches(): Promise<DatosAdminBaches | null> {
       .order("creado_en", { ascending: true }),
     db
       .from("baches")
-      .select(columnas)
+      // "*": trae las columnas de las migraciones que ya corrieron (reparados, lugar).
+      .select("*")
       .order("ultimo_reporte_en", { ascending: false })
       .limit(5000),
     db.from("bache_reportes").select("operador_id").limit(100000),
@@ -95,6 +104,10 @@ export async function cargarAdminBaches(): Promise<DatosAdminBaches | null> {
     eliminados: todos.filter((b) => b.estado === "eliminado").length,
     reparados: todos.filter((b) => b.estado === "reparado").length,
     reparadosActivo,
+    sinLugar:
+      todos.length && !("lugar_en" in todos[0])
+        ? null
+        : todos.filter((b) => b.estado !== "eliminado" && !b.lugar_en).length,
     reportesPorOperador,
   };
 }
