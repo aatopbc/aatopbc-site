@@ -14,11 +14,13 @@ export const leerMigracion = (archivo: string) =>
 const simulacionSupabase = `
   create role anon nologin;
   create role authenticated nologin;
+  create role service_role nologin bypassrls;
   create schema auth;
   create table auth.users (id uuid primary key default gen_random_uuid(), email text, last_sign_in_at timestamptz);
   create function auth.uid() returns uuid language sql stable as
     $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
-  grant usage on schema public, auth to anon, authenticated;
+  grant usage on schema public, auth to anon, authenticated, service_role;
+  grant execute on function auth.uid() to service_role;
   grant execute on function auth.uid() to anon, authenticated;
 `;
 
@@ -42,6 +44,7 @@ export const MIGRACIONES = [
   "20261211000000_administracion.sql",
   "20261212000000_bolsa_ventana.sql",
   "20261213000000_observatorio.sql",
+  "20261214000000_baches.sql",
 ];
 
 export async function crearBase(hasta = MIGRACIONES.length) {
@@ -75,5 +78,25 @@ export async function comoUsuario<T>(
     return (await db.query<T>(sql, params)).rows;
   } finally {
     await db.exec("reset role; select set_config('request.jwt.claim.sub', '', false);");
+  }
+}
+
+/** Corre consultas como el servidor del sitio (llave secreta, rol service_role). */
+export async function comoServidor<T>(db: PGlite, sql: string, params: unknown[] = []): Promise<T[]> {
+  await db.exec("set role service_role;");
+  try {
+    return (await db.query<T>(sql, params)).rows;
+  } finally {
+    await db.exec("reset role;");
+  }
+}
+
+/** Corre consultas como un visitante sin sesión (rol anon). */
+export async function comoVisitante<T>(db: PGlite, sql: string, params: unknown[] = []): Promise<T[]> {
+  await db.exec("set role anon;");
+  try {
+    return (await db.query<T>(sql, params)).rows;
+  } finally {
+    await db.exec("reset role;");
   }
 }

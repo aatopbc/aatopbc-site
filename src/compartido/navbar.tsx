@@ -10,6 +10,7 @@ const links = [
   { href: "/#socios", label: "Socios" },
   { href: "/#nosotros", label: "Nosotros" },
   { href: "/#contacto", label: "Contacto" },
+  { href: "/baches", label: "Mapa de baches" },
 ];
 
 export function Navbar() {

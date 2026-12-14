@@ -48,6 +48,11 @@ export function Footer() {
                     Contacto
                   </Link>
                 </li>
+                <li>
+                  <Link href="/baches" className="hover:text-primary transition-colors">
+                    Mapa de baches
+                  </Link>
+                </li>
               </ul>
             </div>
 

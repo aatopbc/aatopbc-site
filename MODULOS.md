@@ -16,6 +16,9 @@ src/
       categorias/[slug]/      → /categorias/enoturismo, …
       destinos/[slug]/        → /destinos/tijuana, …
       socios/[slug]/          → /socios/tebsa-transportes, …
+    baches/                   → /baches: Mapa de Baches a pantalla completa (sin navbar ni pie)
+    api/baches/               → API del mapa: baches, registro, login, logout, me, reportes
+    panel/baches/             → /panel/baches: administración del mapa (también /baches/admin)
   compartido/                 ← piezas que usan todas las páginas
     navbar.tsx
     footer.tsx
@@ -28,6 +31,7 @@ src/
     mesa-directiva/           datos.ts, mesa-directiva.tsx
     panel/                    acceso (sesion.ts, acciones.ts), edición (guardar.ts, validacion.ts, editor-*.tsx) y administración (admin.ts, historial.ts)
     bolsa-tramos/             Bolsa de Tramos Vacíos (/panel/tramos): datos.ts, formato.ts, acciones.ts, tablero.tsx
+    baches/                   Mapa de Baches (/baches): datos.ts (reglas), pantalla.tsx, mapa.tsx, boton-bache.tsx, cola.ts (sin conexión), sesion.ts y pin.ts (operadores), admin-*.ts(x) (/panel/baches)
     observatorio/             Observatorio Turístico (/panel/observatorio): datos.ts, fechas.ts, calculos.ts, acciones.ts, vista-socio.tsx, vista-secretaria.tsx
 public/
   images/<módulo>/            ← imágenes de cada módulo (socios, productos, categorias…)
@@ -58,6 +62,9 @@ public/
 | Tipos de servicio, estados, fuentes y reglas de conteo del Observatorio | `src/modulos/observatorio/datos.ts` (los tipos también en `supabase/migrations/20261213000000_observatorio.sql`) |
 | Zonas de origen y destino de la Bolsa | `/panel/tramos` como admin → "Administrar zonas" |
 | Reglas del piloto, unidades y tipos de tramo de la Bolsa | `src/modulos/bolsa-tramos/datos.ts` |
+| Aprobar operadores del Mapa de Baches, mandar su PIN, dar de baja o eliminar baches | `/panel/baches` como admin |
+| Reglas del Mapa de Baches (radio, precisión del GPS, límites) | `src/modulos/baches/datos.ts` y la función `baches_registrar_reporte` en `supabase/migrations/20261214000000_baches.sql` |
+| Ícono y manifest del mapa instalable | `src/modulos/baches/icono.tsx` y `public/baches/manifest.webmanifest` |
 | Cómo leen las páginas los socios y productos (Supabase) | `src/compartido/datos-sitio.ts` y `supabase/LEEME.md` |
 
 Los socios, fichas y productos viven en Supabase y se editan en el panel: ya no hay copias en archivos `.ts`. Para trabajar en tu computadora necesitas `.env.local` (copia `.env.example`, ver `supabase/LEEME.md`).
