@@ -16,7 +16,8 @@ const bloqueado = (fecha: string) =>
 export async function POST(request: Request) {
   if (!peticionValida(request)) return json({ error: "Petición no válida." }, 400);
   const db = clienteServidor();
-  if (!db || !process.env.BACHES_SESION_SECRETO) return faltaConfiguracion();
+  const secreto = process.env.BACHES_SESION_SECRETO;
+  if (!db || !secreto || secreto.length < 32) return faltaConfiguracion();
 
   const datos = esquemaLogin.safeParse(await leerJson(request));
   if (!datos.success) return json({ error: primerError(datos.error) }, 400);

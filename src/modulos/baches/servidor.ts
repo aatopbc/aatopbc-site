@@ -22,8 +22,32 @@ export function json(datos: unknown, status = 200): Response {
   return Response.json(datos, { status, headers: { "Cache-Control": "no-store" } });
 }
 
-export const faltaConfiguracion = () =>
-  json({ error: "El mapa de baches no está configurado todavía (faltan variables de entorno)." }, 503);
+/**
+ * Qué variables de entorno faltan en el servidor. Solo nombres, nunca
+ * valores: sirve para saber qué revisar en Netlify.
+ */
+function variablesFaltantes(): string[] {
+  const faltan: string[] = [];
+  if (!process.env.NEXT_PUBLIC_SUPABASE_URL) faltan.push("NEXT_PUBLIC_SUPABASE_URL");
+  if (!process.env.NEXT_PUBLIC_SUPABASE_KEY) faltan.push("NEXT_PUBLIC_SUPABASE_KEY");
+  if (!process.env.SUPABASE_SECRET_KEY) faltan.push("SUPABASE_SECRET_KEY");
+  const secreto = process.env.BACHES_SESION_SECRETO;
+  if (!secreto) faltan.push("BACHES_SESION_SECRETO");
+  else if (secreto.length < 32) faltan.push("BACHES_SESION_SECRETO (mínimo 32 caracteres)");
+  return faltan;
+}
+
+export const faltaConfiguracion = () => {
+  const faltan = variablesFaltantes();
+  return json(
+    {
+      error: `El mapa de baches no está configurado todavía. Faltan en el servidor: ${
+        faltan.length ? faltan.join(", ") : "variables de entorno"
+      }.`,
+    },
+    503,
+  );
+};
 
 /**
  * Freno a envíos desde otros sitios: las rutas que escriben solo aceptan JSON
