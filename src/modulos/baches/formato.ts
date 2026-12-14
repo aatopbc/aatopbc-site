@@ -1,5 +1,7 @@
 // Textos de fechas y enlaces del mapa.
 
+import { DIAS_SIN_REPORTES } from "./datos";
+
 /** "hoy", "ayer", "hace 5 días", "hace 3 meses". */
 export function haceCuanto(fecha: string, ahora = Date.now()): string {
   const dias = Math.floor((ahora - new Date(fecha).getTime()) / 86_400_000);
@@ -8,6 +10,11 @@ export function haceCuanto(fecha: string, ahora = Date.now()): string {
   if (dias < 60) return `hace ${dias} días`;
   const meses = Math.round(dias / 30);
   return `hace ${meses} meses`;
+}
+
+/** Más de DIAS_SIN_REPORTES días sin que nadie lo reporte. */
+export function sinReportesRecientes(ultimoReporte: string, ahora = Date.now()): boolean {
+  return ahora - new Date(ultimoReporte).getTime() > DIAS_SIN_REPORTES * 86_400_000;
 }
 
 /** "Confirmado por 3 reportes" / "1 reporte". */

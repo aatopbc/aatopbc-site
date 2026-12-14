@@ -1,5 +1,6 @@
 // Descarga de los baches en CSV (se abre en Excel o Google Sheets). Solo para
-// la AATOPBC. Incluye los eliminados (columna estado). Sin datos de operadores.
+// la AATOPBC. Incluye eliminados y reparados (columna estado). Sin datos de
+// operadores.
 
 import { cargarBachesCsv } from "@/modulos/baches/admin";
 import { enlaceGoogleMaps } from "@/modulos/baches/formato";
@@ -18,13 +19,30 @@ const enTijuana = (iso: string | null) =>
     ? new Date(iso).toLocaleString("sv-SE", { timeZone: "America/Tijuana" }) // 2026-12-14 08:30:00
     : "";
 
+/** Días entre el primer reporte y la reparación (para el oficio a las autoridades). */
+const diasEntre = (desde: string, hasta: string) =>
+  Math.max(0, Math.round((new Date(hasta).getTime() - new Date(desde).getTime()) / 86_400_000));
+
 export async function GET() {
   const sesion = await obtenerSesion();
   if (!sesion?.esAdmin) return new Response("Solo para la AATOPBC.", { status: 403 });
 
   const baches = await cargarBachesCsv();
   const tabla: Valor[][] = [
-    ["id", "lat", "lng", "confirmaciones", "estado", "primer_reporte", "ultimo_reporte", "eliminado", "google_maps"],
+    [
+      "id",
+      "lat",
+      "lng",
+      "confirmaciones",
+      "estado",
+      "primer_reporte",
+      "ultimo_reporte",
+      "eliminado",
+      "reparado",
+      "dias_hasta_reparar",
+      "votos_ya_no_esta",
+      "google_maps",
+    ],
     ...baches.map((b) => [
       b.id,
       b.lat,
@@ -34,6 +52,9 @@ export async function GET() {
       enTijuana(b.primer_reporte_en),
       enTijuana(b.ultimo_reporte_en),
       enTijuana(b.eliminado_en),
+      enTijuana(b.reparado_en ?? null),
+      b.reparado_en ? diasEntre(b.primer_reporte_en, b.reparado_en) : "",
+      b.votos_reparado ?? "",
       enlaceGoogleMaps(b.lat, b.lng),
     ]),
   ];

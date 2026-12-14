@@ -28,6 +28,7 @@ const RUTA = "/panel/baches";
 const MENSAJES: Record<string, string> = {
   no_pendiente: "Esa solicitud ya no está pendiente. Recarga la página.",
   no_activo: "Ese operador ya no está activo. Recarga la página.",
+  reparados_inactivo: "La opción de reparados está apagada.",
 };
 
 function mensajeDe(error: { message: string }): string {
@@ -81,7 +82,7 @@ export async function nuevoPinOperador(id: string): Promise<ResultadoPin> {
 /** Para formularios simples (rechazar, dar de baja, eliminar). */
 async function accionSimple(
   datos: FormData,
-  funcion: "baches_admin_rechazar" | "baches_admin_dar_de_baja" | "baches_admin_eliminar",
+  funcion: "baches_admin_rechazar" | "baches_admin_dar_de_baja" | "baches_admin_eliminar" | "baches_admin_reparado",
 ) {
   if (!(await soloAdmin())) return;
   const id = datos.get("id");
@@ -102,4 +103,19 @@ export async function darDeBajaOperador(datos: FormData) {
 
 export async function eliminarBache(datos: FormData) {
   await accionSimple(datos, "baches_admin_eliminar");
+}
+
+/** Baches reparados (solo con la opción encendida). */
+export async function marcarReparado(datos: FormData) {
+  await accionSimple(datos, "baches_admin_reparado");
+}
+
+/** Enciende o apaga la opción de baches reparados para todo el mapa. */
+export async function cambiarReparados(datos: FormData) {
+  if (!(await soloAdmin())) return;
+  const activo = datos.get("activo") === "si";
+  const db = await clienteConSesion();
+  const { error } = await db.rpc("baches_admin_activar_reparados", { p_activo: activo });
+  if (error) mensajeDe(error);
+  revalidatePath(RUTA);
 }

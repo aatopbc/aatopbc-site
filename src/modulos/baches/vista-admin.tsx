@@ -1,18 +1,21 @@
 import Link from "next/link";
-import { ArrowLeft, Download, ExternalLink, MapPin, Trash2, UserMinus, X } from "lucide-react";
+import { ArrowLeft, CheckCircle2, Download, ExternalLink, MapPin, Trash2, UserMinus, Wrench, X } from "lucide-react";
 
 import { BotonConfirmar } from "@/modulos/panel/boton-quitar";
 
-import { darDeBajaOperador, eliminarBache, rechazarOperador } from "./admin-acciones";
+import { cambiarReparados, darDeBajaOperador, eliminarBache, marcarReparado, rechazarOperador } from "./admin-acciones";
 import type { DatosAdminBaches } from "./admin-datos";
 import { BotonPin } from "./admin-pin";
-import { colorBache } from "./datos";
-import { enlaceGoogleMaps, haceCuanto } from "./formato";
+import { colorBache, DIAS_SIN_REPORTES, VOTOS_REPARADO } from "./datos";
+import { enlaceGoogleMaps, haceCuanto, sinReportesRecientes } from "./formato";
 
 export const PESTANAS = ["solicitudes", "operadores", "baches"] as const;
 export type PestanaBaches = (typeof PESTANAS)[number];
 
-const fecha = new Intl.DateTimeFormat("es-MX", { dateStyle: "medium", timeZone: "America/Tijuana" });
+const fecha = new Intl.DateTimeFormat("es-MX", {
+  dateStyle: "medium",
+  timeZone: "America/Tijuana",
+});
 const fechaHora = new Intl.DateTimeFormat("es-MX", {
   dateStyle: "short",
   timeStyle: "short",
@@ -47,16 +50,19 @@ export function VistaAdminBaches({ datos, pestana }: { datos: DatosAdminBaches |
 
       {!datos ? (
         <p className="mt-8 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
-          Falta activar el Mapa de Baches en Supabase: corre{" "}
-          <code>supabase/migrations/20261214000000_baches.sql</code> en el SQL Editor (ver{" "}
-          <code>supabase/LEEME.md</code>).
+          Falta activar el Mapa de Baches en Supabase: corre <code>supabase/migrations/20261214000000_baches.sql</code>{" "}
+          en el SQL Editor (ver <code>supabase/LEEME.md</code>).
         </p>
       ) : (
         <>
           <nav className="mt-6 flex gap-1 border-b border-border" aria-label="Secciones">
             {PESTANAS.map((p) => {
               const n =
-                p === "solicitudes" ? datos.solicitudes.length : p === "operadores" ? datos.operadores.length : datos.baches.length;
+                p === "solicitudes"
+                  ? datos.solicitudes.length
+                  : p === "operadores"
+                    ? datos.operadores.length
+                    : datos.baches.length;
               const activa = p === pestana;
               return (
                 <Link
@@ -94,7 +100,11 @@ export function VistaAdminBaches({ datos, pestana }: { datos: DatosAdminBaches |
 }
 
 function Vacio({ children }: { children: React.ReactNode }) {
-  return <p className="rounded-xl border border-dashed border-border p-6 text-center text-sm text-muted-foreground">{children}</p>;
+  return (
+    <p className="rounded-xl border border-dashed border-border p-6 text-center text-sm text-muted-foreground">
+      {children}
+    </p>
+  );
 }
 
 function Solicitudes({ datos }: { datos: DatosAdminBaches }) {
@@ -102,7 +112,10 @@ function Solicitudes({ datos }: { datos: DatosAdminBaches }) {
   return (
     <ul className="space-y-3">
       {datos.solicitudes.map((o) => (
-        <li key={o.id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-background p-4">
+        <li
+          key={o.id}
+          className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-background p-4"
+        >
           <div>
             <p className="font-semibold text-foreground">{o.nombre}</p>
             <p className="text-sm text-muted-foreground">
@@ -140,7 +153,10 @@ function Operadores({ datos }: { datos: DatosAdminBaches }) {
       ) : (
         <ul className="space-y-3">
           {datos.operadores.map((o) => (
-            <li key={o.id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-background p-4">
+            <li
+              key={o.id}
+              className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-background p-4"
+            >
               <div>
                 <p className="font-semibold text-foreground">{o.nombre}</p>
                 <p className="text-sm text-muted-foreground">
@@ -180,11 +196,15 @@ function Operadores({ datos }: { datos: DatosAdminBaches }) {
 }
 
 function Baches({ datos }: { datos: DatosAdminBaches }) {
+  const reparados = datos.reparadosActivo === true;
   return (
     <>
+      <OpcionReparados activo={datos.reparadosActivo} />
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm text-muted-foreground">
-          {datos.baches.length} activos en el mapa{datos.eliminados ? ` · ${datos.eliminados} eliminados` : ""}
+          {datos.baches.length} activos en el mapa
+          {datos.reparados ? ` · ${datos.reparados} reparados` : ""}
+          {datos.eliminados ? ` · ${datos.eliminados} eliminados` : ""}
         </p>
         <a
           href="/panel/baches/exportar"
@@ -203,6 +223,7 @@ function Baches({ datos }: { datos: DatosAdminBaches }) {
                 <th className="px-3 py-2 font-medium">Primer reporte</th>
                 <th className="px-3 py-2 font-medium">Último</th>
                 <th className="px-3 py-2 font-medium">Confirmaciones</th>
+                {reparados && <th className="px-3 py-2 font-medium">«Ya no está»</th>}
                 <th className="px-3 py-2 font-medium">Ubicación</th>
                 <th className="px-3 py-2" />
               </tr>
@@ -211,16 +232,30 @@ function Baches({ datos }: { datos: DatosAdminBaches }) {
               {datos.baches.map((b) => (
                 <tr key={b.id} className="border-b border-border last:border-0">
                   <td className="whitespace-nowrap px-3 py-2">{fecha.format(new Date(b.primer_reporte_en))}</td>
-                  <td className="whitespace-nowrap px-3 py-2 text-muted-foreground">{haceCuanto(b.ultimo_reporte_en)}</td>
+                  <td className="whitespace-nowrap px-3 py-2 text-muted-foreground">
+                    {haceCuanto(b.ultimo_reporte_en)}
+                    {reparados && sinReportesRecientes(b.ultimo_reporte_en) && (
+                      <span className="ml-1.5 rounded bg-amber-100 px-1.5 py-0.5 text-xs text-amber-900">
+                        sin reportes recientes
+                      </span>
+                    )}
+                  </td>
                   <td className="px-3 py-2">
                     <span className="inline-flex items-center gap-1.5">
                       <span
                         className="inline-block size-3 rounded-full border border-[#111]"
-                        style={{ background: colorBache(b.confirmaciones).relleno }}
+                        style={{
+                          background: colorBache(b.confirmaciones).relleno,
+                        }}
                       />
                       {b.confirmaciones}
                     </span>
                   </td>
+                  {reparados && (
+                    <td className="px-3 py-2 text-muted-foreground">
+                      {b.votos_reparado ? `${b.votos_reparado} de ${VOTOS_REPARADO}` : "—"}
+                    </td>
+                  )}
                   <td className="px-3 py-2">
                     <a
                       href={enlaceGoogleMaps(b.lat, b.lng)}
@@ -232,18 +267,34 @@ function Baches({ datos }: { datos: DatosAdminBaches }) {
                     </a>
                   </td>
                   <td className="px-3 py-2 text-right">
-                    <form action={eliminarBache}>
-                      <input type="hidden" name="id" value={b.id} />
-                      <BotonConfirmar
-                        etiqueta="Eliminar bache"
-                        pregunta="¿Eliminar del mapa?"
-                        confirmar="Sí, eliminar"
-                        enviando="Eliminando…"
-                        className="inline-flex cursor-pointer items-center gap-1 rounded-md px-2 py-1 text-xs text-muted-foreground hover:bg-red-50 hover:text-red-800"
-                      >
-                        <Trash2 size={13} /> Eliminar
-                      </BotonConfirmar>
-                    </form>
+                    <div className="flex justify-end gap-1">
+                      {reparados && (
+                        <form action={marcarReparado}>
+                          <input type="hidden" name="id" value={b.id} />
+                          <BotonConfirmar
+                            etiqueta="Marcar como reparado"
+                            pregunta="¿Ya lo repararon?"
+                            confirmar="Sí, reparado"
+                            enviando="Guardando…"
+                            className="inline-flex cursor-pointer items-center gap-1 rounded-md px-2 py-1 text-xs text-muted-foreground hover:bg-green-50 hover:text-green-800"
+                          >
+                            <Wrench size={13} /> Reparado
+                          </BotonConfirmar>
+                        </form>
+                      )}
+                      <form action={eliminarBache}>
+                        <input type="hidden" name="id" value={b.id} />
+                        <BotonConfirmar
+                          etiqueta="Eliminar bache"
+                          pregunta="¿Eliminar del mapa?"
+                          confirmar="Sí, eliminar"
+                          enviando="Eliminando…"
+                          className="inline-flex cursor-pointer items-center gap-1 rounded-md px-2 py-1 text-xs text-muted-foreground hover:bg-red-50 hover:text-red-800"
+                        >
+                          <Trash2 size={13} /> Eliminar
+                        </BotonConfirmar>
+                      </form>
+                    </div>
                   </td>
                 </tr>
               ))}
@@ -252,5 +303,61 @@ function Baches({ datos }: { datos: DatosAdminBaches }) {
         </div>
       )}
     </>
+  );
+}
+
+/**
+ * Interruptor de la opción de baches reparados. Apagada: el mapa se ve como
+ * siempre. Encendida: los operadores votan «Ya no está», con
+ * VOTOS_REPARADO votos sale del mapa, la AATOPBC lo marca directo y los
+ * baches sin reportes en DIAS_SIN_REPORTES días se ven tenues.
+ */
+function OpcionReparados({ activo }: { activo: boolean | null }) {
+  if (activo === null) {
+    return (
+      <div className="mb-4 rounded-xl border border-dashed border-border bg-background p-4 text-sm text-muted-foreground">
+        <p className="font-semibold text-foreground">Baches reparados: falta instalar</p>
+        <p className="mt-1">
+          Corre en Supabase → SQL Editor el archivo{" "}
+          <code className="text-xs">supabase/migrations/20261215000000_baches_reparados.sql</code>. Queda apagada hasta
+          que la actives aquí.
+        </p>
+      </div>
+    );
+  }
+  return (
+    <div
+      className={`mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border p-4 text-sm ${
+        activo ? "border-green-300 bg-green-50" : "border-border bg-background"
+      }`}
+    >
+      <div className="max-w-xl">
+        <p className="flex items-center gap-1.5 font-semibold text-foreground">
+          <CheckCircle2 size={15} className={activo ? "text-green-700" : "text-muted-foreground"} />
+          Baches reparados: {activo ? "activa" : "apagada"}
+        </p>
+        <p className="mt-1 text-muted-foreground">
+          {activo
+            ? `Los operadores ven «Ya no está (reparado)» en cada bache; con ${VOTOS_REPARADO} operadores distintos sale del mapa. Tú puedes marcarlo directo con «Reparado». Los baches sin reportes en ${DIAS_SIN_REPORTES} días se ven tenues.`
+            : `Al activarla, los operadores podrán votar «Ya no está» (con ${VOTOS_REPARADO} sale del mapa) y tú podrás marcar baches como reparados.`}
+        </p>
+      </div>
+      <form action={cambiarReparados}>
+        <input type="hidden" name="activo" value={activo ? "no" : "si"} />
+        <BotonConfirmar
+          etiqueta={activo ? "Apagar baches reparados" : "Activar baches reparados"}
+          pregunta={activo ? "¿Apagar para todos?" : "¿Activar para todos?"}
+          confirmar={activo ? "Sí, apagar" : "Sí, activar"}
+          enviando="Guardando…"
+          className={
+            activo
+              ? "inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-border bg-background px-3 py-1.5 text-sm text-foreground hover:border-red-300 hover:text-red-800"
+              : "inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90"
+          }
+        >
+          {activo ? "Apagar" : "Activar"}
+        </BotonConfirmar>
+      </form>
+    </div>
   );
 }

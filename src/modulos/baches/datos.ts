@@ -16,6 +16,16 @@ export const RADIO_AGRUPAR_M = 50;
 export const INTENTOS_MAX = 5;
 export const BLOQUEO_MINUTOS = 15;
 
+/**
+ * Baches reparados (desarrollado, apagado hasta que la AATOPBC lo active en
+ * /panel/baches). Con estos votos de operadores distintos sale del mapa.
+ * El mismo número vive en baches_votar_reparado()
+ * (supabase/migrations/20261215000000_baches_reparados.sql).
+ */
+export const VOTOS_REPARADO = 2;
+/** Con la opción activa, un bache sin reportes en estos días se ve tenue. */
+export const DIAS_SIN_REPORTES = 90;
+
 /** Opción del formulario para quien no es de una empresa socia. */
 export const EMPRESA_OTRA = "Otra";
 
@@ -27,6 +37,8 @@ export interface BachePublico {
   confirmaciones: number;
   primer_reporte_en: string;
   ultimo_reporte_en: string;
+  /** Operadores que dicen que ya lo repararon (0 si la opción está apagada). */
+  votos_reparado?: number;
 }
 
 /** Color del marcador según cuántos operadores lo han reportado. */
@@ -60,6 +72,8 @@ export const MENSAJES_ERROR: Record<string, string> = {
   fuera_de_zona: "Tu ubicación está fuera de Baja California.",
   gps_debil: "Señal GPS débil, espera unos segundos.",
   limite_diario: "Llegaste al máximo de 60 reportes en 24 horas.",
+  reparados_inactivo: "Esta opción todavía no está activa.",
+  bache_no_activo: "Ese bache ya no está en el mapa.",
 };
 
 /** Saca el código `baches:<código>` del mensaje de error de Supabase. */
