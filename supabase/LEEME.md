@@ -271,6 +271,27 @@ igual que siempre hasta que se active.
 - Los 2 votos están en `baches_votar_reparado()` y en `VOTOS_REPARADO`
   (`src/modulos/baches/datos.ts`): si se cambia, se cambia en los dos.
 
+### Carretera y municipio (para el oficio)
+
+`migrations/20261216000000_baches_lugar.sql` agrega a cada bache su vía,
+clave de carretera (`MEX 2` = Federal 2), localidad y municipio. El sitio se
+los pregunta a OpenStreetMap (Nominatim) **una sola vez por bache**, enviando
+solo las coordenadas:
+
+- Los baches **nuevos** se completan solos justo después del reporte.
+- Los que ya existían, o si OpenStreetMap no respondió: `/panel/baches` →
+  *Baches* → *Completar carretera y municipio* (uno por segundo).
+- No se publican en el mapa; salen en el panel, el CSV y el oficio.
+
+### Oficio mensual (aatopbc.com/panel/baches/oficio)
+
+`migrations/20261216000100_baches_oficio.sql` guarda el destinatario (por
+defecto la Secretaría de Turismo del Estado) y el texto del oficio, que se
+reusan cada mes. Solo administradores. El oficio toma el corte del mes en
+hora de Tijuana, lo firma el Presidente de la mesa directiva
+(`src/modulos/mesa-directiva/datos.ts`) y se guarda como PDF desde el
+navegador. La lógica del corte está en `src/modulos/baches/oficio.ts`.
+
 ## Cambios directos en la base
 
 Los datos de las empresas se editan en el panel o en el **Table Editor** de

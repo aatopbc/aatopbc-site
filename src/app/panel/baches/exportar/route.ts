@@ -41,6 +41,10 @@ export async function GET() {
       "reparado",
       "dias_hasta_reparar",
       "votos_ya_no_esta",
+      "carretera",
+      "clave",
+      "localidad",
+      "municipio",
       "google_maps",
     ],
     ...baches.map((b) => [
@@ -55,6 +59,10 @@ export async function GET() {
       enTijuana(b.reparado_en ?? null),
       b.reparado_en ? diasEntre(b.primer_reporte_en, b.reparado_en) : "",
       b.votos_reparado ?? "",
+      b.via ?? "",
+      b.clave ?? "",
+      b.localidad ?? "",
+      b.municipio ?? "",
       enlaceGoogleMaps(b.lat, b.lng),
     ]),
   ];

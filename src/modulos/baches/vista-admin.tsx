@@ -1,13 +1,26 @@
 import Link from "next/link";
-import { ArrowLeft, CheckCircle2, Download, ExternalLink, MapPin, Trash2, UserMinus, Wrench, X } from "lucide-react";
+import {
+  ArrowLeft,
+  CheckCircle2,
+  Download,
+  ExternalLink,
+  FileText,
+  MapPin,
+  Trash2,
+  UserMinus,
+  Wrench,
+  X,
+} from "lucide-react";
 
 import { BotonConfirmar } from "@/modulos/panel/boton-quitar";
 
 import { cambiarReparados, darDeBajaOperador, eliminarBache, marcarReparado, rechazarOperador } from "./admin-acciones";
 import type { DatosAdminBaches } from "./admin-datos";
+import { BotonCompletarLugar } from "./admin-lugar";
 import { BotonPin } from "./admin-pin";
 import { colorBache, DIAS_SIN_REPORTES, VOTOS_REPARADO } from "./datos";
 import { enlaceGoogleMaps, haceCuanto, sinReportesRecientes } from "./formato";
+import { textoCarretera } from "./lugar";
 
 export const PESTANAS = ["solicitudes", "operadores", "baches"] as const;
 export type PestanaBaches = (typeof PESTANAS)[number];
@@ -200,18 +213,27 @@ function Baches({ datos }: { datos: DatosAdminBaches }) {
   return (
     <>
       <OpcionReparados activo={datos.reparadosActivo} />
+      {datos.sinLugar ? <BotonCompletarLugar faltan={datos.sinLugar} /> : null}
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm text-muted-foreground">
           {datos.baches.length} activos en el mapa
           {datos.reparados ? ` · ${datos.reparados} reparados` : ""}
           {datos.eliminados ? ` · ${datos.eliminados} eliminados` : ""}
         </p>
-        <a
-          href="/panel/baches/exportar"
-          className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90"
-        >
-          <Download size={15} /> Exportar CSV
-        </a>
+        <div className="flex flex-wrap gap-2">
+          <Link
+            href="/panel/baches/oficio"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-background px-4 py-2 text-sm font-semibold text-foreground hover:border-primary"
+          >
+            <FileText size={15} /> Oficio mensual
+          </Link>
+          <a
+            href="/panel/baches/exportar"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90"
+          >
+            <Download size={15} /> Exportar CSV
+          </a>
+        </div>
       </div>
       {!datos.baches.length ? (
         <Vacio>No hay baches en el mapa.</Vacio>
@@ -265,6 +287,13 @@ function Baches({ datos }: { datos: DatosAdminBaches }) {
                     >
                       <MapPin size={13} /> {b.lat.toFixed(5)}, {b.lng.toFixed(5)}
                     </a>
+                    {(b.via || b.clave || b.municipio) && (
+                      <span className="mt-0.5 block text-xs text-muted-foreground">
+                        {[textoCarretera({ via: b.via ?? null, clave: b.clave ?? null }), b.municipio]
+                          .filter(Boolean)
+                          .join(", ")}
+                      </span>
+                    )}
                   </td>
                   <td className="px-3 py-2 text-right">
                     <div className="flex justify-end gap-1">

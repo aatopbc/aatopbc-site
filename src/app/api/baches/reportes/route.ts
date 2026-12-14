@@ -1,11 +1,14 @@
 // "Bache aquí": registra un reporte del operador con sesión. La base agrupa
 // con baches cercanos, cuenta confirmaciones y aplica los límites
 // (baches_registrar_reporte). El estado del operador se revisa en cada envío:
-// una baja corta el acceso en el siguiente reporte.
+// una baja corta el acceso en el siguiente reporte. Un bache nuevo pide su
+// carretera y municipio a OpenStreetMap después de responder (lugar.ts).
 
+import { after } from "next/server";
 import { z } from "zod";
 
 import { codigoDeError, MENSAJES_ERROR, PRECISION_MAX_M } from "@/modulos/baches/datos";
+import { completarLugar } from "@/modulos/baches/lugar";
 import { clienteServidor, faltaConfiguracion, json, leerJson, peticionValida } from "@/modulos/baches/servidor";
 import { operadorActual } from "@/modulos/baches/sesion";
 
@@ -53,5 +56,7 @@ export async function POST(request: Request) {
   }
 
   const { resultado, bache_id } = data as { resultado: string; bache_id: string };
+  // Sin hacer esperar al operador. Si falla, se completa desde /panel/baches.
+  if (resultado === "nuevo") after(() => completarLugar(db, bache_id, r.lat, r.lng).then(() => undefined));
   return json({ resultado, bache_id });
 }
