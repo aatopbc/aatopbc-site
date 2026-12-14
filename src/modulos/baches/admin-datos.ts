@@ -25,6 +25,9 @@ export interface BacheAdmin {
   primer_reporte_en: string;
   ultimo_reporte_en: string;
   eliminado_en: string | null;
+  /** Solo con la migración de reparados (20261215000000). */
+  reparado_en?: string | null;
+  votos_reparado?: number;
 }
 
 export interface DatosAdminBaches {
@@ -34,6 +37,12 @@ export interface DatosAdminBaches {
   inactivos: { baja: number; rechazado: number };
   baches: BacheAdmin[];
   eliminados: number;
+  reparados: number;
+  /**
+   * Opción de baches reparados: null si su migración aún no corre en
+   * Supabase; si no, si está encendida.
+   */
+  reparadosActivo: boolean | null;
   /** Reportes por operador (id → total), para la pestaña Operadores. */
   reportesPorOperador: Record<string, number>;
 }
@@ -41,6 +50,13 @@ export interface DatosAdminBaches {
 /** null si la migración del Mapa de Baches aún no corre en Supabase. */
 export async function cargarAdminBaches(): Promise<DatosAdminBaches | null> {
   const db = await clienteConSesion();
+  // Sin la migración de reparados la función no existe: se leen las columnas de antes.
+  const ajuste = await db.rpc("baches_reparados_activo");
+  const reparadosActivo = ajuste.error ? null : ajuste.data === true;
+  const columnas =
+    "id, lat, lng, confirmaciones, estado, primer_reporte_en, ultimo_reporte_en, eliminado_en" +
+    (reparadosActivo === null ? "" : ", reparado_en, votos_reparado");
+
   const [ops, baches, reportes] = await Promise.all([
     db
       .from("bache_operadores")
@@ -48,7 +64,7 @@ export async function cargarAdminBaches(): Promise<DatosAdminBaches | null> {
       .order("creado_en", { ascending: true }),
     db
       .from("baches")
-      .select("id, lat, lng, confirmaciones, estado, primer_reporte_en, ultimo_reporte_en, eliminado_en")
+      .select(columnas)
       .order("ultimo_reporte_en", { ascending: false })
       .limit(5000),
     db.from("bache_reportes").select("operador_id").limit(100000),
@@ -60,7 +76,7 @@ export async function cargarAdminBaches(): Promise<DatosAdminBaches | null> {
   }
 
   const operadores = (ops.data ?? []) as OperadorAdmin[];
-  const todos = (baches.data ?? []) as BacheAdmin[];
+  const todos = (baches.data ?? []) as unknown as BacheAdmin[];
   const reportesPorOperador: Record<string, number> = {};
   for (const r of reportes.data ?? []) {
     reportesPorOperador[r.operador_id] = (reportesPorOperador[r.operador_id] ?? 0) + 1;
@@ -77,16 +93,19 @@ export async function cargarAdminBaches(): Promise<DatosAdminBaches | null> {
     },
     baches: todos.filter((b) => b.estado === "activo"),
     eliminados: todos.filter((b) => b.estado === "eliminado").length,
+    reparados: todos.filter((b) => b.estado === "reparado").length,
+    reparadosActivo,
     reportesPorOperador,
   };
 }
 
-/** Todos los baches (también eliminados) para el CSV. */
+/** Todos los baches (también eliminados y reparados) para el CSV. */
 export async function cargarBachesCsv(): Promise<BacheAdmin[]> {
   const db = await clienteConSesion();
   const { data, error } = await db
     .from("baches")
-    .select("id, lat, lng, confirmaciones, estado, primer_reporte_en, ultimo_reporte_en, eliminado_en")
+    // "*": con o sin la migración de reparados (reparado_en, votos_reparado).
+    .select("*")
     .order("primer_reporte_en", { ascending: true });
   if (error) throw new Error(`No se pudieron leer los baches: ${error.message}`);
   return (data ?? []) as BacheAdmin[];

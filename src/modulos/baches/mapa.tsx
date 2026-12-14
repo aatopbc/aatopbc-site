@@ -9,7 +9,7 @@ import { useEffect, useRef } from "react";
 import { Circle, CircleMarker, MapContainer, Popup, TileLayer, useMap, useMapEvents, ZoomControl } from "react-leaflet";
 
 import { CENTRO_INICIAL, colorBache, ZOOM_INICIAL, type BachePublico } from "./datos";
-import { enlaceGoogleMaps, haceCuanto, textoConfirmaciones } from "./formato";
+import { enlaceGoogleMaps, haceCuanto, sinReportesRecientes, textoConfirmaciones } from "./formato";
 import type { Posicion } from "./ubicacion";
 import type { ReporteLocal } from "./cola";
 
@@ -19,8 +19,14 @@ export default function Mapa({
   posicion,
   siguiendo,
   alDejarDeSeguir,
+  reparadosActivo = false,
+  alVotarReparado,
 }: {
   baches: BachePublico[];
+  /** La opción de baches reparados está encendida (/panel/baches). */
+  reparadosActivo?: boolean;
+  /** Solo para operadores con sesión: "Ya no está (reparado)". */
+  alVotarReparado?: (bacheId: string) => void;
   /** Reportes guardados en este celular que aún no se envían (sin señal). */
   pendientes?: ReporteLocal[];
   posicion: Posicion | null;
@@ -46,18 +52,33 @@ export default function Mapa({
 
       {baches.map((b) => {
         const color = colorBache(b.confirmaciones);
+        // Solo con la opción de reparados encendida.
+        const viejo = reparadosActivo && sinReportesRecientes(b.ultimo_reporte_en);
+        const votos = reparadosActivo ? (b.votos_reparado ?? 0) : 0;
         return (
           <CircleMarker
             key={b.id}
             center={[b.lat, b.lng]}
             radius={11}
-            pathOptions={{ color: "#111", weight: 3, fillColor: color.relleno, fillOpacity: 1 }}
+            pathOptions={{
+              color: "#111",
+              weight: 3,
+              opacity: viejo ? 0.5 : 1,
+              fillColor: color.relleno,
+              fillOpacity: viejo ? 0.35 : 1,
+            }}
           >
             <Popup>
               <p className="!m-0 text-base font-bold text-[#111]">
                 {textoConfirmaciones(b.confirmaciones)}
               </p>
               <p className="!m-0 mt-1 text-sm text-[#333]">Último: {haceCuanto(b.ultimo_reporte_en)}</p>
+              {viejo && <p className="!m-0 mt-1 text-sm font-semibold text-[#92400E]">Sin reportes recientes</p>}
+              {votos > 0 && (
+                <p className="!m-0 mt-1 text-sm font-semibold text-[#166534]">
+                  {votos === 1 ? "1 operador dice" : `${votos} operadores dicen`} que ya lo repararon
+                </p>
+              )}
               <a
                 href={enlaceGoogleMaps(b.lat, b.lng)}
                 target="_blank"
@@ -66,6 +87,15 @@ export default function Mapa({
               >
                 Abrir en Google Maps
               </a>
+              {reparadosActivo && alVotarReparado && (
+                <button
+                  type="button"
+                  onClick={() => alVotarReparado(b.id)}
+                  className="mt-3 block w-full cursor-pointer rounded-lg border-2 border-[#166534] bg-white px-3 py-2 text-sm font-bold text-[#166534]"
+                >
+                  Ya no está (reparado)
+                </button>
+              )}
             </Popup>
           </CircleMarker>
         );

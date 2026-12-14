@@ -255,6 +255,22 @@ La *Secret key* da acceso total a la base: nunca va en una variable
 `NEXT_PUBLIC_…`, en el código ni en GitHub. Si se filtra, en *API Keys* se
 borra y se crea otra.
 
+### Baches reparados (desarrollado, apagado)
+
+`migrations/20261215000000_baches_reparados.sql` agrega la opción de marcar
+baches como reparados. Se puede correr ya: **empieza apagada** y el mapa se ve
+igual que siempre hasta que se active.
+
+- **Activar o apagar**: `/panel/baches` → *Baches* → *Activar* (se guarda en
+  la tabla `baches_ajustes`).
+- **Encendida**: los operadores con sesión ven «Ya no está (reparado)» al tocar
+  un bache; con **2 operadores distintos** pasa a `reparado` y sale del mapa. Si
+  alguien lo vuelve a reportar, los votos se anulan. La AATOPBC lo marca
+  directo con *Reparado*. Los baches sin reportes en 90 días se ven tenues.
+- El CSV trae `reparado`, `dias_hasta_reparar` y `votos_ya_no_esta`.
+- Los 2 votos están en `baches_votar_reparado()` y en `VOTOS_REPARADO`
+  (`src/modulos/baches/datos.ts`): si se cambia, se cambia en los dos.
+
 ## Cambios directos en la base
 
 Los datos de las empresas se editan en el panel o en el **Table Editor** de

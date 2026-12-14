@@ -111,7 +111,7 @@ test("un reporte crea un bache que el visitante ve en la vista pública", async 
   const publicos = await comoVisitante<Record<string, unknown>>(db, "select * from public.baches_publicos");
   assert.equal(publicos.length, 1);
   assert.deepEqual(Object.keys(publicos[0]).sort(), [
-    "confirmaciones", "id", "lat", "lng", "primer_reporte_en", "ultimo_reporte_en",
+    "confirmaciones", "id", "lat", "lng", "primer_reporte_en", "ultimo_reporte_en", "votos_reparado",
   ]);
   await db.close();
 });
@@ -236,8 +236,9 @@ test("visitantes y empresas no llaman las funciones del servidor", async () => {
 });
 
 test("la migración se puede correr dos veces", async () => {
-  const { db } = await preparar();
-  const { leerMigracion } = await import("./base.mts");
+  // Hasta esta migración (las siguientes cambian la vista pública).
+  const { leerMigracion, MIGRACIONES } = await import("./base.mts");
+  const db = await crearBase(MIGRACIONES.indexOf("20261214000000_baches.sql") + 1);
   await db.exec(leerMigracion("20261214000000_baches.sql"));
   await db.close();
 });

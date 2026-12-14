@@ -5,7 +5,7 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { LocateFixed, LocateOff, Menu, X } from "lucide-react";
 
-import { colorBache, RECARGA_SEGUNDOS, type BachePublico, type OperadorPublico } from "./datos";
+import { colorBache, RECARGA_SEGUNDOS, VOTOS_REPARADO, type BachePublico, type OperadorPublico } from "./datos";
 import { ModalEntrar } from "./modal-entrar";
 import { ModalRegistro } from "./modal-registro";
 import { useUbicacion } from "./ubicacion";
@@ -36,6 +36,8 @@ export function PantallaBaches({ empresas, contacto }: { empresas: string[]; con
   const [menu, setMenu] = useState(false);
   const [aviso, setAviso] = useState("");
   const [baches, setBaches] = useState<BachePublico[]>([]);
+  // Opción de reparados (apagada hasta que la AATOPBC la encienda en /panel/baches).
+  const [reparadosActivo, setReparadosActivo] = useState(false);
   const [siguiendo, setSiguiendo] = useState(true);
   // Al operador se le pide la ubicación de entrada; al visitante, solo si toca "centrar en mí".
   const ubicacion = useUbicacion(Boolean(operador));
@@ -43,7 +45,11 @@ export function PantallaBaches({ empresas, contacto }: { empresas: string[]; con
   const cargarBaches = useCallback(async () => {
     try {
       const r = await fetch("/api/baches", { cache: "no-store" });
-      if (r.ok) setBaches((await r.json()).baches ?? []);
+      if (r.ok) {
+        const datos = await r.json();
+        setBaches(datos.baches ?? []);
+        setReparadosActivo(datos.reparadosActivo === true);
+      }
     } catch {
       // Sin señal: se quedan los que ya estaban en el mapa.
     }
@@ -131,6 +137,30 @@ export function PantallaBaches({ empresas, contacto }: { empresas: string[]; con
     return () => clearTimeout(t);
   }, [aviso]);
 
+  /** "Ya no está (reparado)": solo operadores con sesión y la opción encendida. */
+  async function votarReparado(bacheId: string) {
+    try {
+      const r = await fetch("/api/baches/reparado", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ bache_id: bacheId }),
+      });
+      const datos = await r.json().catch(() => ({}));
+      if (r.status === 401) return perderSesion(datos.error ?? "Tu sesión terminó. Vuelve a entrar con tu PIN.");
+      if (!r.ok) return setAviso(datos.error ?? "No se pudo guardar. Intenta de nuevo.");
+      setAviso(
+        datos.resultado === "reparado"
+          ? "Gracias: el bache se marcó como reparado ✓"
+          : datos.resultado === "ya_votado"
+            ? "Ya habías dicho que este bache no está."
+            : `Gracias. Con ${VOTOS_REPARADO} operadores que lo confirmen sale del mapa.`,
+      );
+      void cargarBaches();
+    } catch {
+      setAviso("Sin señal. Intenta de nuevo cuando tengas conexión.");
+    }
+  }
+
   async function salir() {
     setMenu(false);
     await fetch("/api/baches/logout", { method: "POST", headers: { "Content-Type": "application/json" } }).catch(
@@ -154,6 +184,8 @@ export function PantallaBaches({ empresas, contacto }: { empresas: string[]; con
           posicion={ubicacion.posicion}
           siguiendo={siguiendo}
           alDejarDeSeguir={() => setSiguiendo(false)}
+          reparadosActivo={reparadosActivo}
+          alVotarReparado={operador ? votarReparado : undefined}
         />
       </div>
 

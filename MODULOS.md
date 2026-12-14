@@ -17,7 +17,7 @@ src/
       destinos/[slug]/        → /destinos/tijuana, …
       socios/[slug]/          → /socios/tebsa-transportes, …
     baches/                   → /baches: Mapa de Baches a pantalla completa (sin navbar ni pie)
-    api/baches/               → API del mapa: baches, registro, login, logout, me, reportes
+    api/baches/               → API del mapa: baches, registro, login, logout, me, reportes, reparado
     panel/baches/             → /panel/baches: administración del mapa (también /baches/admin)
   compartido/                 ← piezas que usan todas las páginas
     navbar.tsx
@@ -64,6 +64,7 @@ public/
 | Reglas del piloto, unidades y tipos de tramo de la Bolsa | `src/modulos/bolsa-tramos/datos.ts` |
 | Aprobar operadores del Mapa de Baches, mandar su PIN, dar de baja o eliminar baches | `/panel/baches` como admin |
 | Reglas del Mapa de Baches (radio, precisión del GPS, límites) | `src/modulos/baches/datos.ts` y la función `baches_registrar_reporte` en `supabase/migrations/20261214000000_baches.sql` |
+| Activar o apagar «baches reparados» (votos «Ya no está» de los operadores) | `/panel/baches` como admin → Baches → Activar (ver `supabase/LEEME.md`) |
 | Ícono y manifest del mapa instalable | `src/modulos/baches/icono.tsx` y `public/baches/manifest.webmanifest` |
 | Cómo leen las páginas los socios y productos (Supabase) | `src/compartido/datos-sitio.ts` y `supabase/LEEME.md` |
 
