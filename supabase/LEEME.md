@@ -283,6 +283,15 @@ solo las coordenadas:
   *Baches* → *Completar carretera y municipio* (uno por segundo).
 - No se publican en el mapa; salen en el panel, el CSV y el oficio.
 
+### Oficio mensual (aatopbc.com/panel/baches/oficio)
+
+`migrations/20261216000100_baches_oficio.sql` guarda el destinatario (por
+defecto la Secretaría de Turismo del Estado) y el texto del oficio, que se
+reusan cada mes. Solo administradores. El oficio toma el corte del mes en
+hora de Tijuana, lo firma el Presidente de la mesa directiva
+(`src/modulos/mesa-directiva/datos.ts`) y se guarda como PDF desde el
+navegador. La lógica del corte está en `src/modulos/baches/oficio.ts`.
+
 ## Cambios directos en la base
 
 Los datos de las empresas se editan en el panel o en el **Table Editor** de

@@ -1,5 +1,16 @@
 import Link from "next/link";
-import { ArrowLeft, CheckCircle2, Download, ExternalLink, MapPin, Trash2, UserMinus, Wrench, X } from "lucide-react";
+import {
+  ArrowLeft,
+  CheckCircle2,
+  Download,
+  ExternalLink,
+  FileText,
+  MapPin,
+  Trash2,
+  UserMinus,
+  Wrench,
+  X,
+} from "lucide-react";
 
 import { BotonConfirmar } from "@/modulos/panel/boton-quitar";
 
@@ -209,12 +220,20 @@ function Baches({ datos }: { datos: DatosAdminBaches }) {
           {datos.reparados ? ` · ${datos.reparados} reparados` : ""}
           {datos.eliminados ? ` · ${datos.eliminados} eliminados` : ""}
         </p>
-        <a
-          href="/panel/baches/exportar"
-          className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90"
-        >
-          <Download size={15} /> Exportar CSV
-        </a>
+        <div className="flex flex-wrap gap-2">
+          <Link
+            href="/panel/baches/oficio"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-background px-4 py-2 text-sm font-semibold text-foreground hover:border-primary"
+          >
+            <FileText size={15} /> Oficio mensual
+          </Link>
+          <a
+            href="/panel/baches/exportar"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90"
+          >
+            <Download size={15} /> Exportar CSV
+          </a>
+        </div>
       </div>
       {!datos.baches.length ? (
         <Vacio>No hay baches en el mapa.</Vacio>

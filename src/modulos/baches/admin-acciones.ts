@@ -150,3 +150,18 @@ export async function completarLugarSiguiente(): Promise<ResultadoLugar> {
   }
   return { ok: true, faltan: Math.max(0, (count ?? 1) - 1) };
 }
+
+/** Guarda el destinatario y el texto del oficio (se reusan cada mes). */
+export async function guardarOficio(datos: FormData) {
+  if (!(await soloAdmin())) return;
+  const campo = (nombre: string, max: number) => String(datos.get(nombre) ?? "").trim().slice(0, max);
+  const db = await clienteConSesion();
+  const { error } = await db.rpc("baches_admin_guardar_oficio", {
+    p_dependencia: campo("dependencia", 200),
+    p_titular: campo("titular", 120),
+    p_cargo: campo("cargo", 120),
+    p_texto: campo("texto", 3000),
+  });
+  if (error) mensajeDe(error);
+  revalidatePath(`${RUTA}/oficio`);
+}

@@ -123,3 +123,21 @@ export async function cargarBachesCsv(): Promise<BacheAdmin[]> {
   if (error) throw new Error(`No se pudieron leer los baches: ${error.message}`);
   return (data ?? []) as BacheAdmin[];
 }
+
+export interface OficioGuardado {
+  dependencia: string;
+  titular: string;
+  cargo: string;
+  texto: string;
+}
+
+/** Destinatario y texto del oficio; null si su migración aún no corre. */
+export async function cargarOficioGuardado(): Promise<OficioGuardado | null> {
+  const db = await clienteConSesion();
+  const { data, error } = await db.from("baches_oficio").select("dependencia, titular, cargo, texto").maybeSingle();
+  if (error) {
+    if (/baches_oficio|schema cache/i.test(error.message)) return null;
+    throw new Error(`No se pudo leer el oficio: ${error.message}`);
+  }
+  return data as OficioGuardado | null;
+}
