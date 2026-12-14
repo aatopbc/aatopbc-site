@@ -88,6 +88,11 @@ export default function AvisoDePrivacidadPage() {
                   de servicio o experiencia de interés, fechas, número de
                   pasajeros y mensaje libre.
                 </>,
+                <>
+                  <strong className="text-foreground">Mapa de baches:</strong>{" "}
+                  de los operadores que se registran, nombre, empresa y
+                  WhatsApp; y la ubicación GPS de cada bache que reportan.
+                </>,
               ]}
             />
             <p>
@@ -108,6 +113,7 @@ export default function AvisoDePrivacidadPage() {
                 "Atender y dar seguimiento a solicitudes de información y cotización.",
                 "Canalizar su solicitud con el socio de la AATOPBC especializado en el servicio requerido.",
                 "Dar seguimiento a los servicios que se contraten con nuestros socios.",
+                "Dar de alta y administrar el acceso de los operadores al Mapa de baches, enviarles su PIN por WhatsApp y registrar los baches que reportan. El mapa público muestra solo la ubicación y la fecha de cada bache, nunca quién lo reportó.",
               ]}
             />
             <p>

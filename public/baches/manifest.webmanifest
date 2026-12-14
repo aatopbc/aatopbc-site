@@ -1,0 +1,18 @@
+{
+  "id": "/baches",
+  "name": "Mapa de baches AATOPBC",
+  "short_name": "Baches",
+  "description": "Baches en carreteras de Baja California reportados por los operadores de la AATOPBC.",
+  "lang": "es-MX",
+  "start_url": "/baches",
+  "scope": "/baches",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1B3A5C",
+  "theme_color": "#1B3A5C",
+  "icons": [
+    { "src": "/baches/iconos/192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/baches/iconos/512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/baches/iconos/512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

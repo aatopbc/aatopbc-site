@@ -217,6 +217,44 @@ tarifas, ingresos ni datos de clientes.
 
 Quitar a una empresa le quita el acceso, pero conserva sus tipos y sus cifras.
 
+## Mapa de Baches (aatopbc.com/baches)
+
+Mapa público de baches en carreteras de Baja California. Los operadores dados
+de alta registran un bache con un toque desde su ubicación; los visitantes ven
+el mapa sin datos de nadie.
+
+- `bache_operadores`: quién puede reportar (nombre, empresa, WhatsApp, estado
+  y el hash de su PIN). Entran con WhatsApp + PIN; **no** son usuarios de
+  Supabase. Solo el servidor del sitio los lee, con la llave secreta.
+- `baches`: un punto por bache. `confirmaciones` cuenta operadores distintos.
+  Lo público sale de la vista `baches_publicos` (sin operadores).
+- `bache_reportes`: cada toque de "Bache aquí".
+- Un reporte a 50 m o menos de un bache activo reportado en los últimos 90
+  días se suma a ese bache. El mismo operador no suma dos veces al mismo
+  bache. Máximo 60 reportes por operador en 24 h. GPS con precisión peor que
+  50 m se rechaza.
+- 5 PIN equivocados bloquean ese número 15 minutos.
+- La AATOPBC (administradores del panel, el mismo correo de `/panel`) aprueba,
+  rechaza, da de baja, cambia PINes y elimina baches en `/panel/baches`
+  (también entra por `/baches/admin`). Ahí mismo se descarga el CSV.
+  Eliminar es borrado suave (`estado = 'eliminado'`).
+
+### Activarlo (una sola vez)
+
+1. **SQL Editor**: corre `migrations/20261214000000_baches.sql`. Se puede
+   correr más de una vez.
+2. **Project Settings → API Keys**: copia una *Secret key* (`sb_secret_…`).
+   Si no hay, crea una con *Create new secret key*.
+3. En Netlify → *Environment variables* agrega, marcadas como **secretas**:
+   - `SUPABASE_SECRET_KEY` = la *Secret key* del paso 2
+   - `BACHES_SESION_SECRETO` = un texto aleatorio largo (ver `.env.example`)
+   - `ADMIN_WHATSAPP` = el WhatsApp de la AATOPBC (10 dígitos), para dudas
+     de los operadores
+
+La *Secret key* da acceso total a la base: nunca va en una variable
+`NEXT_PUBLIC_…`, en el código ni en GitHub. Si se filtra, en *API Keys* se
+borra y se crea otra.
+
 ## Cambios directos en la base
 
 Los datos de las empresas se editan en el panel o en el **Table Editor** de

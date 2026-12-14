@@ -1,0 +1,52 @@
+import "server-only";
+
+import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+
+/**
+ * Cliente de Supabase con la llave secreta (rol service_role). Solo para las
+ * rutas /api/baches: los operadores no son usuarios de Supabase, así que el
+ * servidor lee y escribe por ellos. Nunca se importa desde un componente
+ * cliente (`server-only` lo impide).
+ */
+export function clienteServidor(): SupabaseClient | null {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const llave = process.env.SUPABASE_SECRET_KEY;
+  if (!url || !llave) return null;
+  return createClient(url, llave, {
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
+}
+
+/** Respuesta JSON sin caché (cada respuesta depende de la sesión o de la base). */
+export function json(datos: unknown, status = 200): Response {
+  return Response.json(datos, { status, headers: { "Cache-Control": "no-store" } });
+}
+
+export const faltaConfiguracion = () =>
+  json({ error: "El mapa de baches no está configurado todavía (faltan variables de entorno)." }, 503);
+
+/**
+ * Freno a envíos desde otros sitios: las rutas que escriben solo aceptan JSON
+ * (otro sitio no puede mandarlo sin permiso del navegador) y, si el navegador
+ * dice de dónde viene, que sea de este mismo sitio.
+ */
+export function peticionValida(request: Request): boolean {
+  if (!request.headers.get("content-type")?.includes("application/json")) return false;
+  const origen = request.headers.get("origin");
+  if (!origen) return true;
+  try {
+    return new URL(origen).host === new URL(request.url).host;
+  } catch {
+    return false;
+  }
+}
+
+/** Lee el cuerpo JSON sin tronar si viene mal. */
+export async function leerJson(request: Request): Promise<Record<string, unknown>> {
+  try {
+    const cuerpo = await request.json();
+    return cuerpo && typeof cuerpo === "object" ? (cuerpo as Record<string, unknown>) : {};
+  } catch {
+    return {};
+  }
+}

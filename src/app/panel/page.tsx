@@ -7,6 +7,7 @@ import {
   FileText,
   History,
   LogOut,
+  MapPin,
   Package,
   Phone,
   ShieldCheck,
@@ -59,6 +60,12 @@ const administracion = [
     icono: BarChart3,
     titulo: "Observatorio Turístico",
     texto: "Participación semanal, cierres del mes, empresas del piloto y descarga de la base.",
+  },
+  {
+    href: "/panel/baches",
+    icono: MapPin,
+    titulo: "Mapa de baches",
+    texto: "Aprueba operadores, manda su PIN por WhatsApp y limpia baches falsos o duplicados.",
   },
 ];
 

@@ -7,6 +7,12 @@ const nextConfig: NextConfig = {
       bodySizeLimit: "5mb",
     },
   },
+  async redirects() {
+    return [
+      // La administración del Mapa de Baches vive en el panel (misma sesión).
+      { source: "/baches/admin", destination: "/panel/baches", permanent: false },
+    ];
+  },
   async rewrites() {
     return [
       // Micrositio estático de preorden navideña (public/navidad/index.html)
