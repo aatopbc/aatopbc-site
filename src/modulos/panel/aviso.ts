@@ -54,6 +54,7 @@ export async function enviarAviso(correo: { remitente: string; asunto: string; t
       text: correo.texto,
       html: correo.html,
     });
+    console.info(`[aviso] enviado: ${correo.asunto}`);
   } catch (error) {
     console.error("[aviso] no se pudo enviar:", error);
   }

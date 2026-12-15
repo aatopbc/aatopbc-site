@@ -1,11 +1,16 @@
-// Formulario "Quiero reportar baches": guarda la solicitud como pendiente y,
-// después de responder, avisa por correo a la AATOPBC (aviso.ts).
-
-import { after } from "next/server";
+// Formulario "Quiero reportar baches": guarda la solicitud como pendiente y
+// avisa por correo a la AATOPBC (aviso.ts) antes de responder.
 
 import { avisarSolicitud } from "@/modulos/baches/aviso";
 import { codigoDeError, MENSAJES_ERROR } from "@/modulos/baches/datos";
-import { clienteServidor, faltaConfiguracion, json, leerJson, peticionValida } from "@/modulos/baches/servidor";
+import {
+  clienteServidor,
+  esperarHasta,
+  faltaConfiguracion,
+  json,
+  leerJson,
+  peticionValida,
+} from "@/modulos/baches/servidor";
 import { esquemaRegistro, primerError } from "@/modulos/baches/validacion";
 
 export async function POST(request: Request) {
@@ -33,7 +38,8 @@ export async function POST(request: Request) {
   }
   // Solo solicitudes guardadas: una repetida (ya_solicitado) cae arriba como error.
   const sitio = sitioDe(request);
-  after(() => avisarSolicitud({ ...datos.data, sitio }));
+  // Como mucho 8 s: la solicitud ya quedó guardada aunque el correo falle.
+  await esperarHasta(avisarSolicitud({ ...datos.data, sitio }), 8000);
   return json({ ok: true });
 }
 
