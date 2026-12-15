@@ -32,8 +32,32 @@ function transporte() {
   };
 }
 
-const escapar = (t: string) =>
+export const escapar = (t: string) =>
   t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+/**
+ * Correo a la AATOPBC (AVISOS_PARA o info@aatopbc.com) con la cuenta del
+ * panel. Sin las variables SMTP no envía nada; un fallo solo queda en el log.
+ * Lo usa también el Mapa de Baches (solicitudes de operadores).
+ */
+export async function enviarAviso(correo: { remitente: string; asunto: string; texto: string; html: string }) {
+  const t = transporte();
+  if (!t) {
+    console.info(`[aviso] sin enviar (faltan SMTP_USUARIO/SMTP_CONTRASENA): ${correo.asunto}`);
+    return;
+  }
+  try {
+    await t.envio.sendMail({
+      from: `"${correo.remitente}" <${t.usuario}>`,
+      to: DESTINO,
+      subject: correo.asunto,
+      text: correo.texto,
+      html: correo.html,
+    });
+  } catch (error) {
+    console.error("[aviso] no se pudo enviar:", error);
+  }
+}
 
 export async function avisarCambios(opciones: {
   empresa: string;

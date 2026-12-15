@@ -1,5 +1,9 @@
-// Formulario "Quiero reportar baches": guarda la solicitud como pendiente.
+// Formulario "Quiero reportar baches": guarda la solicitud como pendiente y,
+// después de responder, avisa por correo a la AATOPBC (aviso.ts).
 
+import { after } from "next/server";
+
+import { avisarSolicitud } from "@/modulos/baches/aviso";
 import { codigoDeError, MENSAJES_ERROR } from "@/modulos/baches/datos";
 import { clienteServidor, faltaConfiguracion, json, leerJson, peticionValida } from "@/modulos/baches/servidor";
 import { esquemaRegistro, primerError } from "@/modulos/baches/validacion";
@@ -27,5 +31,15 @@ export async function POST(request: Request) {
     console.error("baches/registro:", error.message);
     return json({ error: "No se pudo guardar la solicitud. Intenta de nuevo." }, 500);
   }
+  // Solo solicitudes guardadas: una repetida (ya_solicitado) cae arriba como error.
+  const sitio = sitioDe(request);
+  after(() => avisarSolicitud({ ...datos.data, sitio }));
   return json({ ok: true });
+}
+
+/** https://aatopbc.com, o la vista previa / localhost donde se usó. */
+function sitioDe(request: Request): string {
+  const host = request.headers.get("x-forwarded-host") ?? request.headers.get("host") ?? "aatopbc.com";
+  const protocolo = request.headers.get("x-forwarded-proto") ?? (host.startsWith("localhost") ? "http" : "https");
+  return `${protocolo}://${host}`;
 }
