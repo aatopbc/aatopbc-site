@@ -251,6 +251,10 @@ el mapa sin datos de nadie.
    - `ADMIN_WHATSAPP` = el WhatsApp de la AATOPBC (10 dígitos), para dudas
      de los operadores
 
+Cada solicitud nueva de operador manda un aviso por correo a `AVISOS_PARA`
+(o info@aatopbc.com) con la misma cuenta de los avisos del panel
+(`SMTP_USUARIO`/`SMTP_CONTRASENA`), con un botón a *Solicitudes*.
+
 La *Secret key* da acceso total a la base: nunca va en una variable
 `NEXT_PUBLIC_…`, en el código ni en GitHub. Si se filtra, en *API Keys* se
 borra y se crea otra.
