@@ -17,6 +17,20 @@ export function clienteServidor(): SupabaseClient | null {
   });
 }
 
+/**
+ * Espera una tarea secundaria (aviso por correo, carretera y municipio) sin
+ * pasar de `ms`: si tarda más, se responde igual. No se usa after() porque
+ * en Netlify el trabajo posterior a la respuesta puede quedar cortado.
+ */
+export async function esperarHasta(tarea: Promise<unknown>, ms: number): Promise<void> {
+  let reloj: ReturnType<typeof setTimeout> | undefined;
+  await Promise.race([
+    tarea.catch((error) => console.error("baches: tarea secundaria:", error)),
+    new Promise((listo) => (reloj = setTimeout(listo, ms))),
+  ]);
+  clearTimeout(reloj);
+}
+
 /** Respuesta JSON sin caché (cada respuesta depende de la sesión o de la base). */
 export function json(datos: unknown, status = 200): Response {
   return Response.json(datos, { status, headers: { "Cache-Control": "no-store" } });
