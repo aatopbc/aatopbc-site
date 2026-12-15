@@ -79,6 +79,16 @@ export function Footer() {
                     Instagram
                   </a>
                 </li>
+                <li>
+                  <a
+                    href="https://www.linkedin.com/company/aatopbc"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-primary transition-colors"
+                  >
+                    LinkedIn
+                  </a>
+                </li>
               </ul>
             </div>
           </div>
