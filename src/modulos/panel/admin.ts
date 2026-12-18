@@ -67,17 +67,69 @@ export async function guardarAcceso(datos: FormData) {
   const email = revisado.data;
 
   const db = await clienteConSesion();
-  const { data: actual } = await db.from("accesos").select("email").eq("empresa_id", empresaId).maybeSingle();
+  // Solo el correo titular; los colaboradores se administran aparte.
+  const { data: actual } = await db
+    .from("accesos")
+    .select("email")
+    .eq("empresa_id", empresaId)
+    .eq("colaborador", false)
+    .maybeSingle();
   if (actual?.email === email) redirect(con(ruta, "ok=sin-cambios"));
 
   const { error } = actual
-    ? await db.from("accesos").update({ email }).eq("empresa_id", empresaId)
+    ? await db.from("accesos").update({ email }).eq("empresa_id", empresaId).eq("colaborador", false)
     : await db.from("accesos").insert({ email, empresa_id: empresaId });
   if (error) {
     console.error("[panel] guardarAcceso:", error);
     redirect(con(ruta, error.code === "23505" ? "error=correo-usado" : "error=acceso"));
   }
   redirect(con(ruta, "ok=acceso"));
+}
+
+// ─── Colaboradores ──────────────────────────────────────────────────────────
+// Hasta 3 por empresa (la base lo revisa). Entran con todo el panel menos la cobranza.
+
+export async function agregarColaborador(datos: FormData) {
+  await soloAdmin();
+  const empresaId = datos.get("empresa_id");
+  if (!esId(empresaId)) redirect("/panel/admin");
+  const ruta = `/panel/admin/empresas/${empresaId}`;
+
+  const revisado = correoAcceso.safeParse(datos.get("email") ?? "");
+  if (!revisado.success) redirect(con(ruta, "error=correo"));
+
+  const db = await clienteConSesion();
+  const { error } = await db
+    .from("accesos")
+    .insert({ email: revisado.data, empresa_id: empresaId, colaborador: true });
+  if (error) {
+    console.error("[panel] agregarColaborador:", error);
+    if (error.code === "23505") redirect(con(ruta, "error=correo-usado"));
+    if (error.message.includes("hasta 3 colaboradores")) redirect(con(ruta, "error=colaboradores-limite"));
+    redirect(con(ruta, "error=colaborador"));
+  }
+  redirect(con(ruta, "ok=colaborador"));
+}
+
+export async function quitarColaborador(datos: FormData) {
+  await soloAdmin();
+  const empresaId = datos.get("empresa_id");
+  const email = datos.get("email");
+  if (!esId(empresaId) || typeof email !== "string") redirect("/panel/admin");
+  const ruta = `/panel/admin/empresas/${empresaId}`;
+
+  const db = await clienteConSesion();
+  const { error } = await db
+    .from("accesos")
+    .delete()
+    .eq("email", email)
+    .eq("empresa_id", empresaId)
+    .eq("colaborador", true);
+  if (error) {
+    console.error("[panel] quitarColaborador:", error);
+    redirect(con(ruta, "error=colaborador"));
+  }
+  redirect(con(ruta, "ok=colaborador-quitado"));
 }
 
 // ─── Nombre y visibilidad ───────────────────────────────────────────────────

@@ -22,6 +22,23 @@ const simulacionSupabase = `
   grant usage on schema public, auth to anon, authenticated, service_role;
   grant execute on function auth.uid() to service_role;
   grant execute on function auth.uid() to anon, authenticated;
+  -- En Supabase sale del token; aquí, del rol con el que corre la consulta.
+  create function auth.role() returns text language sql stable as $$ select current_user::text $$;
+  grant execute on function auth.role() to anon, authenticated, service_role;
+
+  -- Storage: solo las tablas y la función que usan las reglas de acceso.
+  create schema storage;
+  create table storage.buckets (
+    id text primary key, name text, public boolean, file_size_limit bigint, allowed_mime_types text[]
+  );
+  create table storage.objects (
+    id uuid primary key default gen_random_uuid(), bucket_id text, name text, owner uuid
+  );
+  alter table storage.objects enable row level security;
+  create function storage.foldername(name text) returns text[] language sql immutable as
+    $$ select (string_to_array(name, '/'))[1:array_length(string_to_array(name, '/'), 1) - 1] $$;
+  grant usage on schema storage to anon, authenticated, service_role;
+  grant select, insert, update, delete on storage.objects to authenticated;
 `;
 
 // Supabase da TODOS los permisos a anon y authenticated en cada tabla o
@@ -32,7 +49,7 @@ const privilegiosSupabase = `
   alter default privileges in schema public grant all on functions to anon, authenticated;
 `;
 
-/** Migraciones que se prueban con PGlite (la de Storage necesita Supabase real). */
+/** Migraciones que se prueban con PGlite, en orden. */
 export const MIGRACIONES = [
   "20261207000000_esquema_inicial.sql",
   "semilla",
@@ -48,6 +65,8 @@ export const MIGRACIONES = [
   "20261215000000_baches_reparados.sql",
   "20261216000000_baches_lugar.sql",
   "20261216000100_baches_oficio.sql",
+  "20261218000000_cobranza.sql",
+  "20261219000000_colaboradores.sql",
 ];
 
 export async function crearBase(hasta = MIGRACIONES.length) {

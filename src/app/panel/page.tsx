@@ -4,17 +4,27 @@ import {
   Building2,
   ChevronRight,
   ExternalLink,
+  FileCheck,
   FileText,
   History,
+  Landmark,
   LogOut,
   MapPin,
   Package,
   Phone,
+  Receipt,
   ShieldCheck,
   Truck,
+  Wallet,
 } from "lucide-react";
 
 import { requerirSesion, salir } from "@/modulos/panel";
+
+const socio = [
+  { href: "/panel/estado-cuenta", icono: Wallet, titulo: "Estado de cuenta", texto: "Tus cuotas y pagos. Sube aquí tu comprobante." },
+  { href: "/panel/documentos", icono: FileCheck, titulo: "Documentos", texto: "Estatutos, Reglamento Interior y Código de Ética." },
+  { href: "/panel/datos-fiscales", icono: Receipt, titulo: "Datos fiscales", texto: "RFC, razón social y régimen para tus facturas." },
+];
 
 const secciones = [
   { href: "/panel/contacto", icono: Phone, titulo: "Contacto y logo", texto: "Teléfono, WhatsApp, redes, equipo y logo." },
@@ -36,7 +46,15 @@ const observatorio = {
   texto: "Cada lunes, tus servicios y personas atendidas de la semana anterior.",
 };
 
+const tesoreria = {
+  href: "/panel/tesoreria",
+  icono: Landmark,
+  titulo: "Tesorería",
+  texto: "Estado de cuenta de cada socio, comprobantes por revisar, pagos y cargos.",
+};
+
 const administracion = [
+  tesoreria,
   {
     href: "/panel/admin",
     icono: Building2,
@@ -76,7 +94,7 @@ export default async function PanelPage() {
     <div>
       <p className="text-sm text-muted-foreground">Entraste como {sesion.email}</p>
       <h1 className="mt-1 font-heading text-fluid-2xl text-foreground">
-        {sesion.empresa?.nombre ?? "Administración AATOPBC"}
+        {sesion.empresa?.nombre ?? (sesion.esAdmin ? "Administración AATOPBC" : sesion.esTesoreria ? "Tesorería AATOPBC" : "AATOPBC")}
       </h1>
 
       <div className="mt-4 flex flex-wrap gap-3">
@@ -101,6 +119,8 @@ export default async function PanelPage() {
           <h2 className="text-base font-semibold text-foreground">¿Qué quieres actualizar?</h2>
           <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {[
+              // Los colaboradores no ven la cobranza: solo Documentos.
+              ...(sesion.esColaborador ? socio.filter((s) => s.href === "/panel/documentos") : socio),
               ...(sesion.enObservatorio ? [observatorio] : []),
               ...secciones,
               ...(sesion.enBolsa ? [bolsa] : []),
@@ -133,9 +153,9 @@ export default async function PanelPage() {
         </section>
       ) : (
         <>
-          {sesion.esAdmin ? (
+          {sesion.esAdmin || sesion.esTesoreria ? (
             <ul className="mt-8 space-y-3">
-              {administracion.map(({ href, icono: Icono, titulo, texto }) => (
+              {(sesion.esAdmin ? administracion : [tesoreria]).map(({ href, icono: Icono, titulo, texto }) => (
                 <li key={href}>
                   <Link
                     href={href}

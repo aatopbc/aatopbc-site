@@ -1,17 +1,22 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ExternalLink, Pencil } from "lucide-react";
+import { ArrowLeft, ExternalLink, Pencil, UserPlus, X } from "lucide-react";
 
 import {
   administrarEmpresa,
+  agregarColaborador,
   cargarEmpresaAdmin,
   cargarHistorial,
   guardarAcceso,
   guardarEmpresaAdmin,
   ListaHistorial,
   MensajeAdmin,
+  quitarColaborador,
   requerirAdmin,
 } from "@/modulos/panel";
+
+/** Igual que el límite de la base (limite_colaboradores). */
+const MAX_COLABORADORES = 3;
 
 const fecha = new Intl.DateTimeFormat("es-MX", { dateStyle: "long", timeStyle: "short", timeZone: "America/Tijuana" });
 
@@ -106,6 +111,57 @@ export default async function EmpresaAdminPage({
               ? `Última entrada al panel: ${fecha.format(new Date(empresa.ultimoIngreso))}.`
               : "Todavía no ha entrado al panel."}
           </p>
+        </section>
+
+        <section className={tarjeta}>
+          <h2 className="text-base font-semibold text-foreground">Colaboradores</h2>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Hasta {MAX_COLABORADORES} correos extra de la misma empresa. Entran con su propio enlace y pueden editar
+            contacto, ficha y productos, y usar la Bolsa y el Observatorio. No ven el estado de cuenta ni los datos
+            fiscales.
+          </p>
+          {empresa.colaboradores.length > 0 && (
+            <ul className="mt-4 divide-y divide-border rounded-lg border border-border">
+              {empresa.colaboradores.map((c) => (
+                <li key={c.email} className="flex flex-wrap items-center justify-between gap-3 px-3 py-2.5">
+                  <span>
+                    <span className="block text-sm font-medium text-foreground">{c.email}</span>
+                    <span className="block text-xs text-muted-foreground">
+                      {c.ultimoIngreso
+                        ? `Última entrada: ${fecha.format(new Date(c.ultimoIngreso))}.`
+                        : "Todavía no ha entrado al panel."}
+                    </span>
+                  </span>
+                  <form action={quitarColaborador}>
+                    <input type="hidden" name="empresa_id" value={empresa.id} />
+                    <input type="hidden" name="email" value={c.email} />
+                    <button
+                      type="submit"
+                      className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-border px-3 py-1.5 text-sm text-foreground hover:border-red-400 hover:text-red-700"
+                    >
+                      <X size={14} /> Quitar
+                    </button>
+                  </form>
+                </li>
+              ))}
+            </ul>
+          )}
+          {empresa.colaboradores.length < MAX_COLABORADORES ? (
+            <form action={agregarColaborador} className="mt-4 flex flex-wrap items-end gap-3">
+              <input type="hidden" name="empresa_id" value={empresa.id} />
+              <label className="min-w-64 flex-1 text-sm font-medium text-foreground">
+                Correo del colaborador
+                <input name="email" type="email" required maxLength={254} className={campo} />
+              </label>
+              <button type="submit" className={`${boton} inline-flex items-center gap-1.5`}>
+                <UserPlus size={14} /> Agregar colaborador
+              </button>
+            </form>
+          ) : (
+            <p className="mt-3 text-xs text-muted-foreground">
+              Ya tiene {MAX_COLABORADORES} colaboradores. Quita uno para agregar otro.
+            </p>
+          )}
         </section>
 
         <section className={tarjeta}>

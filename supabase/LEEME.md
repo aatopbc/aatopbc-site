@@ -136,6 +136,12 @@ el panel:
     correo del administrador. «Volver a administración» lo cierra.
   - **Correo de acceso**: al cambiarlo, el correo anterior deja de entrar al
     momento.
+  - **Colaboradores**: hasta 3 correos extra por empresa
+    (`migrations/20261219000000_colaboradores.sql`). Entran con su propio
+    enlace a todo el panel de su empresa menos la cobranza: no ven estado de
+    cuenta, pagos, facturas ni datos fiscales, ni aceptan documentos. La base
+    lo bloquea con `mi_empresa_titular()`. Al quitar uno, solo ese deja de
+    entrar. En la tabla `accesos` son las filas con `colaborador = true`.
   - **Nombre y visibilidad**: una empresa oculta desaparece del sitio, pero
     puede seguir entrando al panel. Su dirección (/socios/…) no cambia.
   - **Agregar empresa**: nace oculta, con su correo de acceso listo.

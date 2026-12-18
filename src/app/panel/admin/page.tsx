@@ -58,6 +58,8 @@ export default async function AdminPage() {
                 {e.acceso ?? "Sin correo de acceso"} ·{" "}
                 {e.ultimoIngreso ? `entró el ${fecha.format(new Date(e.ultimoIngreso))}` : "nunca ha entrado"} ·{" "}
                 {e.productos} {e.productos === 1 ? "producto" : "productos"}
+                {e.colaboradores.length > 0 &&
+                  ` · ${e.colaboradores.length} ${e.colaboradores.length === 1 ? "colaborador" : "colaboradores"}`}
               </p>
             </Link>
             <form action={administrarEmpresa}>
