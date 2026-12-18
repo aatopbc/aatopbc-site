@@ -7,6 +7,7 @@ import {
   FileCheck,
   FileText,
   History,
+  Landmark,
   LogOut,
   MapPin,
   Package,
@@ -45,7 +46,15 @@ const observatorio = {
   texto: "Cada lunes, tus servicios y personas atendidas de la semana anterior.",
 };
 
+const tesoreria = {
+  href: "/panel/tesoreria",
+  icono: Landmark,
+  titulo: "Tesorería",
+  texto: "Estado de cuenta de cada socio, comprobantes por revisar, pagos y cargos.",
+};
+
 const administracion = [
+  tesoreria,
   {
     href: "/panel/admin",
     icono: Building2,
@@ -85,7 +94,7 @@ export default async function PanelPage() {
     <div>
       <p className="text-sm text-muted-foreground">Entraste como {sesion.email}</p>
       <h1 className="mt-1 font-heading text-fluid-2xl text-foreground">
-        {sesion.empresa?.nombre ?? "Administración AATOPBC"}
+        {sesion.empresa?.nombre ?? (sesion.esAdmin ? "Administración AATOPBC" : sesion.esTesoreria ? "Tesorería AATOPBC" : "AATOPBC")}
       </h1>
 
       <div className="mt-4 flex flex-wrap gap-3">
@@ -143,9 +152,9 @@ export default async function PanelPage() {
         </section>
       ) : (
         <>
-          {sesion.esAdmin ? (
+          {sesion.esAdmin || sesion.esTesoreria ? (
             <ul className="mt-8 space-y-3">
-              {administracion.map(({ href, icono: Icono, titulo, texto }) => (
+              {(sesion.esAdmin ? administracion : [tesoreria]).map(({ href, icono: Icono, titulo, texto }) => (
                 <li key={href}>
                   <Link
                     href={href}

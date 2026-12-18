@@ -32,6 +32,7 @@ src/
     panel/                    acceso (sesion.ts, acciones.ts), edición (guardar.ts, validacion.ts, editor-*.tsx) y administración (admin.ts, historial.ts)
     bolsa-tramos/             Bolsa de Tramos Vacíos (/panel/tramos): datos.ts, formato.ts, acciones.ts, tablero.tsx
     baches/                   Mapa de Baches (/baches): datos.ts (reglas), pantalla.tsx, mapa.tsx, boton-bache.tsx, cola.ts (sin conexión), sesion.ts y pin.ts (operadores), admin-*.ts(x) (/panel/baches)
+    cobranza/                 Estado de cuenta del socio (/panel/estado-cuenta, /panel/documentos, /panel/datos-fiscales) y Tesorería (/panel/tesoreria): datos.ts, servidor*.ts, acciones*.ts, vista-*.tsx
     observatorio/             Observatorio Turístico (/panel/observatorio): datos.ts, fechas.ts, calculos.ts, acciones.ts, vista-socio.tsx, vista-secretaria.tsx
 public/
   images/<módulo>/            ← imágenes de cada módulo (socios, productos, categorias…)
@@ -68,6 +69,12 @@ public/
 | Oficio mensual de baches (destinatario, texto, folio) | `/panel/baches/oficio` como admin; corte y agrupado en `src/modulos/baches/oficio.ts`, diseño en `vista-oficio.tsx` |
 | Cómo se obtiene la carretera y el municipio de cada bache | `src/modulos/baches/lugar.ts` (OpenStreetMap) |
 | Ícono y manifest del mapa instalable | `src/modulos/baches/icono.tsx` y `public/baches/manifest.webmanifest` |
+| Cuota mensual, inscripción, día de vencimiento, días para mora y fecha de inicio de la cobranza | Supabase → Table Editor → `cobranza_ajustes` |
+| Quién es tesorería, presidencia o secretaría | Supabase → Table Editor → `accesos`, columna `rol_consejo` |
+| Validar comprobantes, registrar pagos o agregar adeudos anteriores | `/panel/tesoreria` (tesorería o admin) |
+| A qué empresas se les genera cuota mensual | Supabase → `empresas`, columna `cobranza_activa` |
+| Reglas de cobranza (aplicación de pagos, estatus, permisos) | `supabase/migrations/20261218000000_cobranza.sql` |
+| Los PDF de Estatutos, Reglamento y Código de Ética | Supabase → Storage → `documentos` (nombres en la tabla `documentos`) |
 | Cómo leen las páginas los socios y productos (Supabase) | `src/compartido/datos-sitio.ts` y `supabase/LEEME.md` |
 
 Los socios, fichas y productos viven en Supabase y se editan en el panel: ya no hay copias en archivos `.ts`. Para trabajar en tu computadora necesitas `.env.local` (copia `.env.example`, ver `supabase/LEEME.md`).

@@ -33,6 +33,10 @@ export interface Sesion {
   empresa: EmpresaDelPanel | null;
   /** Un administrador está editando una empresa desde /panel/admin. */
   comoAdmin: boolean;
+  /** Rol en el Consejo (tabla accesos): tesoreria, presidencia o secretaria. */
+  rolConsejo: "tesoreria" | "presidencia" | "secretaria" | null;
+  /** Lleva la cobranza: tesorería o administrador. */
+  esTesoreria: boolean;
 }
 
 /**
@@ -46,7 +50,7 @@ export const obtenerSesion = cache(async (): Promise<Sesion | null> => {
   } = await db.auth.getUser();
   if (!user) return null;
 
-  const [vinculo, admin, bolsa, observatorio] = await Promise.all([
+  const [vinculo, admin, bolsa, observatorio, rol] = await Promise.all([
     db
       .from("usuarios_empresa")
       .select("empresas ( id, nombre, slug )")
@@ -57,9 +61,12 @@ export const obtenerSesion = cache(async (): Promise<Sesion | null> => {
     db.rpc("en_la_bolsa"),
     // Igual con el Observatorio.
     db.rpc("en_observatorio"),
+    // Rol del Consejo (supabase/migrations/20261218000000_cobranza.sql).
+    db.rpc("mi_rol_consejo"),
   ]);
 
   const esAdmin = admin.data === true;
+  const rolConsejo = (typeof rol.data === "string" ? rol.data : null) as Sesion["rolConsejo"];
   let empresa = (vinculo.data?.empresas ?? null) as EmpresaDelPanel | null;
   let comoAdmin = false;
   let enObservatorio = observatorio.data === true;
@@ -93,6 +100,8 @@ export const obtenerSesion = cache(async (): Promise<Sesion | null> => {
     enObservatorio,
     empresa,
     comoAdmin,
+    rolConsejo,
+    esTesoreria: esAdmin || rolConsejo === "tesoreria",
   };
 });
 
@@ -100,6 +109,13 @@ export const obtenerSesion = cache(async (): Promise<Sesion | null> => {
 export async function requerirSesion(): Promise<Sesion> {
   const sesion = await obtenerSesion();
   if (!sesion) redirect("/panel/entrar");
+  return sesion;
+}
+
+/** Tesorería o administradores: a cualquier otro lo manda al inicio del panel. */
+export async function requerirTesoreria(): Promise<Sesion> {
+  const sesion = await requerirSesion();
+  if (!sesion.esTesoreria) redirect("/panel");
   return sesion;
 }
 

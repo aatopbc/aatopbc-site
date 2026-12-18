@@ -41,6 +41,7 @@ export const ESTATUS: Record<Estatus, { titulo: string; punto: string; clase: st
 export interface EstadoCuenta {
   empresa_id: string;
   nombre: string;
+  cobranza_activa: boolean;
   saldo: number;
   vencido: number;
   saldo_a_favor: number;
