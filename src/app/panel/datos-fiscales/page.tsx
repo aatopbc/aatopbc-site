@@ -1,8 +1,9 @@
 import { cargarDatosFiscales, FormularioFiscal } from "@/modulos/cobranza";
-import { EncabezadoSeccion, requerirSesion } from "@/modulos/panel";
+import { EncabezadoSeccion, requerirTitular } from "@/modulos/panel";
 
 export default async function DatosFiscalesPage() {
-  const sesion = await requerirSesion();
+  // Los colaboradores no ven la cobranza (la base tampoco se la muestra).
+  const sesion = await requerirTitular();
   const datos = sesion.empresa ? await cargarDatosFiscales(sesion.empresa.id) : null;
 
   return (

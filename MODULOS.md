@@ -48,6 +48,7 @@ public/
 | Contacto, ficha, logo o productos de un socio | aatopbc.com/panel (la empresa, o un admin en «Empresas y accesos» → Editar) |
 | Agregar, renombrar, ocultar o mostrar una empresa | `/panel/admin` como admin |
 | Correo con el que una empresa entra al panel | `/panel/admin` → la empresa → «Correo de acceso» |
+| Colaboradores de una empresa (hasta 3, sin estado de cuenta) | `/panel/admin` → la empresa → «Colaboradores» |
 | Deshacer un cambio o recuperar un producto quitado | `/panel/admin/historial` |
 | La lista de categorías o su color/imagen | `src/modulos/categorias/datos.ts` |
 | El texto de una página de categoría | `src/modulos/categorias/contenido.ts` |

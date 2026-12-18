@@ -37,6 +37,11 @@ export interface Sesion {
   rolConsejo: "tesoreria" | "presidencia" | "secretaria" | null;
   /** Lleva la cobranza: tesorería o administrador. */
   esTesoreria: boolean;
+  /**
+   * Entra como colaborador de su empresa: todo el panel menos la cobranza
+   * (estado de cuenta, datos fiscales y aceptar documentos).
+   */
+  esColaborador: boolean;
 }
 
 /**
@@ -50,7 +55,7 @@ export const obtenerSesion = cache(async (): Promise<Sesion | null> => {
   } = await db.auth.getUser();
   if (!user) return null;
 
-  const [vinculo, admin, bolsa, observatorio, rol] = await Promise.all([
+  const [vinculo, admin, bolsa, observatorio, rol, colaborador] = await Promise.all([
     db
       .from("usuarios_empresa")
       .select("empresas ( id, nombre, slug )")
@@ -63,6 +68,8 @@ export const obtenerSesion = cache(async (): Promise<Sesion | null> => {
     db.rpc("en_observatorio"),
     // Rol del Consejo (supabase/migrations/20261218000000_cobranza.sql).
     db.rpc("mi_rol_consejo"),
+    // Colaborador de una empresa (supabase/migrations/20261219000000_colaboradores.sql).
+    db.rpc("soy_colaborador"),
   ]);
 
   const esAdmin = admin.data === true;
@@ -102,6 +109,7 @@ export const obtenerSesion = cache(async (): Promise<Sesion | null> => {
     comoAdmin,
     rolConsejo,
     esTesoreria: esAdmin || rolConsejo === "tesoreria",
+    esColaborador: colaborador.data === true && !comoAdmin,
   };
 });
 
@@ -116,6 +124,13 @@ export async function requerirSesion(): Promise<Sesion> {
 export async function requerirTesoreria(): Promise<Sesion> {
   const sesion = await requerirSesion();
   if (!sesion.esTesoreria) redirect("/panel");
+  return sesion;
+}
+
+/** Titular de la empresa (no colaborador): al colaborador lo manda al inicio del panel. */
+export async function requerirTitular(): Promise<Sesion> {
+  const sesion = await requerirSesion();
+  if (sesion.esColaborador) redirect("/panel");
   return sesion;
 }
 

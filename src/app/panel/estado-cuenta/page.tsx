@@ -1,8 +1,9 @@
 import { cargarEstadoCuenta, hoyEnTijuana, VistaEstadoCuenta } from "@/modulos/cobranza";
-import { EncabezadoSeccion, requerirSesion } from "@/modulos/panel";
+import { EncabezadoSeccion, requerirTitular } from "@/modulos/panel";
 
 export default async function EstadoCuentaPage() {
-  const sesion = await requerirSesion();
+  // Los colaboradores no ven la cobranza (la base tampoco se la muestra).
+  const sesion = await requerirTitular();
   const datos = sesion.empresa ? await cargarEstadoCuenta(sesion.empresa.id) : null;
 
   return (

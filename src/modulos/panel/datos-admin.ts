@@ -13,9 +13,11 @@ export interface EmpresaAdmin {
   activo: boolean;
   orden: number;
   actualizado_en: string;
-  /** Correo con el que entra al panel (null si no tiene). */
+  /** Correo titular con el que entra al panel (null si no tiene). */
   acceso: string | null;
   ultimoIngreso: string | null;
+  /** Hasta 3 correos extra: todo el panel menos la cobranza. */
+  colaboradores: { email: string; ultimoIngreso: string | null }[];
   productos: number;
 }
 
@@ -23,6 +25,7 @@ export interface AccesoAdmin {
   email: string;
   empresa_id: string | null;
   es_admin: boolean;
+  colaborador: boolean;
   ultimo_ingreso: string | null;
 }
 
@@ -59,12 +62,20 @@ export async function cargarEmpresasAdmin(): Promise<EmpresaAdmin[]> {
 
   const cuenta = new Map<string, number>();
   for (const p of productos.data ?? []) cuenta.set(p.empresa_id, (cuenta.get(p.empresa_id) ?? 0) + 1);
-  const accesoDe = new Map(accesos.filter((a) => a.empresa_id).map((a) => [a.empresa_id!, a]));
+  const accesoDe = new Map(accesos.filter((a) => a.empresa_id && !a.colaborador).map((a) => [a.empresa_id!, a]));
+  const colaboradoresDe = new Map<string, EmpresaAdmin["colaboradores"]>();
+  for (const a of accesos) {
+    if (!a.empresa_id || !a.colaborador) continue;
+    const lista = colaboradoresDe.get(a.empresa_id) ?? [];
+    lista.push({ email: a.email, ultimoIngreso: a.ultimo_ingreso });
+    colaboradoresDe.set(a.empresa_id, lista);
+  }
 
   return (empresas.data ?? []).map((e) => ({
-    ...(e as Omit<EmpresaAdmin, "acceso" | "ultimoIngreso" | "productos">),
+    ...(e as Omit<EmpresaAdmin, "acceso" | "ultimoIngreso" | "colaboradores" | "productos">),
     acceso: accesoDe.get(e.id)?.email ?? null,
     ultimoIngreso: accesoDe.get(e.id)?.ultimo_ingreso ?? null,
+    colaboradores: colaboradoresDe.get(e.id) ?? [],
     productos: cuenta.get(e.id) ?? 0,
   }));
 }

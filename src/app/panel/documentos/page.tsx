@@ -13,7 +13,7 @@ export default async function DocumentosPage() {
         descripcion="Estatutos, Reglamento Interior y Código de Ética de la AATOPBC."
       />
       {sesion.empresa ? (
-        <ListaDocumentos documentos={documentos} puedeAceptar={!sesion.comoAdmin} />
+        <ListaDocumentos documentos={documentos} puedeAceptar={!sesion.comoAdmin && !sesion.esColaborador} />
       ) : (
         <p className="rounded-lg bg-amber-50 px-4 py-3 text-sm text-amber-900">
           Tu correo no está ligado a ninguna empresa.

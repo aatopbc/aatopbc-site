@@ -119,7 +119,8 @@ export default async function PanelPage() {
           <h2 className="text-base font-semibold text-foreground">¿Qué quieres actualizar?</h2>
           <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {[
-              ...socio,
+              // Los colaboradores no ven la cobranza: solo Documentos.
+              ...(sesion.esColaborador ? socio.filter((s) => s.href === "/panel/documentos") : socio),
               ...(sesion.enObservatorio ? [observatorio] : []),
               ...secciones,
               ...(sesion.enBolsa ? [bolsa] : []),

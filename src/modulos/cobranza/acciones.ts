@@ -19,10 +19,13 @@ export interface Resultado {
 const SIN_SESION: Resultado = { ok: false, mensaje: "Tu sesión terminó. Vuelve a entrar al panel." };
 const FALLO: Resultado = { ok: false, mensaje: "No se pudo guardar. Inténtalo de nuevo en un momento." };
 
-/** La empresa del correo (no la que un administrador está editando). */
+/**
+ * La empresa del correo titular: no la que un administrador está editando, ni
+ * la de un colaborador (la cobranza es solo del titular; la base también lo revisa).
+ */
 async function empresaPropia() {
   const sesion = await obtenerSesion();
-  return sesion?.empresa && !sesion.comoAdmin ? sesion.empresa : null;
+  return sesion?.empresa && !sesion.comoAdmin && !sesion.esColaborador ? sesion.empresa : null;
 }
 
 // ─── Comprobante de pago ────────────────────────────────────────────────────
@@ -74,7 +77,7 @@ export async function subirComprobante(_previo: Resultado | null, datos: FormDat
 export async function guardarDatosFiscales(_previo: Resultado | null, datos: FormData): Promise<Resultado> {
   const sesion = await obtenerSesion();
   // Aquí sí puede guardar un administrador que edita la empresa (la base lo permite a la tesorería).
-  const empresa = sesion?.empresa;
+  const empresa = sesion?.esColaborador ? null : sesion?.empresa;
   if (!empresa) return SIN_SESION;
 
   const revisado = esquemaFiscal.safeParse(Object.fromEntries(datos));
