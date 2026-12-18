@@ -4,17 +4,26 @@ import {
   Building2,
   ChevronRight,
   ExternalLink,
+  FileCheck,
   FileText,
   History,
   LogOut,
   MapPin,
   Package,
   Phone,
+  Receipt,
   ShieldCheck,
   Truck,
+  Wallet,
 } from "lucide-react";
 
 import { requerirSesion, salir } from "@/modulos/panel";
+
+const socio = [
+  { href: "/panel/estado-cuenta", icono: Wallet, titulo: "Estado de cuenta", texto: "Tus cuotas y pagos. Sube aquí tu comprobante." },
+  { href: "/panel/documentos", icono: FileCheck, titulo: "Documentos", texto: "Estatutos, Reglamento Interior y Código de Ética." },
+  { href: "/panel/datos-fiscales", icono: Receipt, titulo: "Datos fiscales", texto: "RFC, razón social y régimen para tus facturas." },
+];
 
 const secciones = [
   { href: "/panel/contacto", icono: Phone, titulo: "Contacto y logo", texto: "Teléfono, WhatsApp, redes, equipo y logo." },
@@ -101,6 +110,7 @@ export default async function PanelPage() {
           <h2 className="text-base font-semibold text-foreground">¿Qué quieres actualizar?</h2>
           <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {[
+              ...socio,
               ...(sesion.enObservatorio ? [observatorio] : []),
               ...secciones,
               ...(sesion.enBolsa ? [bolsa] : []),
