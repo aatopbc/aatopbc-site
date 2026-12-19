@@ -6,8 +6,8 @@ import { enviarReporte, type ReporteLocal } from "./cola";
 import { PRECISION_MAX_M } from "./datos";
 import type { EstadoUbicacion, Posicion } from "./ubicacion";
 
-/** Después de cada toque el botón descansa 10 s (evita reportes dobles). */
-const BLOQUEO_MS = 10_000;
+/** Después de cada toque el botón descansa 5 s (evita reportes dobles). */
+const BLOQUEO_MS = 5_000;
 /** Una posición más vieja que esto ya no es "aquí". */
 const POSICION_VIGENTE_MS = 30_000;
 
