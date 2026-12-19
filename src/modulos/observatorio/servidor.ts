@@ -19,6 +19,7 @@ import {
   mesTexto,
   mesValido,
   semanaACapturar,
+  semanaEnCurso,
   semanasRecientes,
   semanaTexto,
   semanaValida,
@@ -81,7 +82,10 @@ export interface DatosCaptura {
   hoy: string;
   tipos: TipoServicio[];
   semana: string;
-  semanas: { lunes: string; texto: string; capturada: boolean }[];
+  /** La semana elegida todavía no termina. */
+  enCurso: boolean;
+  /** Accesos rápidos: la semana en curso y las anteriores. */
+  semanas: { lunes: string; texto: string; capturada: boolean; enCurso: boolean }[];
   lineasSemana: LineaSemana[] | null;
   mes: string;
   meses: { mes: string; texto: string; cerrado: boolean }[];
@@ -141,10 +145,12 @@ export async function cargarCaptura(
     hoy,
     tipos: ordenarTipos((empresa.data as { tipos: string[] } | null)?.tipos),
     semana,
-    semanas: semanasRecientes(hoy, SEMANAS_VISIBLES).map((lunes) => ({
+    enCurso: semana === semanaEnCurso(hoy),
+    semanas: semanasRecientes(hoy, SEMANAS_VISIBLES + 1, true).map((lunes) => ({
       lunes,
       texto: semanaTexto(lunes),
       capturada: capturadas.has(lunes),
+      enCurso: lunes === semanaEnCurso(hoy),
     })),
     lineasSemana: lineasSemana.length ? lineasSemana : null,
     mes,

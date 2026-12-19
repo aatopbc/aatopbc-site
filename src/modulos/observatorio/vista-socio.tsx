@@ -126,15 +126,17 @@ export function VistaSocio({ datos, vista }: { datos: DatosCaptura; vista: Pesta
           <div>
             <h2 className="text-base font-semibold text-foreground">Semana del {semanaTexto(datos.semana)}</h2>
             <p className="mt-1 text-sm text-muted-foreground">
-              {datos.lineasSemana
-                ? "Ya la capturaste. Puedes corregirla."
-                : "Lunes a domingo. Cuenta cada servicio en la semana en que inició."}
+              {datos.enCurso
+                ? "Semana en curso: captura lo que llevas y complétala el lunes, cuando termine."
+                : datos.lineasSemana
+                  ? "Ya la capturaste. Puedes corregirla."
+                  : "Lunes a domingo. Cuenta cada servicio en la semana en que inició."}
             </p>
           </div>
           <div className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1">
             {datos.semanas.map((s) => (
               <Ficha key={s.lunes} href={enlace("semana", { semana: s.lunes })} activa={s.lunes === datos.semana} hecha={s.capturada}>
-                {s.texto}
+                {s.enCurso ? `${s.texto} · en curso` : s.texto}
               </Ficha>
             ))}
             {!semanaActual && (
