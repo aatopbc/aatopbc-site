@@ -10,6 +10,7 @@ import {
   mesTexto,
   mesValido,
   semanaACapturar,
+  semanaEnCurso,
   semanasRecientes,
   semanaTexto,
   semanaValida,
@@ -22,11 +23,14 @@ test("el lunes de cualquier día de la semana", () => {
   assert.equal(lunesDe("2027-01-01"), "2026-12-28"); // cruza el año
 });
 
-test("el lunes se captura la semana anterior; la semana en curso no", () => {
+test("el lunes se abre la semana anterior; la semana en curso también se captura, la futura no", () => {
   assert.equal(semanaACapturar("2026-12-14"), "2026-12-07");
   assert.equal(semanaACapturar("2026-12-13"), "2026-11-30");
+  assert.equal(semanaEnCurso("2026-12-18"), "2026-12-14");
   assert.equal(semanaValida("2026-12-07", "2026-12-14"), true);
-  assert.equal(semanaValida("2026-12-14", "2026-12-14"), false);
+  assert.equal(semanaValida("2026-12-14", "2026-12-14"), true); // en curso
+  assert.equal(semanaValida("2026-12-14", "2026-12-20"), true); // en curso, domingo
+  assert.equal(semanaValida("2026-12-21", "2026-12-20"), false); // futura
   assert.equal(semanaValida("2026-12-08", "2026-12-20"), false); // no es lunes
   assert.equal(semanaValida("2025-12-22", "2026-12-20"), false); // antes del Observatorio
 });
@@ -34,6 +38,7 @@ test("el lunes se captura la semana anterior; la semana en curso no", () => {
 test("semanas recientes y su texto", () => {
   assert.deepEqual(semanasRecientes("2026-12-09", 3), ["2026-11-30", "2026-11-23", "2026-11-16"]);
   assert.deepEqual(semanasRecientes("2026-01-06", 5), ["2025-12-29"]);
+  assert.deepEqual(semanasRecientes("2026-12-18", 3, true), ["2026-12-14", "2026-12-07", "2026-11-30"]);
   assert.equal(semanaTexto("2026-12-07"), "7 al 13 dic");
   assert.equal(semanaTexto("2026-12-28"), "28 dic al 3 ene");
 });

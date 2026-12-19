@@ -34,14 +34,21 @@ export const esLunes = (f: string) => /^\d{4}-\d{2}-\d{2}$/.test(f) && aFecha(f)
 /** La semana que se captura hoy: la anterior a la actual. */
 export const semanaACapturar = (hoy: string) => sumarDias(lunesDe(hoy), -7);
 
-/** Semana ya terminada y dentro del Observatorio. */
-export const semanaValida = (lunes: string, hoy: string) =>
-  esLunes(lunes) && lunes >= PRIMERA_SEMANA && lunes <= semanaACapturar(hoy);
+/** La semana en curso (todavía no termina). */
+export const semanaEnCurso = (hoy: string) => lunesDe(hoy);
 
-/** Las últimas n semanas terminadas, de la más reciente a la más antigua. */
-export function semanasRecientes(hoy: string, n: number): string[] {
+/** Semana dentro del Observatorio, terminada o en curso (nunca futura). */
+export const semanaValida = (lunes: string, hoy: string) =>
+  esLunes(lunes) && lunes >= PRIMERA_SEMANA && lunes <= semanaEnCurso(hoy);
+
+/**
+ * Las últimas n semanas, de la más reciente a la más antigua. Con `enCurso`
+ * la primera es la semana actual; si no, solo semanas terminadas.
+ */
+export function semanasRecientes(hoy: string, n: number, enCurso = false): string[] {
   const lista: string[] = [];
-  for (let s = semanaACapturar(hoy); lista.length < n && s >= PRIMERA_SEMANA; s = sumarDias(s, -7)) lista.push(s);
+  const primera = enCurso ? semanaEnCurso(hoy) : semanaACapturar(hoy);
+  for (let s = primera; lista.length < n && s >= PRIMERA_SEMANA; s = sumarDias(s, -7)) lista.push(s);
   return lista;
 }
 

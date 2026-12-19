@@ -116,13 +116,15 @@ test("volver a guardar la semana reemplaza lo anterior", async () => {
   await db.close();
 });
 
-test("no se captura la semana en curso, una fecha que no es lunes ni un tipo no marcado", async () => {
+test("se captura la semana en curso; no una futura, una fecha que no es lunes ni un tipo no marcado", async () => {
   const { db, uidA, idA } = await conPiloto();
   const actual = await lunesHace(db, 0);
+  const siguiente = await lunesHace(db, -1);
   const anterior = await lunesHace(db);
   const martes = (await db.query<{ f: string }>("select ($1::date + 1)::text as f", [anterior])).rows[0].f;
   const linea = [{ tipo: "tours", servicios: 1, personas: 12 }];
-  await assert.rejects(guardarSemana(db, uidA, idA, actual, linea), /Semana no válida/);
+  await guardarSemana(db, uidA, idA, actual, linea);
+  await assert.rejects(guardarSemana(db, uidA, idA, siguiente, linea), /Semana no válida/);
   await assert.rejects(guardarSemana(db, uidA, idA, martes, linea), /Semana no válida/);
   await assert.rejects(
     guardarSemana(db, uidA, idA, anterior, [{ tipo: "agencia", servicios: 1, personas: 4 }]),
@@ -265,6 +267,8 @@ test("la migración se puede correr dos veces sin perder datos", async () => {
   const semana = await lunesHace(db);
   await guardarSemana(db, uidA, idA, semana, [{ tipo: "tours", servicios: 1, personas: 12 }]);
   await db.exec(leerMigracion("20261213000000_observatorio.sql"));
+  await db.exec(leerMigracion("20261220000000_observatorio_semana_en_curso.sql"));
   assert.equal((await comoUsuario(db, uidA, "select * from public.obs_semanas")).length, 1);
+  await guardarSemana(db, uidA, idA, await lunesHace(db, 0), [{ tipo: "tours", servicios: 1, personas: 12 }]);
   await db.close();
 });
