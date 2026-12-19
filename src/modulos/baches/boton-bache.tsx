@@ -27,6 +27,7 @@ export function BotonBache({
   alAviso,
   alRegistrar,
   alPerderSesion,
+  pantalla = false,
 }: {
   posicion: Posicion | null;
   estadoUbicacion: EstadoUbicacion;
@@ -36,6 +37,8 @@ export function BotonBache({
   /** Llegó al servidor: recargar los baches del mapa. */
   alRegistrar: () => void;
   alPerderSesion: (mensaje: string) => void;
+  /** Modo botón: el botón llena todo el espacio (ventana flotante o pantalla dividida). */
+  pantalla?: boolean;
 }) {
   const [bloqueadoHasta, setBloqueadoHasta] = useState(0);
   const [ahora, setAhora] = useState(0);
@@ -118,12 +121,22 @@ export function BotonBache({
     posicion && posicion.precision <= PRECISION_MAX_M && estadoUbicacion === "lista";
 
   return (
-    <div className="pointer-events-auto flex flex-col items-center gap-1.5">
+    <div
+      className={
+        pantalla
+          ? "flex min-h-0 w-full flex-1 flex-col items-center gap-1.5"
+          : "pointer-events-auto flex flex-col items-center gap-1.5"
+      }
+    >
       <button
         type="button"
         onClick={tocar}
         disabled={ocupado}
-        className="flex min-h-20 min-w-64 cursor-pointer items-center justify-center gap-2 rounded-full border-4 border-white bg-[#DC2626] px-8 text-2xl font-extrabold text-white shadow-2xl transition-transform active:scale-95 disabled:cursor-default disabled:bg-[#7f1d1d]"
+        className={`flex cursor-pointer items-center justify-center gap-2 bg-[#DC2626] font-extrabold text-white transition-transform active:scale-95 disabled:cursor-default disabled:bg-[#7f1d1d] ${
+          pantalla
+            ? "min-h-0 w-full flex-1 rounded-3xl px-2 text-center text-[clamp(1.25rem,12vmin,4.5rem)] leading-tight"
+            : "min-h-20 min-w-64 rounded-full border-4 border-white px-8 text-2xl shadow-2xl"
+        }`}
       >
         {enviando ? "Enviando…" : restantes ? `Listo · ${restantes}` : "📍 Bache aquí"}
       </button>
