@@ -239,6 +239,15 @@ export function PantallaBaches({ empresas, contacto }: { empresas: string[]; con
                   <BotonMenu onClick={() => abrir("registro")}>Quiero reportar baches</BotonMenu>
                 </>
               )}
+              {operador && (
+                <Link
+                  href="/baches/boton"
+                  className="block border-t border-[#ddd] px-4 py-3.5 text-base hover:bg-[#f2f2f2]"
+                >
+                  <span className="block">Modo botón</span>
+                  <span className="text-sm text-[#555]">Solo el botón, para usar junto a Google Maps</span>
+                </Link>
+              )}
               <Link href="/" className="block border-t border-[#ddd] px-4 py-3.5 text-base hover:bg-[#f2f2f2]">
                 Ir a aatopbc.com
               </Link>
