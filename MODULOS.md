@@ -17,6 +17,7 @@ src/
       destinos/[slug]/        → /destinos/tijuana, …
       socios/[slug]/          → /socios/tebsa-transportes, …
     baches/                   → /baches: Mapa de Baches a pantalla completa (sin navbar ni pie); /baches/boton: solo el botón, para junto a Google Maps
+    api/cron/diario/          → trabajo diario de la cobranza (cuotas, recordatorios, mora); lo llama netlify/functions/cobranza-diario.mjs
     api/baches/               → API del mapa: baches, registro, login, logout, me, reportes, reparado
     panel/baches/             → /panel/baches: administración del mapa (también /baches/admin)
   compartido/                 ← piezas que usan todas las páginas
@@ -72,6 +73,8 @@ public/
 | Ícono y manifest del mapa instalable | `src/modulos/baches/icono.tsx` y `public/baches/manifest.webmanifest` |
 | Cuota mensual, inscripción, día de vencimiento, días para mora y fecha de inicio de la cobranza | Supabase → Table Editor → `cobranza_ajustes` |
 | Quién es tesorería, presidencia o secretaría | Supabase → Table Editor → `accesos`, columna `rol_consejo` |
+| Qué correos manda la cobranza y qué día (recordatorios, adeudo, mora) | `src/modulos/cobranza/reglas-cron.ts`; envío en `cron.ts` y `correo.ts`; se programa en `netlify/functions/cobranza-diario.mjs` |
+| A quién le llega la alerta de mora (Art. 20) | Supabase → `cobranza_ajustes`, columna `avisos_mora` |
 | Validar comprobantes, registrar pagos o agregar adeudos anteriores | `/panel/tesoreria` (tesorería o admin) |
 | A qué empresas se les genera cuota mensual | Supabase → `empresas`, columna `cobranza_activa` |
 | Reglas de cobranza (aplicación de pagos, estatus, permisos) | `supabase/migrations/20261218000000_cobranza.sql` |

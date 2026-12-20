@@ -18,3 +18,5 @@ export { TableroTesoreria } from "./tablero-tesoreria";
 export { ListaComprobantes } from "./lista-comprobantes";
 export { VistaTesoreriaEmpresa } from "./vista-tesoreria-empresa";
 export { FormularioPagoManual } from "./formularios-tesoreria";
+// Cron diario (/api/cron/diario)
+export { correrCronCobranza } from "./cron";
