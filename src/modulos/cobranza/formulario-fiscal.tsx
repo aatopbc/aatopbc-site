@@ -11,6 +11,8 @@ import { REGIMENES, USOS_CFDI, type DatosFiscales } from "./datos";
 export function FormularioFiscal({ inicial, correoSugerido }: { inicial: DatosFiscales | null; correoSugerido: string }) {
   const [estado, enviar, enviando] = useActionState<Resultado | null, FormData>(guardarDatosFiscales, null);
   const error = (campo: string) => estado?.errores?.[campo];
+  // React limpia el formulario tras cada envío: se rellena con lo enviado o lo guardado.
+  const valor = (campo: keyof DatosFiscales) => estado?.valores?.[campo] ?? inicial?.[campo];
 
   return (
     <form action={enviar} className="space-y-4 rounded-xl border border-border bg-background p-5 sm:p-6">
@@ -21,7 +23,7 @@ export function FormularioFiscal({ inicial, correoSugerido }: { inicial: DatosFi
             required
             maxLength={13}
             autoCapitalize="characters"
-            defaultValue={inicial?.rfc}
+            defaultValue={valor("rfc")}
             aria-invalid={!!error("rfc")}
             className={`${claseEntrada} uppercase`}
           />
@@ -32,7 +34,7 @@ export function FormularioFiscal({ inicial, correoSugerido }: { inicial: DatosFi
             required
             inputMode="numeric"
             maxLength={5}
-            defaultValue={inicial?.cp}
+            defaultValue={valor("cp")}
             aria-invalid={!!error("cp")}
             className={claseEntrada}
           />
@@ -47,7 +49,7 @@ export function FormularioFiscal({ inicial, correoSugerido }: { inicial: DatosFi
           name="razon_social"
           required
           maxLength={250}
-          defaultValue={inicial?.razon_social}
+          defaultValue={valor("razon_social")}
           aria-invalid={!!error("razon_social")}
           className={`${claseEntrada} uppercase`}
         />
@@ -57,7 +59,7 @@ export function FormularioFiscal({ inicial, correoSugerido }: { inicial: DatosFi
           <select
             name="regimen"
             required
-            defaultValue={inicial?.regimen ?? ""}
+            defaultValue={valor("regimen") ?? ""}
             aria-invalid={!!error("regimen")}
             className={claseEntrada}
           >
@@ -75,7 +77,7 @@ export function FormularioFiscal({ inicial, correoSugerido }: { inicial: DatosFi
           <select
             name="uso_cfdi"
             required
-            defaultValue={inicial?.uso_cfdi ?? "G03"}
+            defaultValue={valor("uso_cfdi") ?? "G03"}
             aria-invalid={!!error("uso_cfdi")}
             className={claseEntrada}
           >
@@ -93,7 +95,7 @@ export function FormularioFiscal({ inicial, correoSugerido }: { inicial: DatosFi
           type="email"
           required
           maxLength={254}
-          defaultValue={inicial?.email_facturas ?? correoSugerido}
+          defaultValue={valor("email_facturas") ?? correoSugerido}
           aria-invalid={!!error("email_facturas")}
           className={claseEntrada}
         />
