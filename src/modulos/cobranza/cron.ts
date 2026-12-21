@@ -107,7 +107,7 @@ export async function correrCronCobranza({ hoy = hoyEnTijuana(), simular = false
   // cron corre dos veces) y, si el correo falla, se libera para mañana.
   for (const v of plan.envios) {
     if (!resumen.correoConfigurado) {
-      resumen.sinEnviar.push({ empresa: v.empresa, tipo: v.tipo, motivo: "Faltan TESORERIA_SMTP_USUARIO y TESORERIA_SMTP_CONTRASENA" });
+      resumen.sinEnviar.push({ empresa: v.empresa, tipo: v.tipo, motivo: "Faltan SMTP_USUARIO y SMTP_CONTRASENA" });
       continue;
     }
     const apartado = await db

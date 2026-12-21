@@ -5,13 +5,19 @@ import nodemailer from "nodemailer";
 import { escapar } from "@/modulos/panel/aviso";
 
 /**
- * Correos de la Tesorería. Salen de la cuenta de Google de tesoreria@aatopbc.com
- * con una contraseña de aplicación (TESORERIA_SMTP_USUARIO + TESORERIA_SMTP_CONTRASENA).
- * Sin esas variables no se envía nada y el cron lo reporta.
+ * Correos de la Tesorería. Usan la misma cuenta de Google que el resto del
+ * panel (SMTP_USUARIO + SMTP_CONTRASENA) y salen a nombre del alias
+ * tesoreria@aatopbc.com (TESORERIA_REMITENTE para cambiarlo). Las respuestas
+ * llegan a ese alias. Sin las variables SMTP no se envía nada y el cron lo reporta.
+ *
+ * Para que Gmail respete el alias como remitente, debe estar en Gmail →
+ * Configuración → Cuentas → «Enviar correo como».
  */
 
+const REMITENTE = process.env.TESORERIA_REMITENTE ?? "tesoreria@aatopbc.com";
+
 export function correoListo(): boolean {
-  return !!process.env.TESORERIA_SMTP_USUARIO && !!process.env.TESORERIA_SMTP_CONTRASENA;
+  return !!process.env.SMTP_USUARIO && !!process.env.SMTP_CONTRASENA;
 }
 
 let transporte: ReturnType<typeof nodemailer.createTransport> | null = null;
@@ -21,7 +27,7 @@ function obtenerTransporte() {
     host: process.env.SMTP_SERVIDOR ?? "smtp.gmail.com",
     port: 465,
     secure: true,
-    auth: { user: process.env.TESORERIA_SMTP_USUARIO, pass: process.env.TESORERIA_SMTP_CONTRASENA },
+    auth: { user: process.env.SMTP_USUARIO, pass: process.env.SMTP_CONTRASENA },
   });
   return transporte;
 }
@@ -69,7 +75,8 @@ ${
 
   try {
     await t.sendMail({
-      from: `"Tesorería AATOPBC" <${process.env.TESORERIA_SMTP_USUARIO}>`,
+      from: `"Tesorería AATOPBC" <${REMITENTE}>`,
+      replyTo: REMITENTE,
       to: correo.para.join(", "),
       subject: correo.asunto,
       text: texto,
