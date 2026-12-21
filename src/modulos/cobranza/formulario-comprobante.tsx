@@ -12,6 +12,8 @@ export function FormularioComprobante({ hoy, montoSugerido }: { hoy: string; mon
   const [estado, enviar, enviando] = useActionState<Resultado | null, FormData>(subirComprobante, null);
   const formulario = useRef<HTMLFormElement>(null);
   const error = (campo: string) => estado?.errores?.[campo];
+  // React limpia el formulario tras cada envío: si hubo error, se rellena con lo enviado.
+  const previo = (campo: string) => (estado && !estado.ok ? estado.valores?.[campo] : undefined);
 
   // Al guardar, el formulario queda limpio para otro comprobante.
   useEffect(() => {
@@ -29,7 +31,7 @@ export function FormularioComprobante({ hoy, montoSugerido }: { hoy: string; mon
             min="0.01"
             step="0.01"
             required
-            defaultValue={montoSugerido > 0 ? montoSugerido.toFixed(2) : undefined}
+            defaultValue={previo("monto") ?? (montoSugerido > 0 ? montoSugerido.toFixed(2) : undefined)}
             aria-invalid={!!error("monto")}
             className={claseEntrada}
           />
@@ -40,13 +42,13 @@ export function FormularioComprobante({ hoy, montoSugerido }: { hoy: string; mon
             type="date"
             required
             max={hoy}
-            defaultValue={hoy}
+            defaultValue={previo("fecha_pago") ?? hoy}
             aria-invalid={!!error("fecha_pago")}
             className={claseEntrada}
           />
         </Campo>
         <Campo etiqueta="Cómo pagaste" error={error("metodo")}>
-          <select name="metodo" required defaultValue="transferencia" aria-invalid={!!error("metodo")} className={claseEntrada}>
+          <select name="metodo" required defaultValue={previo("metodo") ?? "transferencia"} aria-invalid={!!error("metodo")} className={claseEntrada}>
             {Object.entries(METODOS).map(([valor, titulo]) => (
               <option key={valor} value={valor}>
                 {titulo}
@@ -55,7 +57,7 @@ export function FormularioComprobante({ hoy, montoSugerido }: { hoy: string; mon
           </select>
         </Campo>
         <Campo etiqueta="Referencia o folio (opcional)" error={error("referencia")}>
-          <input name="referencia" maxLength={80} aria-invalid={!!error("referencia")} className={claseEntrada} />
+          <input name="referencia" maxLength={80} defaultValue={previo("referencia")} aria-invalid={!!error("referencia")} className={claseEntrada} />
         </Campo>
       </div>
       <Campo etiqueta="Comprobante" ayuda="PDF o foto (JPG, PNG o WebP), hasta 4 MB." error={error("comprobante")}>
