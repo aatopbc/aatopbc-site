@@ -13,6 +13,7 @@ import {
   Package,
   Phone,
   Receipt,
+  ScrollText,
   ShieldCheck,
   Truck,
   Wallet,
@@ -51,6 +52,13 @@ const tesoreria = {
   icono: Landmark,
   titulo: "Tesorería",
   texto: "Estado de cuenta de cada socio, comprobantes por revisar, pagos y cargos.",
+};
+
+const reportes = {
+  href: "/panel/tesoreria/reportes",
+  icono: ScrollText,
+  titulo: "Reportes de Tesorería",
+  texto: "Lista de voto, informe para la asamblea y pagos para el contador.",
 };
 
 const administracion = [
@@ -94,7 +102,7 @@ export default async function PanelPage() {
     <div>
       <p className="text-sm text-muted-foreground">Entraste como {sesion.email}</p>
       <h1 className="mt-1 font-heading text-fluid-2xl text-foreground">
-        {sesion.empresa?.nombre ?? (sesion.esAdmin ? "Administración AATOPBC" : sesion.esTesoreria ? "Tesorería AATOPBC" : "AATOPBC")}
+        {sesion.empresa?.nombre ?? (sesion.esAdmin ? "Administración AATOPBC" : sesion.esTesoreria ? "Tesorería AATOPBC" : sesion.esConsejo ? "Consejo AATOPBC" : "AATOPBC")}
       </h1>
 
       <div className="mt-4 flex flex-wrap gap-3">
@@ -153,9 +161,9 @@ export default async function PanelPage() {
         </section>
       ) : (
         <>
-          {sesion.esAdmin || sesion.esTesoreria ? (
+          {sesion.esAdmin || sesion.esConsejo ? (
             <ul className="mt-8 space-y-3">
-              {(sesion.esAdmin ? administracion : [tesoreria]).map(({ href, icono: Icono, titulo, texto }) => (
+              {(sesion.esAdmin ? administracion : sesion.esTesoreria ? [tesoreria] : [reportes]).map(({ href, icono: Icono, titulo, texto }) => (
                 <li key={href}>
                   <Link
                     href={href}

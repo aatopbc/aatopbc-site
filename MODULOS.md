@@ -76,6 +76,9 @@ public/
 | Qué correos manda la cobranza y qué día (recordatorios, adeudo, mora) | `src/modulos/cobranza/reglas-cron.ts`; envío en `cron.ts` y `correo.ts`; se programa en `netlify/functions/cobranza-diario.mjs` |
 | A quién le llega la alerta de mora (Art. 20) | Supabase → `cobranza_ajustes`, columna `avisos_mora` |
 | Validar comprobantes, registrar pagos o agregar adeudos anteriores | `/panel/tesoreria` (tesorería o admin) |
+| Procedimiento de mora (Art. 20): informar, notificar, fecha límite y baja | `/panel/tesoreria/mora`; plazos en Supabase → `cobranza_ajustes` (`plazo_notificar`, `plazo_liquidar`); reglas en `supabase/migrations/20261222000000_cobranza_mora.sql` |
+| Texto del oficio de notificación de adeudo | `src/modulos/cobranza/vista-oficio-mora.tsx` |
+| Reportes (contador, asamblea, lista de voto) | `/panel/tesoreria/reportes` (Consejo o admin); consultas en `src/modulos/cobranza/servidor-reportes.ts` |
 | A qué empresas se les genera cuota mensual | Supabase → `empresas`, columna `cobranza_activa` |
 | Reglas de cobranza (aplicación de pagos, estatus, permisos) | `supabase/migrations/20261218000000_cobranza.sql` |
 | Los PDF de Estatutos, Reglamento y Código de Ética | Supabase → Storage → `documentos` (nombres en la tabla `documentos`) |

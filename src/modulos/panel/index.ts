@@ -1,6 +1,6 @@
 // Módulo Panel: acceso de las empresas socias para editar su información.
 // sesion.ts y datos-panel.ts solo se usan desde el servidor (páginas de src/app/panel).
-export { obtenerSesion, requerirAdmin, requerirSesion, requerirTesoreria, requerirTitular, type Sesion } from "./sesion";
+export { obtenerSesion, requerirAdmin, requerirConsejo, requerirSesion, requerirTesoreria, requerirTitular, type Sesion } from "./sesion";
 export { cargarEmpresaEditable } from "./datos-panel";
 export { confirmarEntrada, salir } from "./acciones";
 export { CATEGORIAS, CIUDADES, ICONOS } from "./validacion";

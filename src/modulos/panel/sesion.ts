@@ -37,6 +37,8 @@ export interface Sesion {
   rolConsejo: "tesoreria" | "presidencia" | "secretaria" | null;
   /** Lleva la cobranza: tesorería o administrador. */
   esTesoreria: boolean;
+  /** Cualquier rol del Consejo o administrador: consulta reportes y lista de voto. */
+  esConsejo: boolean;
   /**
    * Entra como colaborador de su empresa: todo el panel menos la cobranza
    * (estado de cuenta, datos fiscales y aceptar documentos).
@@ -109,6 +111,7 @@ export const obtenerSesion = cache(async (): Promise<Sesion | null> => {
     comoAdmin,
     rolConsejo,
     esTesoreria: esAdmin || rolConsejo === "tesoreria",
+    esConsejo: esAdmin || rolConsejo !== null,
     esColaborador: colaborador.data === true && !comoAdmin,
   };
 });
@@ -124,6 +127,13 @@ export async function requerirSesion(): Promise<Sesion> {
 export async function requerirTesoreria(): Promise<Sesion> {
   const sesion = await requerirSesion();
   if (!sesion.esTesoreria) redirect("/panel");
+  return sesion;
+}
+
+/** Consejo (tesorería, presidencia, secretaría) o administradores. */
+export async function requerirConsejo(): Promise<Sesion> {
+  const sesion = await requerirSesion();
+  if (!sesion.esConsejo) redirect("/panel");
   return sesion;
 }
 
