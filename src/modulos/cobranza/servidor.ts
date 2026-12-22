@@ -2,7 +2,7 @@ import "server-only";
 
 import { clienteConSesion } from "@/compartido/supabase/servidor";
 
-import type { Ajustes, Cargo, DatosFiscales, Documento, EstadoCuenta, Pago } from "./datos";
+import type { Ajustes, Cargo, CuentaBancaria, DatosFiscales, Documento, EstadoCuenta, Pago } from "./datos";
 
 const num = (v: unknown) => Number(v ?? 0);
 
@@ -11,12 +11,14 @@ export interface DatosEstadoCuenta {
   estado: EstadoCuenta | null;
   cargos: Cargo[];
   pagos: Pago[];
+  /** null si aún no se captura en Supabase. */
+  cuenta: CuentaBancaria | null;
 }
 
 /** Estado de cuenta de una empresa. La base solo devuelve lo que la sesión puede ver. */
 export async function cargarEstadoCuenta(empresaId: string): Promise<DatosEstadoCuenta> {
   const db = await clienteConSesion();
-  const [ajustes, estado, cargos, pagos] = await Promise.all([
+  const [ajustes, estado, cargos, pagos, cuenta] = await Promise.all([
     db.from("cobranza_ajustes").select("cuota_mensual, inscripcion, dia_vencimiento, dias_mora, inicio").maybeSingle(),
     db.from("v_estado_cuenta").select("*").eq("empresa_id", empresaId).maybeSingle(),
     db
@@ -31,8 +33,9 @@ export async function cargarEstadoCuenta(empresaId: string): Promise<DatosEstado
       .order("fecha_pago", { ascending: false })
       .order("creado_en", { ascending: false })
       .limit(100),
+    db.from("cobranza_cuenta").select("banco, titular, cuenta, clabe, rfc").maybeSingle(),
   ]);
-  for (const r of [ajustes, estado, cargos, pagos]) if (r.error) console.error("[cobranza] estado de cuenta:", r.error);
+  for (const r of [ajustes, estado, cargos, pagos, cuenta]) if (r.error) console.error("[cobranza] estado de cuenta:", r.error);
 
   const e = estado.data;
   return {
@@ -59,6 +62,7 @@ export async function cargarEstadoCuenta(empresaId: string): Promise<DatosEstado
       pendiente: num(c.pendiente),
     })),
     pagos: await conEnlaces((pagos.data ?? []).map((p) => ({ ...(p as Pago), monto: num(p.monto) }))),
+    cuenta: (cuenta.data as CuentaBancaria | null) ?? null,
   };
 }
 

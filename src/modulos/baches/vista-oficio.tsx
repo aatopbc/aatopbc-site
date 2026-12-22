@@ -136,7 +136,7 @@ export function VistaOficio({
           <img src="/images/logo-aatopbc.png" alt="AATOPBC" className="h-12 w-36 shrink-0 object-contain" />
           <div className="min-w-0">
             <p className="text-[15px] font-bold leading-snug text-[#1e3a5f]">
-              Asociación de Anfitriones y Tour Operadores de Baja California, A.C.
+              Asociación de Touroperadores y Anfitriones de Baja California, A.C.
             </p>
             <p className="text-xs text-[#555]">info@aatopbc.com · +52 686 231 9623 · aatopbc.com</p>
           </div>
@@ -207,7 +207,7 @@ export function VistaOficio({
           <div className="mt-16 w-72 border-t border-[#111] pt-2">
             <p className="font-bold">{firmante.nombre}</p>
             <p>{firmante.cargo}</p>
-            <p>Asociación de Anfitriones y Tour Operadores de Baja California, A.C.</p>
+            <p>Asociación de Touroperadores y Anfitriones de Baja California, A.C.</p>
           </div>
         </footer>
       </article>

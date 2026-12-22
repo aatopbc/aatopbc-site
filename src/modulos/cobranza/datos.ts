@@ -104,6 +104,15 @@ export const TIPOS_COMPROBANTE: Record<string, string> = {
   "image/webp": "webp",
 };
 
+/** Cuenta de la asociación donde pagan los socios (tabla cobranza_cuenta). */
+export interface CuentaBancaria {
+  banco: string;
+  titular: string;
+  cuenta: string | null;
+  clabe: string;
+  rfc: string | null;
+}
+
 export interface Ajustes {
   cuota_mensual: number;
   inscripcion: number;

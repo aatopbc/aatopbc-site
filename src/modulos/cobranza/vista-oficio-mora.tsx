@@ -45,7 +45,7 @@ export function VistaOficioMora({
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/images/logo-aatopbc.png" alt="AATOPBC" className="h-14 w-auto" />
           <p className="text-right text-xs">
-            Asociación de Anfitriones y Tour Operadores
+            Asociación de Touroperadores y Anfitriones
             <br />
             de Baja California, A.C.
           </p>
