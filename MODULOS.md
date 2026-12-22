@@ -79,6 +79,7 @@ public/
 | Procedimiento de mora (Art. 20): informar, notificar, fecha límite y baja | `/panel/tesoreria/mora`; plazos en Supabase → `cobranza_ajustes` (`plazo_notificar`, `plazo_liquidar`); reglas en `supabase/migrations/20261222000000_cobranza_mora.sql` |
 | Texto del oficio de notificación de adeudo | `src/modulos/cobranza/vista-oficio-mora.tsx` |
 | Reportes (contador, asamblea, lista de voto) | `/panel/tesoreria/reportes` (Consejo o admin); consultas en `src/modulos/cobranza/servidor-reportes.ts` |
+| Cuenta bancaria que ven los socios para pagar | Supabase → Table Editor → `cobranza_cuenta` (no ponerla en el código: el repositorio es público) |
 | A qué empresas se les genera cuota mensual | Supabase → `empresas`, columna `cobranza_activa` |
 | Reglas de cobranza (aplicación de pagos, estatus, permisos) | `supabase/migrations/20261218000000_cobranza.sql` |
 | Los PDF de Estatutos, Reglamento y Código de Ética | Supabase → Storage → `documentos` (nombres en la tabla `documentos`) |

@@ -1,5 +1,6 @@
 import { CalendarClock, ExternalLink, Hourglass } from "lucide-react";
 
+import { DatosBancarios } from "./datos-bancarios";
 import { ESTATUS, ESTATUS_PAGO, METODOS } from "./datos";
 import { concepto, diasEntre, dinero, fecha, fechaCorta } from "./formato";
 import { FormularioComprobante } from "./formulario-comprobante";
@@ -17,7 +18,7 @@ export function VistaEstadoCuenta({
   /** false cuando un administrador mira la cuenta de una empresa. */
   puedeSubir: boolean;
 }) {
-  const { ajustes, estado, cargos, pagos } = datos;
+  const { ajustes, estado, cargos, pagos, cuenta } = datos;
   const info = ESTATUS[estado?.estatus ?? "al_corriente"];
   const enRevision = pagos.filter((p) => p.estatus === "en_revision");
   const rechazados = pagos.filter((p) => p.estatus === "rechazado").slice(0, 3);
@@ -90,6 +91,16 @@ export function VistaEstadoCuenta({
               </li>
             ))}
           </ul>
+        </section>
+      )}
+
+      {cuenta && (
+        <section className={tarjeta}>
+          <h2 className="text-base font-semibold text-foreground">Dónde pagar</h2>
+          <p className="mt-1 mb-4 text-sm text-muted-foreground">
+            Transfiere o deposita a esta cuenta y escribe el nombre de tu empresa en el concepto.
+          </p>
+          <DatosBancarios cuenta={cuenta} />
         </section>
       )}
 
