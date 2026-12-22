@@ -5,7 +5,7 @@ import { ArrowLeft } from "lucide-react";
 export const metadata: Metadata = {
   title: "Aviso de Privacidad — AATOPBC",
   description:
-    "Aviso de privacidad de la Asociación de Anfitriones y Tour Operadores de Baja California, A.C.",
+    "Aviso de privacidad de la Asociación de Touroperadores y Anfitriones de Baja California, A.C.",
 };
 
 const CORREO = "info@aatopbc.com";
@@ -58,7 +58,7 @@ export default function AvisoDePrivacidadPage() {
 
           <p className="mt-8 text-fluid-base leading-relaxed text-muted-foreground">
             <strong className="text-foreground">
-              Asociación de Anfitriones y Tour Operadores de Baja California,
+              Asociación de Touroperadores y Anfitriones de Baja California,
               A.C.
             </strong>{" "}
             (en adelante &ldquo;AATOPBC&rdquo;), con presencia en Baja
