@@ -302,6 +302,33 @@ hora de Tijuana, lo firma el Presidente de la mesa directiva
 (`src/modulos/mesa-directiva/datos.ts`) y se guarda como PDF desde el
 navegador. La lógica del corte está en `src/modulos/baches/oficio.ts`.
 
+## Censo de flotilla
+
+Cada empresa da de alta sus unidades: tipo, capacidad (pasajeros, sin contar
+al chofer), qué placas tiene (americanas, estatales, federales) y si cruza a
+Estados Unidos. Una fila por unidad en la tabla `flotilla`.
+
+- No se guarda el número de placa, solo su tipo.
+- Cada empresa (titular y colaboradores) ve y edita solo las suyas; la AATOPBC
+  ve y edita todas. En el sitio público solo pueden salir los totales de todas
+  las empresas juntas, nunca la flotilla de una empresa.
+- `/panel/flotilla` como administrador muestra el censo completo (por tipo, placas
+  y empresa, y quién falta) y lo descarga en CSV. Solo cuentan las empresas
+  visibles en el sitio.
+- Quitar una unidad la desactiva (`activo = false`), no la borra.
+- No necesita variables de entorno nuevas.
+
+### Activarlo (una sola vez)
+
+1. **SQL Editor**: corre `migrations/20261224000000_flotilla.sql` y después
+   `migrations/20261225000000_flotilla_publica.sql`. Se pueden correr más de una
+   vez.
+
+La segunda es la función `flotilla_publica()`, lo único de la flotilla que lee
+el sitio: las sumas de todas las empresas juntas. Mientras haya menos de 5
+empresas visibles con unidades no devuelve nada y el inicio no muestra la
+sección.
+
 ## Cambios directos en la base
 
 Los datos de las empresas se editan en el panel o en el **Table Editor** de

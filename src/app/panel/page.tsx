@@ -2,6 +2,7 @@ import Link from "next/link";
 import {
   BarChart3,
   Building2,
+  BusFront,
   ChevronRight,
   ExternalLink,
   FileCheck,
@@ -31,6 +32,7 @@ const secciones = [
   { href: "/panel/contacto", icono: Phone, titulo: "Contacto y logo", texto: "Teléfono, WhatsApp, redes, equipo y logo." },
   { href: "/panel/ficha", icono: FileText, titulo: "Ficha", texto: "Descripción, diferenciadores, cobertura y categorías." },
   { href: "/panel/productos", icono: Package, titulo: "Productos", texto: "Agregar, cambiar o quitar experiencias y sus fotos." },
+  { href: "/panel/flotilla", icono: BusFront, titulo: "Flotilla", texto: "Tus unidades: tipo, capacidad, placas y si cruzan." },
 ];
 
 const bolsa = {
@@ -86,6 +88,12 @@ const administracion = [
     icono: BarChart3,
     titulo: "Observatorio Turístico",
     texto: "Participación semanal, cierres del mes, empresas del piloto y descarga de la base.",
+  },
+  {
+    href: "/panel/flotilla",
+    icono: BusFront,
+    titulo: "Censo de flotilla",
+    texto: "Unidades de todas las empresas por tipo, placas y cruce. Descarga para Excel.",
   },
   {
     href: "/panel/baches",

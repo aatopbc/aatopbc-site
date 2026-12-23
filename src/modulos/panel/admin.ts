@@ -9,6 +9,7 @@ import { redirect } from "next/navigation";
 
 import { ETIQUETA_DATOS } from "@/compartido/datos-sitio";
 import { clienteConSesion } from "@/compartido/supabase/servidor";
+import { ETIQUETA_FLOTILLA } from "@/modulos/flotilla/publico";
 
 import { COOKIE_EMPRESA, obtenerSesion } from "./sesion";
 import { correoAcceso, datosEmpresaAdmin, empresaNueva, erroresPorCampo, slugDe } from "./validacion";
@@ -24,6 +25,8 @@ async function soloAdmin() {
 
 function publicar() {
   updateTag(ETIQUETA_DATOS);
+  // Ocultar o mostrar una empresa cambia los totales de la flotilla.
+  updateTag(ETIQUETA_FLOTILLA);
   revalidatePath("/", "layout");
 }
 
