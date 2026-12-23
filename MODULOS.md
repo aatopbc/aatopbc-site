@@ -34,6 +34,7 @@ src/
     bolsa-tramos/             Bolsa de Tramos Vacíos (/panel/tramos): datos.ts, formato.ts, acciones.ts, tablero.tsx
     baches/                   Mapa de Baches (/baches): datos.ts (reglas), pantalla.tsx, mapa.tsx, boton-bache.tsx, cola.ts (sin conexión), sesion.ts y pin.ts (operadores), admin-*.ts(x) (/panel/baches)
     cobranza/                 Estado de cuenta del socio (/panel/estado-cuenta, /panel/documentos, /panel/datos-fiscales) y Tesorería (/panel/tesoreria): datos.ts, servidor*.ts, acciones*.ts, vista-*.tsx
+    flotilla/                 Censo de flotilla (/panel/flotilla): datos.ts (tipos de unidad), validacion.ts, acciones.ts, formulario.tsx, vista-empresa.tsx, vista-aatopbc.tsx (censo completo), publico.ts y totales.tsx (sección del inicio)
     observatorio/             Observatorio Turístico (/panel/observatorio): datos.ts, fechas.ts, calculos.ts, acciones.ts, vista-socio.tsx, vista-secretaria.tsx
 public/
   images/<módulo>/            ← imágenes de cada módulo (socios, productos, categorias…)
@@ -63,6 +64,8 @@ public/
 | Qué empresas entran a la Bolsa de Tramos Vacíos | `/panel/tramos` como admin → "Empresas del piloto", o Supabase → `bolsa_participantes` |
 | Qué empresas capturan en el Observatorio Turístico | `/panel/observatorio` como admin → "Empresas del piloto" |
 | Tipos de servicio, estados, fuentes y reglas de conteo del Observatorio | `src/modulos/observatorio/datos.ts` (los tipos también en `supabase/migrations/20261213000000_observatorio.sql`) |
+| Tipos de unidad y capacidades usuales del censo de flotilla | `src/modulos/flotilla/datos.ts` (los tipos también en `supabase/migrations/20261224000000_flotilla.sql`) |
+| Desde cuántas empresas se publican los totales de flotilla en el inicio | la función `flotilla_publica` en `supabase/migrations/20261225000000_flotilla_publica.sql` |
 | Zonas de origen y destino de la Bolsa | `/panel/tramos` como admin → "Administrar zonas" |
 | Reglas del piloto, unidades y tipos de tramo de la Bolsa | `src/modulos/bolsa-tramos/datos.ts` |
 | Aprobar operadores del Mapa de Baches, mandar su PIN, dar de baja o eliminar baches | `/panel/baches` como admin |
