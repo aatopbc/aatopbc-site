@@ -7,6 +7,7 @@ import { fraseDifusion, granTotal, numero, porcentajeRegistro, semaforo, totales
 import { ESTADOS_CIFRA, LISTA_TIPOS, TIPOS_SERVICIO, type LineaSemana, type TipoServicio } from "./datos";
 import { EmpresasPiloto } from "./empresas-piloto";
 import { mesTexto, semanaTexto } from "./fechas";
+import { PanelRecordatorios } from "./panel-recordatorios";
 import type { DatosSecretaria } from "./servidor";
 
 const RUTA = "/panel/observatorio";
@@ -240,6 +241,25 @@ export function VistaSecretaria({ datos }: { datos: DatosSecretaria }) {
           </Seccion>
         </>
       )}
+
+      <Seccion
+        id="recordatorios"
+        titulo={`Recordatorios: semana del ${semanaTexto(datos.semana)}`}
+        descripcion="Correo a los usuarios de cada empresa que no ha capturado la semana anterior. La semana se elige arriba; las pruebas siempre son de la semana que toca capturar."
+      >
+        {datos.recordatorios ? (
+          <PanelRecordatorios
+            key={datos.recordatorios.filas.map((f) => `${f.id}${f.activos}`).join()}
+            modo={datos.recordatorios.modo}
+            filas={datos.recordatorios.filas}
+          />
+        ) : (
+          <p className="rounded-lg bg-amber-50 px-4 py-3 text-sm text-amber-900">
+            Falta activarlos en Supabase: corre{" "}
+            <code>supabase/migrations/20261226000000_observatorio_recordatorios.sql</code> en el SQL Editor.
+          </p>
+        )}
+      </Seccion>
 
       <Seccion
         id="empresas"

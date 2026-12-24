@@ -70,6 +70,7 @@ export const MIGRACIONES = [
   "20261220000000_observatorio_semana_en_curso.sql",
   "20261224000000_flotilla.sql",
   "20261225000000_flotilla_publica.sql",
+  "20261226000000_observatorio_recordatorios.sql",
 ];
 
 export async function crearBase(hasta = MIGRACIONES.length) {
