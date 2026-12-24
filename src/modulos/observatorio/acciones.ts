@@ -7,7 +7,9 @@ import { hoyEnTijuana } from "@/modulos/bolsa-tramos/formato";
 import { obtenerSesion } from "@/modulos/panel/sesion";
 
 import type { TipoServicio } from "./datos";
-import { mesAFecha, mesValido, semanaValida } from "./fechas";
+import { mesAFecha, mesValido, semanaTexto, semanaValida } from "./fechas";
+import { correrRecordatorios } from "./recordatorios";
+import { CORREO_SECRETARIA, esTipoRecordatorio } from "./recordatorios-reglas";
 import { erroresPorCampo, esquemaCierre, esquemaSemana, esquemaTipos } from "./validacion";
 
 export interface Resultado {
@@ -113,6 +115,39 @@ export async function guardarCierre(mes: unknown, lineas: unknown): Promise<Resu
   }
   revalidatePath(RUTA);
   return { ok: true, mensaje: "¡Gracias! El cierre del mes quedó confirmado." };
+}
+
+/** Pausar o reanudar los recordatorios de una empresa. Solo la AATOPBC. */
+export async function cambiarRecordatorios(empresaId: unknown, activos: unknown): Promise<Resultado> {
+  const sesion = await obtenerSesion();
+  if (!sesion?.esAdmin) return { ok: false, mensaje: "Solo la AATOPBC puede cambiar los recordatorios." };
+  if (!esId(empresaId) || typeof activos !== "boolean") return { ok: false, mensaje: "Datos no válidos." };
+
+  const db = await clienteConSesion();
+  const { error } = await db.rpc("obs_recordatorios", { p_empresa: empresaId, p_activos: activos });
+  if (error) {
+    console.error("[observatorio] cambiarRecordatorios:", error);
+    return { ok: false, mensaje: "No se pudo guardar el cambio." };
+  }
+  revalidatePath(RUTA);
+  return { ok: true, mensaje: "Guardado." };
+}
+
+/** Manda los recordatorios de hoy como prueba, solo a la Secretaría. Solo la AATOPBC. */
+export async function enviarPrueba(tipo: unknown): Promise<Resultado> {
+  const sesion = await obtenerSesion();
+  if (!sesion?.esAdmin) return { ok: false, mensaje: "Solo la AATOPBC puede enviar pruebas." };
+  if (!esTipoRecordatorio(tipo)) return { ok: false, mensaje: "Datos no válidos." };
+
+  const r = await correrRecordatorios({ tipo, prueba: true });
+  revalidatePath(RUTA);
+  if (r.errores.length) {
+    console.error("[observatorio] enviarPrueba:", r.errores);
+    return { ok: false, mensaje: `Salieron ${r.enviados.length} correos y hubo ${r.errores.length} errores. ${r.errores[0]}` };
+  }
+  const semana = semanaTexto(r.semana);
+  if (!r.enviados.length) return { ok: true, mensaje: `No hay a quién recordarle la semana del ${semana}.` };
+  return { ok: true, mensaje: `Correos de prueba enviados a ${CORREO_SECRETARIA}: ${r.enviados.length} (semana del ${semana}).` };
 }
 
 /** Habilitar o quitar a una empresa del Observatorio. Solo la AATOPBC. */

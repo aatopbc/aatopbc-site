@@ -211,7 +211,7 @@ tarifas, ingresos ni datos de clientes.
   revisan quién escribe, que la semana o el mes ya terminaron y que las
   personas no sean menos que los servicios.
 - Se pueden cerrar meses desde enero de 2026 (para recuperar el cierre 2026).
-- No necesita variables de entorno nuevas.
+- Solo los recordatorios por correo necesitan variables de entorno (abajo).
 
 ### Activarlo (una sola vez)
 
@@ -222,6 +222,28 @@ tarifas, ingresos ni datos de clientes.
    Turístico" aparece en su panel al momento.
 
 Quitar a una empresa le quita el acceso, pero conserva sus tipos y sus cifras.
+
+### Recordatorios por correo
+
+Lunes y miércoles a las 8:00 am (Tijuana) se le escribe a cada usuario de
+`accesos` de las empresas habilitadas que no han capturado la semana
+anterior. Una semana en 0 o "sin dato" cuenta como capturada. Salen de
+secretaria@aatopbc.com y quedan anotados en `recordatorios_observatorio`.
+
+1. **SQL Editor**: corre `migrations/20261226000000_observatorio_recordatorios.sql`.
+2. En el Gmail de la cuenta `SMTP_USUARIO`: *Configuración → Cuentas →
+   Enviar correo como* debe incluir secretaria@aatopbc.com. Sin eso, Gmail
+   cambia el remitente.
+3. En Netlify deben existir `SMTP_USUARIO`, `SMTP_CONTRASENA`,
+   `SUPABASE_SECRET_KEY` y `CRON_SECRET`.
+4. En `/panel/observatorio` como admin → **Recordatorios** → *Enviar prueba*.
+   Llega solo a secretaria@aatopbc.com: revisa remitente y textos.
+5. En Netlify agrega `OBSERVATORIO_RECORDATORIOS` = `activo` y vuelve a
+   publicar. Con `prueba`, los envíos automáticos llegan solo a la
+   Secretaría; sin la variable no sale nada.
+
+La pausa por empresa está en la misma sección. Si un envío falla, el error
+queda a la vista; el aviso del miércoles se intenta de todos modos.
 
 ## Mapa de Baches (aatopbc.com/baches)
 

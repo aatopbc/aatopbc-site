@@ -9,6 +9,9 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
+// El envío de prueba de los recordatorios manda varios correos en una acción.
+export const maxDuration = 60;
+
 type Params = { vista?: string; semana?: string; mes?: string };
 
 export default async function ObservatorioPage({ searchParams }: { searchParams: Promise<Params> }) {

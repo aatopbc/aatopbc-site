@@ -26,6 +26,9 @@ import {
   sumarDias,
   sumarMeses,
 } from "./fechas";
+import type { AvisoEnviado, FilaRecordatorio } from "./panel-recordatorios";
+import { modoRecordatorios } from "./recordatorios";
+import type { ModoRecordatorios } from "./recordatorios-reglas";
 
 /** Semanas que se muestran como accesos rápidos. */
 const SEMANAS_VISIBLES = 8;
@@ -180,6 +183,59 @@ export interface DatosSecretaria {
     /** Suma de sus semanas del mes, para quien aún no cierra. */
     semanas: Partial<Record<TipoServicio, Suma>>;
   }[];
+  /** Recordatorios de la semana elegida. null = falta su migración en Supabase. */
+  recordatorios: { modo: ModoRecordatorios; filas: FilaRecordatorio[] } | null;
+}
+
+const fechaAviso = new Intl.DateTimeFormat("es-MX", {
+  timeZone: "America/Tijuana",
+  day: "numeric",
+  month: "short",
+  hour: "numeric",
+  minute: "2-digit",
+});
+
+/** Empresas habilitadas (aunque no marquen sus tipos): si reportaron y qué avisos se les mandaron. */
+async function cargarRecordatorios(
+  semana: string,
+  habilitadas: EmpresaObservatorio[],
+  reportaron: Set<string>,
+): Promise<DatosSecretaria["recordatorios"]> {
+  const db = await clienteConSesion();
+  const [obs, avisos] = await Promise.all([
+    db.from("obs_empresas").select("empresa_id, recordatorios"),
+    db
+      .from("recordatorios_observatorio")
+      .select("id, empresa_id, usuario, tipo, estado, error, prueba, fecha")
+      .eq("semana", semana)
+      .order("id"),
+  ]);
+  if (obs.error || avisos.error) {
+    console.error("[observatorio] recordatorios:", obs.error ?? avisos.error);
+    return null;
+  }
+  const activos = new Map(obs.data.map((o) => [o.empresa_id as string, o.recordatorios as boolean]));
+  const enviados = avisos.data as (AvisoEnviado & { empresa_id: string })[];
+  return {
+    modo: modoRecordatorios(),
+    filas: habilitadas.map((e) => ({
+      id: e.id,
+      nombre: e.nombre,
+      reporto: reportaron.has(e.id),
+      activos: activos.get(e.id) ?? true,
+      avisos: enviados
+        .filter((a) => a.empresa_id === e.id)
+        .map(({ id, usuario, tipo, estado, error, prueba, fecha }) => ({
+          id,
+          usuario,
+          tipo,
+          estado,
+          error,
+          prueba,
+          fecha: fechaAviso.format(new Date(fecha)),
+        })),
+    })),
+  };
 }
 
 export async function cargarSecretaria(params: { semana?: string; mes?: string }): Promise<DatosSecretaria> {
@@ -229,6 +285,12 @@ export async function cargarSecretaria(params: { semana?: string; mes?: string }
   const filasDelMes = ((delMes.data ?? []) as FilaSemanaDb[]).filter((f) => ids.has(f.empresa_id));
   const filasMeses = ((meses.data ?? []) as FilaMesDb[]).filter((f) => ids.has(f.empresa_id));
 
+  const recordatorios = await cargarRecordatorios(
+    semana,
+    lista.filter((e) => e.habilitada),
+    new Set(((semanas.data ?? []) as FilaSemanaDb[]).filter((f) => f.semana === semana).map((f) => f.empresa_id)),
+  );
+
   const reportaron = (lunes: string) => new Set(filasSem.filter((f) => f.semana === lunes).map((f) => f.empresa_id)).size;
 
   return {
@@ -250,6 +312,7 @@ export async function cargarSecretaria(params: { semana?: string; mes?: string }
         semanas: sumarSemanasDelMes(filasDelMes.filter((f) => f.empresa_id === empresa.id).map(aFilaSemana), mes),
       };
     }),
+    recordatorios,
   };
 }
 

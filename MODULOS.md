@@ -18,6 +18,7 @@ src/
       socios/[slug]/          → /socios/tebsa-transportes, …
     baches/                   → /baches: Mapa de Baches a pantalla completa (sin navbar ni pie); /baches/boton: solo el botón, para junto a Google Maps
     api/cron/diario/          → trabajo diario de la cobranza (cuotas, recordatorios, mora); lo llama netlify/functions/cobranza-diario.mjs
+    api/cron/observatorio/    → recordatorios del Observatorio (lunes y miércoles 8 am); lo llama netlify/functions/observatorio-recordatorios.mjs
     api/baches/               → API del mapa: baches, registro, login, logout, me, reportes, reparado
     panel/baches/             → /panel/baches: administración del mapa (también /baches/admin)
   compartido/                 ← piezas que usan todas las páginas
@@ -66,6 +67,9 @@ public/
 | Tipos de servicio, estados, fuentes y reglas de conteo del Observatorio | `src/modulos/observatorio/datos.ts` (los tipos también en `supabase/migrations/20261213000000_observatorio.sql`) |
 | Tipos de unidad y capacidades usuales del censo de flotilla | `src/modulos/flotilla/datos.ts` (los tipos también en `supabase/migrations/20261224000000_flotilla.sql`) |
 | Desde cuántas empresas se publican los totales de flotilla en el inicio | la función `flotilla_publica` en `supabase/migrations/20261225000000_flotilla_publica.sql` |
+| Pausar los recordatorios de una empresa, ver a quién se le mandaron o enviar una prueba | `/panel/observatorio` como admin → "Recordatorios" |
+| Texto y destinatarios de los recordatorios del Observatorio | `src/modulos/observatorio/recordatorios-reglas.ts`; envío en `recordatorios.ts`; se programa en `netlify/functions/observatorio-recordatorios.mjs` |
+| Encender, probar o apagar los recordatorios del Observatorio | Netlify → variable `OBSERVATORIO_RECORDATORIOS` (`activo`, `prueba` o vacía) |
 | Zonas de origen y destino de la Bolsa | `/panel/tramos` como admin → "Administrar zonas" |
 | Reglas del piloto, unidades y tipos de tramo de la Bolsa | `src/modulos/bolsa-tramos/datos.ts` |
 | Aprobar operadores del Mapa de Baches, mandar su PIN, dar de baja o eliminar baches | `/panel/baches` como admin |
